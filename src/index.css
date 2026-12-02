@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@import "./styles/bca-stage.css";
+
+@theme {
+  --color-gold-50: #fffef2;
+  --color-gold-100: #fff9d6;
+  --color-gold-200: #fff0a3;
+  --color-gold-300: #ffe466;
+  --color-gold-400: #fed22d;
+  --color-gold-500: #d4af37;
+  --color-gold-600: #ba9324;
+  --color-gold-700: #946f17;
+  --color-gold-800: #7a5818;
+  --color-gold-900: #664819;
+
+  --color-charcoal-950: #050608;
+  --color-charcoal-900: #0a0c10;
+  --color-charcoal-850: #0f1218;
+  --color-charcoal-800: #141822;
+  --color-charcoal-700: #1d2230;
+  --color-charcoal-600: #293042;
+  --color-charcoal-500: #3f4961;
+
+  --font-serif: "Cinzel", Georgia, serif;
+  --font-display: "Montserrat", sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-crm-shell: #071B32;
+  --color-crm-surface: #0D243D;
+  --color-crm-recessed: #091D35;
+  --color-crm-hover: #133152;
+  --color-crm-border: #1B3654;
+  --color-crm-bca-blue: #005BAC;
+  --color-crm-citraland-green: #007A53;
+  --color-crm-teal: #20B8A0;
+  --color-crm-white: #F5F8FC;
+  --color-crm-muted: #9BAFC2;
+  --color-crm-gold: #F5B942;
+}
+
+@layer base {
+  * {
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+
+  body {
+    background-color: #071B32;
+    color: #F5F8FC;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Custom Cinematic Utilities */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #fff2b2 0%, #d4af37 50%, #aa820a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-silver-gradient {
+  background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 50%, #64748b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-metallic-gold {
+  background: linear-gradient(135deg, #ffd700 0%, #d4af37 50%, #996515 100%);
+}
+
+.border-gold-glow {
+  border-color: rgba(212, 175, 55, 0.4);
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+}
+
+.box-gold-glow {
+  box-shadow: 0 0 35px -5px rgba(212, 175, 55, 0.3);
+}
+
+.stadium-spotlight {
+  background: radial-gradient(circle at 50% 20%, rgba(212, 175, 55, 0.15) 0%, rgba(10, 12, 16, 0.8) 60%, #060709 100%);
+}
+
+.track-lane {
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 40px,
+    rgba(212, 175, 55, 0.05) 40px,
+    rgba(212, 175, 55, 0.05) 80px
+  );
+}
+
+/* Custom scrollbar for compact dark enterprise UI */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #071B32;
+}
+::-webkit-scrollbar-thumb {
+  background: #1B3654;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #20B8A0;
+}

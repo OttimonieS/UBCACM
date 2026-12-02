@@ -1,0 +1,33 @@
+[package]
+name = "grand-bib-draw"
+version = "1.0.0"
+description = "BCA x Citraland Marathon 2026"
+authors = ["Grand Bib Draw Production Team"]
+license = "MIT"
+edition = "2021"
+default-run = "grand-bib-draw"
+
+[lib]
+name = "app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.7.4", features = [] }
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+log = "0.4"
+tauri = { version = "2.12.5", features = [] }
+tauri-plugin-log = "2"
+sqlx = { version = "0.8", features = ["mysql", "runtime-tokio", "tls-rustls", "chrono", "uuid", "migrate"] }
+rand = "0.8.5"
+chrono = { version = "0.4.38", features = ["serde"] }
+uuid = { version = "1.10.0", features = ["v4", "serde"] }
+sha2 = "0.10"
+argon2 = "0.5"
+tokio = { version = "1", features = ["full"] }
+axum = { version = "0.8", features = ["ws"] }
+tower-http = { version = "0.6", features = ["cors"] }
+futures-util = "0.3"
+local-ip-address = "0.6"

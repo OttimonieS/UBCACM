@@ -1,0 +1,55 @@
+# Logs & runtime data
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Dependencies & build outputs
+node_modules
+dist
+dist-ssr
+*.local
+target/
+**/target/
+staging_release_target/
+deploy_package/central_server/dist/
+*.exe
+*.msi
+*.dll
+*.pdb
+
+# Local databases, backups & migration artifacts (preserve src-tauri/migrations/)
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.db
+backups/
+migration_artifacts/
+
+# Local secrets, account lists & temporary credentials (NEVER commit or bundle)
+LOCAL_TEMP_CREDENTIALS.md
+listacc.txt
+.env
+.env.*
+*.env
+.server_secret
+.server_secret*
+server_config.json
+
+# Unrelated local files
+deploy_package/20261-Soal Uji Praktik.pdf
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

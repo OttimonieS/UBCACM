@@ -1,0 +1,8374 @@
+/* ==========================================================================
+   BCA × CITRALAND MARATHON - Projector Stage Display Stylesheet
+   Migrated from NEW_FRONTEND/app.css and NEW_FRONTEND/index.css
+   ========================================================================== */
+
+:root {
+  --navy: #07111f;
+  --obsidian: #03070d;
+  --blue: #0068b5;
+  --green: #10a97d;
+  --teal: #25c6c0;
+  --white: #f4f7fb;
+  --muted: #89a0b7;
+  --gold: #f5b942;
+  --font-display: 'Barlow Condensed', 'Oswald', 'Roboto Condensed', 'Arial Narrow', Impact, sans-serif;
+  --font-editorial: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-prize: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'JetBrains Mono', 'DM Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+/* ---------- Stage: fixed 1920x1080 canvas scaled to fit any screen ---------- */
+.stage-viewport {
+  position: fixed;
+  inset: 0;
+  background-color: #002236;
+  background-image: url('/assets/brand-welcome/BG_New.jpeg');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  font-family: var(--font-editorial);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: geometricPrecision;
+}
+
+.stage-viewport.is-brand-welcome {
+  background-image: url('/assets/brand-welcome/BG_New.jpeg');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-color: #002236;
+}
+
+.stage-viewport.is-final-ceremony {
+  background-image: url('/assets/brand-welcome/BG_New.jpeg');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-color: #002236;
+}
+
+.stage-viewport.is-idle,
+.stage-viewport.is-idle * {
+  cursor: none !important;
+}
+
+.stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: center;
+  display: flex;
+  flex-direction: column;
+  padding: 52px 96px 44px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--navy);
+  color: var(--white);
+  user-select: none;
+  box-sizing: border-box;
+  --bw-inset-top: calc(-52px - var(--stage-extra-y, 0px));
+  --bw-inset-right: calc(-96px - var(--stage-extra-x, 0px));
+  --bw-inset-bottom: calc(-44px - var(--stage-extra-y, 0px));
+  --bw-inset-left: calc(-96px - var(--stage-extra-x, 0px));
+}
+
+.stage.has-stage-header {
+  --bw-inset-top: calc(-116px - var(--stage-extra-y, 0px));
+}
+
+.stage.is-brand-welcome-active,
+.stage.is-prize-preview-active,
+.stage.is-brand-live-draw-active,
+.stage.is-brand-reveal-active,
+.stage.is-final-ceremony {
+  overflow: visible;
+  background: transparent;
+}
+
+.stage.is-brand-welcome-active .backdrop,
+.stage.is-prize-preview-active .backdrop,
+.stage.is-brand-live-draw-active .backdrop,
+.stage.is-brand-reveal-active .backdrop,
+.stage.is-final-ceremony .backdrop,
+.stage:has(.gdm-reveal-brand-chrome) .backdrop {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.stage *,
+.stage *::before,
+.stage *::after {
+  box-sizing: border-box;
+}
+
+.scene-area {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-height: 0;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+.scene > section {
+  flex: 1;
+  min-width: 0;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--teal);
+  font: 500 15px var(--font-mono);
+  letter-spacing: .28em;
+  margin: 0 0 22px;
+  text-transform: uppercase;
+}
+
+.glass {
+  background: linear-gradient(160deg, rgba(20, 40, 64, .62), rgba(5, 14, 26, .55));
+  border: 1px solid rgba(160, 210, 235, .16);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 30px 80px rgba(0, 0, 0, .35);
+}
+
+/* ---------- Backdrop ---------- */
+.backdrop,
+.backdrop > * {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.backdrop {
+  z-index: 0;
+  background-color: #002236;
+  background-image: url('/assets/brand-welcome/BG_New.jpeg');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+.bd-photo {
+  opacity: .22;
+  background:
+    radial-gradient(ellipse 68% 42% at 24% 18%, rgba(0, 104, 181, .38) 0%, transparent 72%),
+    radial-gradient(ellipse 56% 38% at 78% 24%, rgba(16, 169, 125, .28) 0%, transparent 70%),
+    linear-gradient(180deg, rgba(12, 34, 62, .45) 0%, transparent 45%, #07111f 90%);
+  mix-blend-mode: screen;
+}
+
+.bd-atmosphere {
+  background: radial-gradient(ellipse at 15% 8%, rgba(0, 104, 181, .34), transparent 34%),
+              radial-gradient(ellipse at 90% 70%, rgba(16, 169, 125, .18), transparent 36%);
+}
+
+.bd-spot {
+  opacity: 0;
+  background: radial-gradient(ellipse at 50% 48%, rgba(245, 185, 66, .24), transparent 44%);
+  mix-blend-mode: screen;
+  transition: opacity 1.2s ease;
+}
+
+.backdrop-reveal .bd-spot,
+.backdrop-confirm .bd-spot,
+.backdrop-final .bd-spot,
+.backdrop-WINNER_REVEAL .bd-spot,
+.backdrop-WINNER_CONFIRMED .bd-spot,
+.backdrop-FINAL_CEREMONY .bd-spot {
+  opacity: 1;
+}
+
+.backdrop-draw .bd-spot,
+.backdrop-DRAWING .bd-spot {
+  opacity: .6;
+  background: radial-gradient(ellipse at 50% 50%, rgba(37, 198, 192, .2), transparent 46%);
+}
+
+.beam {
+  inset: auto !important;
+  height: 1500px;
+  width: 360px;
+  top: -220px;
+  filter: blur(28px);
+  opacity: .14;
+  mix-blend-mode: screen;
+}
+
+.beam-blue {
+  left: 300px;
+  background: linear-gradient(90deg, transparent, var(--blue), transparent);
+  animation: sweepA 12s ease-in-out infinite;
+}
+
+.beam-green {
+  right: 160px;
+  background: linear-gradient(90deg, transparent, var(--green), transparent);
+  animation: sweepB 15s ease-in-out -3s infinite;
+}
+
+.backdrop-draw .beam,
+.backdrop-DRAWING .beam {
+  opacity: .26;
+  animation-duration: 3s;
+}
+
+.track-grid {
+  inset: auto !important;
+  bottom: -280px;
+  left: -100px;
+  width: 2120px;
+  height: 720px;
+  transform: perspective(520px) rotateX(62deg);
+  border-top: 1px solid rgba(37, 198, 192, .5);
+  background: repeating-linear-gradient(90deg, transparent 0 8%, rgba(37, 198, 192, .16) 8.1% 8.3%, transparent 8.4% 16.6%),
+              repeating-linear-gradient(0deg, rgba(0, 104, 181, .09) 0 1px, transparent 1px 44px);
+  box-shadow: 0 -30px 90px rgba(0, 104, 181, .18);
+}
+
+.backdrop-draw .track-grid,
+.backdrop-DRAWING .track-grid {
+  animation: trackRun .5s linear infinite;
+}
+
+.track-lights {
+  inset: auto !important;
+  bottom: 120px;
+  left: 60px;
+  width: 1800px;
+  display: flex;
+  justify-content: space-between;
+  opacity: .8;
+}
+
+.track-lights i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 13px 4px rgba(37, 198, 192, .8);
+  animation: pulse 1.8s ease-in-out calc(var(--i) * -.15s) infinite;
+}
+
+.particle-field i {
+  position: absolute;
+  left: calc(var(--i) * 2.8%);
+  top: calc(var(--i) * 2.3% + 4%);
+  width: 2px;
+  height: 2px;
+  background: rgba(204, 231, 247, .7);
+  box-shadow: 0 0 7px 2px rgba(37, 198, 192, .42);
+  animation: float 6s ease-in-out calc(var(--i) * -.3s) infinite;
+}
+
+.grain {
+  opacity: .06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+.vignette {
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, .55) 100%);
+}
+
+/* ---------- Header / footer ---------- */
+.stage-header {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 64px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+.stage.is-brand-welcome-active .stage-header,
+.stage.is-prize-preview-active .stage-header,
+.stage.is-brand-live-draw-active .stage-header,
+.stage.is-brand-reveal-active .stage-header,
+.stage.is-final-ceremony .stage-header,
+.stage:has(.gdm-reveal-brand-chrome) .stage-header {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.branding {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 800;
+  letter-spacing: -.04em;
+}
+
+.brand-mark span {
+  font-size: 30px;
+}
+
+.brand-mark i {
+  display: block;
+  width: 22px;
+  height: 15px;
+  border-radius: 12px 12px 2px 12px;
+  transform: skew(-28deg);
+}
+
+.bca-mark i {
+  background: var(--blue);
+}
+
+.citraland-mark {
+  color: #c7e9df;
+}
+
+.citraland-mark i {
+  background: var(--green);
+  border-radius: 2px 13px 13px 13px;
+}
+
+.brand-x {
+  color: var(--muted);
+  font-size: 24px;
+  font-weight: 300;
+}
+
+.brand-event {
+  border-left: 1px solid rgba(255, 255, 255, .2);
+  padding-left: 18px;
+  color: var(--muted);
+  font: 500 13px var(--font-mono);
+  letter-spacing: .2em;
+}
+
+.brand-event b {
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.tier-progress {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+}
+
+.tier-pip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 92px;
+  color: var(--muted);
+  font: 500 11px 'DM Mono', monospace;
+  letter-spacing: .18em;
+}
+
+.tier-pip i {
+  width: 100%;
+  height: 3px;
+  background: rgba(137, 160, 183, .25);
+  transition: background-color .6s ease;
+}
+
+.tier-pip.current i {
+  background: var(--teal);
+  box-shadow: 0 0 12px var(--teal);
+}
+
+.tier-pip.current {
+  color: var(--white);
+}
+
+.tier-pip.done i {
+  background: var(--gold);
+  box-shadow: none;
+}
+
+.live-indicator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #d5e3ed;
+  font: 500 14px 'DM Mono', monospace;
+  letter-spacing: .14em;
+}
+
+.live-indicator i {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #f05252;
+  box-shadow: 0 0 10px #f05252;
+  animation: pulse 1.6s infinite;
+}
+
+.live-indicator i::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(240, 82, 82, 0.6);
+  animation: radarPing 1.8s ease-out infinite;
+}
+
+.live-indicator span {
+  color: var(--muted);
+  border-left: 1px solid rgba(255, 255, 255, .2);
+  padding-left: 12px;
+}
+
+.stage-footer {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: 32px;
+  color: var(--muted);
+  font: 500 13px 'DM Mono', monospace;
+  letter-spacing: .18em;
+}
+
+.stage-footer b {
+  color: var(--white);
+  font-weight: 500;
+}
+
+.footer-line {
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, rgba(137, 160, 183, .4), rgba(137, 160, 183, .05));
+}
+
+/* ---------- Mouse-only controls (auto-hide) ---------- */
+.stage-controls {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 30;
+  display: flex;
+  gap: 8px;
+  transition: opacity .4s ease, transform .4s ease;
+}
+
+.is-idle .stage-controls {
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+}
+
+.stage-controls button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: var(--muted);
+  background: rgba(4, 13, 23, .7);
+  border: 1px solid rgba(137, 160, 183, .25);
+  cursor: pointer;
+  transition: color .2s, border-color .2s, transform .2s;
+  border-radius: 4px;
+}
+
+.stage-controls button:hover {
+  color: var(--white);
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.help-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background: rgba(2, 6, 12, .7);
+  backdrop-filter: blur(10px);
+}
+
+.help-card {
+  width: min(560px, 92vw);
+  padding: 36px 40px;
+  background: #0a1828;
+  border: 1px solid rgba(37, 198, 192, .3);
+  box-shadow: 0 40px 120px rgba(0, 0, 0, .6);
+}
+
+.help-card .eyebrow {
+  font-size: 11px;
+  margin-bottom: 10px;
+}
+
+.help-card h3 {
+  margin: 0 0 24px;
+  font: 700 34px 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+}
+
+.help-card ul {
+  list-style: none;
+  margin: 0 0 28px;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.help-card li {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 16px;
+  align-items: center;
+  color: #c3d3df;
+  font-size: 14px;
+}
+
+.help-card kbd {
+  font: 500 11px 'DM Mono', monospace;
+  letter-spacing: .1em;
+  color: var(--gold);
+  border: 1px solid rgba(245, 185, 66, .35);
+  padding: 6px 10px;
+  text-align: center;
+}
+
+.help-card button {
+  background: transparent;
+  color: var(--teal);
+  border: 1px solid rgba(37, 198, 192, .45);
+  padding: 10px 18px;
+  font: 500 11px 'DM Mono', monospace;
+  letter-spacing: .16em;
+  cursor: pointer;
+  transition: background-color .2s;
+}
+
+.help-card button:hover {
+  background: rgba(37, 198, 192, .12);
+}
+
+.prize-ladder {
+  padding: 36px 36px 28px;
+  border-radius: 8px;
+}
+
+.prize-ladder.prize-orbit-panel {
+  padding: 0;
+}
+
+.prize-ladder .eyebrow {
+  font-size: 13px;
+  color: var(--gold);
+}
+
+.ladder-row {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 52px 1fr auto;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 12px;
+  border-top: 1px solid rgba(160, 210, 235, .1);
+  transition: transform .3s ease, background-color .3s ease, border-color .3s ease;
+  border-radius: 4px;
+}
+
+.ladder-row:hover {
+  transform: translateX(-6px);
+  background: rgba(37, 198, 192, .06);
+}
+
+.ladder-row::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(37, 198, 192, .12) 50%, transparent 100%);
+  transform: translateX(-100%);
+  animation: scanSweep 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.ladder-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  color: var(--teal);
+  border: 1px solid rgba(37, 198, 192, .3);
+  border-radius: 4px;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.ladder-row:hover .ladder-icon {
+  transform: scale(1.08);
+  box-shadow: 0 0 16px rgba(37, 198, 192, .4);
+}
+
+.ladder-name {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font: 700 20px/1.2 var(--font-prize);
+  letter-spacing: -0.01em;
+}
+
+.ladder-name small {
+  color: var(--muted);
+  font: 600 11px/1.2 var(--font-prize);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.ladder-count {
+  font: 600 18px/1 var(--font-prize);
+  color: var(--white);
+}
+
+.ladder-row.grand {
+  background: rgba(212, 175, 55, 0.06);
+  border-left: 2px solid #D4AF37;
+  padding-left: 16px;
+}
+
+.ladder-row.grand .ladder-icon {
+  color: #E2BE5A;
+  border-color: rgba(212, 175, 55, 0.45);
+}
+
+.ladder-row.grand .ladder-name {
+  color: #E2BE5A;
+}
+
+/* ---------- A2. Welcome Screen — 3D Rotating Prize Card Carousel ---------- */
+.prize-orbit-panel {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.prize-orbit-showcase {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  font-family: var(--font-prize);
+}
+
+.prize-orbit-empty {
+  height: 460px;
+  display: grid;
+  place-items: center;
+  font: 600 12px var(--font-prize);
+  letter-spacing: 0.18em;
+  color: var(--muted);
+}
+
+.prize-orbit-static-list {
+  display: flex;
+  flex-direction: column;
+  margin-top: 8px;
+}
+
+.prize-orbit-arena {
+  position: relative;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.prize-orbit-track-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 2;
+}
+
+/* Stationary near arc sits above rear card (z=100) and beneath side/front cards (z>=150) */
+.prize-orbit-track-svg.is-near {
+  z-index: 135;
+}
+
+.poc-ring-far,
+.poc-ring-near-glow,
+.poc-ring-near-edge,
+.poc-ring-near-core,
+.poc-ring-grand-gold-group {
+  display: none !important;
+  opacity: 0 !important;
+}
+
+.poc-ring-far.poc-ring-grand-gold-edge {
+  stroke: rgba(212, 175, 55, 0.25);
+  stroke-width: 1;
+}
+
+.poc-ring-far.poc-ring-grand-gold-core {
+  stroke: rgba(212, 175, 55, 0.38);
+  stroke-width: 1.2;
+}
+
+.poc-ring-near-grand-glow {
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+  opacity: 0.1;
+}
+
+.poc-ring-near-grand-edge {
+  fill: none;
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  opacity: 0.5;
+}
+
+.poc-ring-near-grand-core {
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+
+/* Subtle Environment Dimming Layer during Grand Prize Spotlight (Hidden to prevent dark spot behind card) */
+.prize-orbit-grand-backdrop-veil {
+  position: absolute;
+  inset: -140px -220px;
+  border-radius: 50%;
+  background: none;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  display: none !important;
+}
+
+.prize-orbit-spotlight {
+  position: absolute;
+  width: 560px;
+  height: 640px;
+  margin: -320px 0 0 -280px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(32, 184, 160, 0.1) 0%,
+    rgba(0, 91, 172, 0.05) 45%,
+    transparent 74%
+  );
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 210;
+}
+
+/* Restrained Studio Golden Spotlight behind Grand Prize */
+.prize-orbit-grand-spotlight {
+  position: absolute;
+  width: 620px;
+  height: 680px;
+  margin: -340px 0 0 -310px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 48%,
+    rgba(243, 220, 146, 0.18) 0%,
+    rgba(212, 175, 55, 0.1) 36%,
+    transparent 72%
+  );
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 211;
+  will-change: transform, opacity;
+}
+
+/* Subtle Architectural Ring behind Foreground Grand Prize Card */
+.prize-orbit-grand-rings {
+  position: absolute;
+  transform: translate3d(-50%, -50%, 0) scale(0.92);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 214;
+  will-change: transform, opacity;
+}
+
+.prize-orbit-grand-rings-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+/* Subtle Golden Dust Accents around the Grand Prize Card */
+.prize-orbit-grand-particles {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 216;
+  will-change: opacity;
+}
+
+.prize-orbit-grand-mote {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 249, 224, 0.9) 0%, rgba(212, 175, 55, 0.45) 65%, rgba(212, 175, 55, 0) 100%);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Refined Architectural GRAND PRIZE Stage Label above the Foreground Card */
+.prize-orbit-grand-label {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 18px;
+  border-radius: 6px;
+  background: rgba(7, 23, 42, 0.92);
+  border: 1px solid rgba(212, 175, 55, 0.56);
+  box-shadow: 0 8px 22px rgba(2, 10, 22, 0.44);
+  transform: translate3d(-50%, 12px, 0) scale(0.94);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 230;
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+
+.grand-label-rule {
+  width: 12px;
+  height: 1px;
+  background: rgba(212, 175, 55, 0.65);
+}
+
+.grand-label-rule:last-child {
+  background: rgba(212, 175, 55, 0.65);
+}
+
+.grand-label-text {
+  font-family: var(--font-prize);
+  font-weight: 700;
+  font-size: 11.5px;
+  line-height: 1;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #E5C158;
+}
+
+/* Clean 3D Cylindrical Portrait Prize Card matching overview.mp4 reference */
+.prize-orbit-card {
+  position: absolute;
+  border-radius: 16px;
+  color: #F5F8FC;
+  font-family: var(--font-prize);
+  box-sizing: border-box;
+  transform-origin: 50% 50%;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.prize-orbit-card-front {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(175deg, #1b4260 0%, #0e283f 58%, #081828 100%);
+  border: 2px solid rgba(186, 230, 253, 0.45);
+  box-shadow:
+    -5px 0 0 rgba(148, 179, 206, 0.28),
+    5px 0 0 rgba(15, 36, 58, 0.75),
+    0 18px 36px rgba(2, 10, 22, 0.52);
+  padding: 20px 20px 18px;
+  box-sizing: border-box;
+  backface-visibility: hidden;
+  transform: translateZ(2px);
+}
+
+.prize-orbit-card-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: linear-gradient(175deg, #0b1826 0%, #060f19 65%, #040a12 100%);
+  border: 2px solid rgba(148, 179, 206, 0.24);
+  box-shadow: 0 14px 28px rgba(2, 8, 18, 0.55);
+  backface-visibility: hidden;
+  transform: rotateY(180deg) translateZ(2px);
+}
+
+.prize-orbit-card.is-grand-tier .prize-orbit-card-front {
+  background: linear-gradient(175deg, #163b56 0%, #0c243a 58%, #071625 100%);
+  border: 2.5px solid #e5b842;
+  box-shadow:
+    -5px 0 0 rgba(212, 175, 55, 0.42),
+    5px 0 0 rgba(120, 88, 18, 0.65),
+    0 20px 42px rgba(2, 10, 22, 0.58);
+}
+
+.prize-orbit-card.is-grand-tier .prize-orbit-card-back {
+  border-color: rgba(212, 175, 55, 0.35);
+}
+
+.prize-orbit-card-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-bottom: 10px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid rgba(148, 179, 206, 0.14);
+}
+
+.prize-orbit-card.is-grand-tier .prize-orbit-card-header {
+  border-bottom-color: rgba(212, 175, 55, 0.22);
+}
+
+.prize-orbit-tier {
+  font-family: var(--font-prize);
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 1.2;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #4DD4C0;
+}
+
+.prize-orbit-card.is-grand-tier .prize-orbit-tier {
+  color: #E2BE5A;
+}
+
+.prize-orbit-visual {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: #164863;
+  background: linear-gradient(180deg, #f3f6fa 0%, #dee6ef 100%) !important;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.65) !important;
+  margin: 0 0 14px;
+  padding: 12px;
+}
+
+.prize-orbit-card.is-grand-tier .prize-orbit-visual {
+  color: #b48618;
+  background: linear-gradient(180deg, #f7f8fa 0%, #e5ebf2 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.75) !important;
+}
+
+.prize-orbit-icon-emblem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(22, 72, 99, 0.1) 0%, rgba(22, 72, 99, 0.04) 100%);
+  border: 1.5px solid rgba(22, 72, 99, 0.18);
+  color: #164863;
+}
+
+.prize-orbit-card.is-grand-tier .prize-orbit-icon-emblem {
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.16) 0%, rgba(180, 134, 24, 0.06) 100%);
+  border-color: rgba(180, 134, 24, 0.36);
+  color: #b48618;
+}
+
+.prize-orbit-thumb-img {
+  position: relative;
+  max-width: 90%;
+  max-height: 90%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  filter: drop-shadow(0 10px 16px rgba(2, 10, 22, 0.45));
+  pointer-events: none;
+}
+
+.prize-orbit-body {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  padding: 0 4px 2px;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.prize-orbit-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.prize-orbit-qty {
+  font-family: var(--font-prize);
+  font-weight: 600;
+  font-size: 16px;
+  color: #F5F8FC;
+  letter-spacing: -0.01em;
+}
+
+.prize-orbit-card.is-grand-tier .prize-orbit-qty {
+  color: #E2BE5A;
+}
+
+.prize-orbit-name {
+  font-family: var(--font-prize);
+  font-weight: 800;
+  font-size: 20px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: #FFFFFF;
+  text-align: center;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+  margin: 0;
+}
+
+.prize-orbit-card.is-grand-tier .prize-orbit-name,
+.prize-orbit-card.is-grand-tier.is-front-card .prize-orbit-name {
+  color: #F5C451;
+}
+
+.prize-orbit-winner-count {
+  font-family: var(--font-prize);
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  color: #D6E4F0;
+  text-align: center;
+  margin-top: 1px;
+}
+
+.prize-orbit-card.is-grand-tier .prize-orbit-winner-count {
+  color: #E2ECF5;
+}
+
+.prize-orbit-desc {
+  margin: 2px 0 0;
+  font-family: var(--font-prize);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.45;
+  letter-spacing: 0.005em;
+  color: #A6BBD0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.prize-orbit-rem {
+  margin-top: auto;
+  font-family: var(--font-prize);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: #4DD4C0;
+}
+
+.prize-orbit-card.is-grand-tier .prize-orbit-rem {
+  color: #E2BE5A;
+}
+
+/* Subtle top specular highlight on front card — zero double border */
+.prize-orbit-card-highlight {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(
+    170deg,
+    rgba(255, 255, 255, 0.045) 0%,
+    rgba(255, 255, 255, 0.01) 36%,
+    transparent 65%
+  );
+  box-shadow: none;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.prize-orbit-card.is-grand-tier .prize-orbit-card-highlight {
+  border: none;
+  background: linear-gradient(
+    170deg,
+    rgba(243, 220, 146, 0.06) 0%,
+    rgba(212, 175, 55, 0.015) 38%,
+    transparent 68%
+  );
+  box-shadow: none;
+}
+
+.prize-orbit-card.is-front-card .prize-orbit-card-front {
+  border-color: rgba(186, 230, 253, 0.72);
+  box-shadow:
+    -5px 0 0 rgba(148, 179, 206, 0.35),
+    5px 0 0 rgba(15, 36, 58, 0.8),
+    0 22px 44px rgba(2, 10, 22, 0.58);
+}
+
+.prize-orbit-card.is-grand-tier.is-front-card .prize-orbit-card-front,
+.prize-orbit-card.is-grand-tier.is-grand-spotlight .prize-orbit-card-front {
+  border: 2.5px solid #f5c451;
+  box-shadow:
+    -5px 0 0 rgba(212, 175, 55, 0.5),
+    5px 0 0 rgba(120, 88, 18, 0.75),
+    0 24px 48px rgba(2, 10, 22, 0.62),
+    0 0 22px rgba(212, 175, 55, 0.22);
+}
+
+/* Restrained diagonal light sweep across the Grand Prize card surface */
+.prize-orbit-light-sweep {
+  position: absolute;
+  top: -35%;
+  left: -40%;
+  width: 68%;
+  height: 170%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(212, 175, 55, 0.08) 35%,
+    rgba(255, 248, 220, 0.22) 50%,
+    rgba(212, 175, 55, 0.08) 65%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translate3d(-110%, 0, 0) rotate(22deg);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+  will-change: transform, opacity;
+}
+
+.prize-orbit-hold-bar {
+  display: none;
+}
+
+.prize-orbit-card.is-grand-tier .prize-orbit-hold-bar {
+  background: rgba(212, 175, 55, 0.85);
+}
+
+.prize-orbit-depth-veil {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: #030b17;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* ---------- B. Prize intro ---------- */
+.scene-intro {
+  display: grid;
+  grid-template-columns: 560px 1fr;
+  align-items: center;
+  gap: 130px;
+  padding: 0 60px 20px 80px;
+}
+
+.medallion {
+  position: relative;
+  width: 560px;
+  height: 560px;
+  display: grid;
+  place-items: center;
+}
+
+.medallion-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px dashed rgba(37, 198, 192, .45);
+  box-shadow: 0 0 20px rgba(37, 198, 192, .2);
+  animation: spin 32s linear infinite;
+}
+
+.medallion-ring.inner {
+  inset: 46px;
+  border: 1px solid rgba(245, 185, 66, .35);
+  box-shadow: 0 0 30px rgba(245, 185, 66, .2);
+  animation: spinReverse 22s linear infinite;
+}
+
+.medallion-core {
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--white);
+  background: radial-gradient(circle at 35% 30%, rgba(0, 104, 181, .55), rgba(7, 17, 31, .9) 70%);
+  border: 1px solid rgba(160, 210, 235, .25);
+  box-shadow: 0 0 120px rgba(0, 104, 181, .35), inset 0 0 60px rgba(37, 198, 192, .15);
+  animation: coreBreathing 4s ease-in-out infinite alternate;
+}
+
+.medallion-tag {
+  position: absolute;
+  bottom: 36px;
+  background: var(--navy);
+  border: 1px solid rgba(37, 198, 192, .4);
+  padding: 8px 18px;
+  color: var(--teal);
+  font: 500 13px 'DM Mono', monospace;
+  letter-spacing: .24em;
+  border-radius: 4px;
+}
+
+.scene-intro.grand .medallion-core {
+  color: var(--gold);
+  background: radial-gradient(circle at 35% 30%, rgba(245, 185, 66, .4), rgba(7, 17, 31, .92) 70%);
+  box-shadow: 0 0 160px rgba(245, 185, 66, .35), inset 0 0 60px rgba(245, 185, 66, .2);
+  border-color: rgba(245, 185, 66, .5);
+}
+
+.scene-intro.grand .medallion-tag {
+  color: var(--gold);
+  border-color: rgba(245, 185, 66, .5);
+}
+
+.intro-copy h2 {
+  margin: 0 0 28px;
+  font: 800 136px/.88 'Barlow Condensed', sans-serif;
+  letter-spacing: -.03em;
+  text-transform: uppercase;
+  max-width: 960px;
+}
+
+.scene-intro.grand .intro-copy h2 {
+  background: linear-gradient(100deg, #fff 10%, var(--gold) 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.intro-desc {
+  max-width: 760px;
+  margin: 0 0 52px;
+  color: #b7c8d5;
+  font-size: 26px;
+  line-height: 1.5;
+}
+
+.intro-stats {
+  display: flex;
+  gap: 0;
+}
+
+.intro-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 48px;
+  border-left: 1px solid rgba(160, 210, 235, .18);
+}
+
+.intro-stats div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.intro-stats span {
+  color: var(--muted);
+  font: 500 13px 'DM Mono', monospace;
+  letter-spacing: .2em;
+}
+
+.intro-stats strong {
+  font: 500 48px 'DM Mono', monospace;
+  letter-spacing: -.03em;
+}
+
+.intro-stats div:first-child strong {
+  color: var(--gold);
+}
+
+/* ---------- C. Countdown ---------- */
+.scene-countdown {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.count-wrap {
+  position: relative;
+  width: 600px;
+  height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.count-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.count-ring circle {
+  fill: none;
+  stroke: rgba(137, 160, 183, .15);
+  stroke-width: 1.2;
+}
+
+.count-ring .sweep {
+  stroke: var(--teal);
+  stroke-width: 2.4;
+  stroke-dasharray: 578;
+  stroke-dashoffset: 578;
+  filter: drop-shadow(0 0 6px var(--teal));
+  animation: ringSweep .95s linear forwards;
+}
+
+.countdown-number {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 380px;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--white);
+  margin: 0;
+  padding: 0;
+  text-shadow: 0 0 60px rgba(37, 198, 192, .6);
+  user-select: none;
+  pointer-events: none;
+}
+
+.digit-glyph {
+  display: inline-block;
+  line-height: 1;
+  /* Optical vertical centering for Barlow Condensed: shift up by 0.052em (~19.7px at 380px) */
+  transform: translateY(-0.052em);
+}
+
+.countdown-number.is-one .digit-glyph,
+.countdown-number[data-digit="1"] .digit-glyph {
+  /* Optical horizontal centering for Barlow Condensed '1': shift right by 0.01em (+3.8px) */
+  transform: translate(0.01em, -0.052em);
+}
+
+.count-caption {
+  margin-top: 20px;
+  color: var(--muted);
+  font: 500 16px 'DM Mono', monospace;
+  letter-spacing: .4em;
+}
+
+/* ---------- D/E/F. Draw, reveal, confirmation board ---------- */
+.scene-board {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 0 8px;
+}
+
+.board-head {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-bottom: 36px;
+}
+
+.board-icon {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  color: var(--teal);
+  border: 1px solid rgba(37, 198, 192, .35);
+  background: rgba(0, 104, 181, .12);
+  border-radius: 6px;
+}
+
+.is-grand .board-icon {
+  color: var(--gold);
+  border-color: rgba(245, 185, 66, .5);
+  background: rgba(245, 185, 66, .08);
+}
+
+.board-head .eyebrow {
+  margin-bottom: 8px;
+}
+
+.board-head h2 {
+  margin: 0;
+  font: 800 64px/.95 'Barlow Condensed', sans-serif;
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+}
+
+.board-count {
+  margin-left: auto;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  color: var(--muted);
+  font: 500 14px 'DM Mono', monospace;
+  letter-spacing: .2em;
+}
+
+.board-count strong {
+  color: var(--gold);
+  font: 500 64px 'DM Mono', monospace;
+  letter-spacing: -.04em;
+}
+
+.slot-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 1), 1fr);
+  gap: 22px;
+  align-content: center;
+}
+
+.size-xl .slot-grid {
+  grid-template-columns: minmax(0, 1240px);
+  justify-content: center;
+}
+
+.slot {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 26px 28px;
+  background: linear-gradient(170deg, rgba(18, 40, 64, .72), rgba(4, 12, 22, .8));
+  border: 1px solid rgba(160, 210, 235, .16);
+  border-top: 3px solid var(--blue);
+  backdrop-filter: blur(14px);
+  border-radius: 6px;
+  transition: border-color .5s ease, box-shadow .5s ease, transform .4s ease;
+}
+
+.slot.rolling {
+  border-top-color: var(--teal);
+  border-color: rgba(37, 198, 192, .45);
+  box-shadow: 0 0 32px rgba(37, 198, 192, .25), inset 0 0 20px rgba(37, 198, 192, .08);
+  animation: slotJitter .12s steps(2) infinite;
+}
+
+.slot.landed {
+  border-color: rgba(245, 185, 66, .55);
+  border-top-color: var(--gold);
+  box-shadow: 0 0 70px rgba(245, 185, 66, .26), inset 0 0 40px rgba(245, 185, 66, .08);
+  animation: cardLandPunch .65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.slot.confirmed {
+  border-top-color: var(--green);
+  border-color: rgba(16, 169, 125, .5);
+  box-shadow: 0 0 45px rgba(16, 169, 125, .2), inset 0 0 30px rgba(16, 169, 125, .06);
+}
+
+.slot-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--muted);
+  font: 500 13px 'DM Mono', monospace;
+  letter-spacing: .2em;
+}
+
+.slot-cat {
+  color: var(--navy);
+  background: var(--teal);
+  padding: 4px 10px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  border-radius: 2px;
+}
+
+.slot-bib {
+  margin: 14px 0 10px;
+  font: 500 96px/1 'DM Mono', monospace;
+  letter-spacing: -.05em;
+  color: var(--white);
+  font-variant-numeric: tabular-nums;
+}
+
+.slot-bib > span {
+  display: inline-block;
+}
+
+.slot.rolling .roll-text {
+  color: rgba(170, 225, 235, .55);
+  filter: blur(1.2px);
+  animation: jitter .12s steps(2) infinite;
+}
+
+.slot.landed .slot-bib {
+  color: var(--gold);
+  text-shadow: 0 0 22px rgba(245, 185, 66, .55);
+}
+
+.slot-name-wrap {
+  min-height: 34px;
+}
+
+.slot-name {
+  font: 700 30px/1.1 'Barlow Condensed', sans-serif;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.slot-confirm {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  margin-top: 14px;
+  color: var(--green);
+  font: 500 13px 'DM Mono', monospace;
+  letter-spacing: .2em;
+}
+
+.slot-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .12) 50%, transparent 65%);
+  transform: translateX(-120%);
+}
+
+.slot.landed .slot-sheen {
+  animation: sheen 1.2s ease-out .1s 1;
+}
+
+.size-l .slot {
+  padding: 40px;
+}
+
+.size-l .slot-bib {
+  font-size: 170px;
+  margin: 22px 0 16px;
+}
+
+.size-l .slot-name {
+  font-size: 48px;
+}
+
+.size-l .slot-name-wrap {
+  min-height: 54px;
+}
+
+.size-m .slot {
+  padding: 34px 26px;
+  min-height: 420px;
+}
+
+.size-m .slot-bib {
+  font-size: 112px;
+}
+
+.size-m .slot-name {
+  font-size: 34px;
+}
+
+.size-s .slot-bib {
+  font-size: 80px;
+}
+
+.size-s .slot-name {
+  font-size: 26px;
+}
+
+.size-xl .slot {
+  align-items: center;
+  text-align: center;
+  padding: 48px 60px 56px;
+}
+
+.size-xl .slot-top {
+  width: 100%;
+  font-size: 16px;
+}
+
+.size-xl .slot-bib {
+  font-size: 300px;
+  letter-spacing: -.06em;
+  margin: 26px 0 18px;
+}
+
+.size-xl .slot-name {
+  font-size: 76px;
+}
+
+.size-xl .slot-name-wrap {
+  min-height: 84px;
+}
+
+.size-xl .slot-confirm {
+  align-self: center;
+  font-size: 16px;
+}
+
+.draw-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 30px;
+  color: var(--muted);
+  font: 500 14px 'DM Mono', monospace;
+  letter-spacing: .3em;
+}
+
+.draw-status i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 12px var(--teal);
+  animation: pulse .8s infinite;
+}
+
+/* ---------- G. Next draw ---------- */
+.scene-next {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 80px;
+}
+
+.next-done {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 70px;
+  color: #c3d3df;
+  font: 500 16px 'DM Mono', monospace;
+  letter-spacing: .2em;
+}
+
+.next-done .check {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: var(--navy);
+  background: var(--green);
+  border-radius: 4px;
+}
+
+.scene-next h2 {
+  margin: 0;
+  font: 800 200px/.86 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  max-width: 1600px;
+}
+
+.is-grand .scene-next h2 {
+  background: linear-gradient(100deg, #fff 10%, var(--gold) 70%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.next-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 40px;
+  color: var(--gold);
+  font: 500 18px 'DM Mono', monospace;
+  letter-spacing: .24em;
+}
+
+.next-bar {
+  margin-top: 60px;
+  width: 640px;
+  height: 2px;
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--blue), var(--green), transparent);
+}
+
+/* ---------- H. Final ceremony ---------- */
+.scene-final {
+  display: flex;
+  flex-direction: column;
+  padding-top: 24px;
+}
+
+.scene-final .eyebrow {
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.scene-final h2 {
+  margin: 0 0 34px;
+  font: 800 104px/.9 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -.02em;
+}
+
+.scene-final h2 em {
+  font-style: normal;
+  background: linear-gradient(100deg, #fff, var(--gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.final-grid {
+  display: grid;
+  grid-template-columns: 1.3fr repeat(4, 1fr);
+  gap: 18px;
+  flex: 1;
+  min-height: 0;
+}
+
+.final-col {
+  padding: 22px 22px 16px;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.final-col.grand {
+  border-color: rgba(245, 185, 66, .5);
+  box-shadow: 0 0 60px rgba(245, 185, 66, .18);
+}
+
+.final-head {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding-bottom: 14px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid rgba(160, 210, 235, .14);
+  color: var(--teal);
+}
+
+.final-head div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--white);
+  font: 700 22px/1 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+}
+
+.final-head small {
+  color: var(--muted);
+  font: 500 11px 'DM Mono', monospace;
+  letter-spacing: .2em;
+}
+
+.final-col.grand .final-head {
+  color: var(--gold);
+}
+
+.final-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.final-col li {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(160, 210, 235, .06);
+}
+
+.final-col li b {
+  color: var(--gold);
+  font: 500 20px 'DM Mono', monospace;
+}
+
+.final-col li span {
+  font: 600 18px 'Barlow Condensed', sans-serif;
+  letter-spacing: .03em;
+  color: #dbe6ee;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.final-col.grand li {
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 18px;
+  border: 0;
+}
+
+.final-col.grand li b {
+  font-size: 76px;
+  letter-spacing: -.05em;
+  text-shadow: 0 0 24px rgba(245, 185, 66, .5);
+}
+
+.final-col.grand li span {
+  font-size: 32px;
+  white-space: normal;
+}
+
+.final-thanks {
+  margin: 22px 0 0;
+  color: var(--muted);
+  font: 500 13px 'DM Mono', monospace;
+  letter-spacing: .26em;
+  text-align: center;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes sweepA {
+  0%, 100% { transform: rotate(31deg) translateX(-260px); }
+  50% { transform: rotate(31deg) translateX(340px); }
+}
+
+@keyframes sweepB {
+  0%, 100% { transform: rotate(-26deg) translateX(200px); }
+  50% { transform: rotate(-26deg) translateX(-300px); }
+}
+
+@keyframes trackRun {
+  to { background-position: 0 44px, 0 44px; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: .45; transform: scale(.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ringSweep {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes jitter {
+  0% { transform: translateY(-3px); }
+  100% { transform: translateY(3px); }
+}
+
+@keyframes sheen {
+  to { transform: translateX(120%); }
+}
+
+@keyframes liquidGlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes titleFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(-0.3deg); }
+}
+
+@keyframes scanSweep {
+  0% { transform: translateX(-100%); }
+  40%, 100% { transform: translateX(100%); }
+}
+
+@keyframes grandPulse {
+  0% { box-shadow: 0 0 20px rgba(245, 185, 66, 0.15); border-left-color: var(--gold); }
+  100% { box-shadow: 0 0 45px rgba(245, 185, 66, 0.4); border-left-color: #ffe680; }
+}
+
+@keyframes floatSmall {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes spinReverse {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes coreBreathing {
+  0% { transform: scale(0.98); box-shadow: 0 0 100px rgba(0, 104, 181, 0.3); }
+  100% { transform: scale(1.02); box-shadow: 0 0 160px rgba(37, 198, 192, 0.4); }
+}
+
+@keyframes slotJitter {
+  0% { transform: translateY(-1.5px) scale(0.998); }
+  100% { transform: translateY(1.5px) scale(1.002); }
+}
+
+@keyframes radarPing {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(3.2); opacity: 0; }
+}
+
+@keyframes cardLandPunch {
+  0% { transform: scale(0.92); }
+  50% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+/* Live projector stage intentionally ignores OS prefers-reduced-motion to guarantee cinematic event display */
+
+
+
+
+/* ==========================================================================
+   CINEMATIC SINGLE WINNER ARENA STYLES
+   "ONE WINNER. ONE MOMENT. ONE GRAND REVEAL."
+   ========================================================================== */
+
+.single-winner-stage {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  padding: 16px 0 6px;
+  position: relative;
+  z-index: 10;
+}
+
+/* Top Meta Bar */
+.single-stage-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 28px;
+  background: rgba(7, 21, 37, 0.65);
+  border: 1px solid rgba(160, 210, 235, 0.15);
+  border-radius: 8px;
+  backdrop-filter: blur(16px);
+  margin-bottom: 24px;
+}
+
+.single-prize-tag {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.single-prize-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 6px;
+  background: rgba(0, 104, 181, 0.2);
+  border: 1px solid rgba(37, 198, 192, 0.4);
+  color: var(--teal);
+}
+
+.is-grand .single-prize-icon {
+  background: rgba(245, 185, 66, 0.15);
+  border-color: rgba(245, 185, 66, 0.6);
+  color: var(--gold);
+}
+
+.single-prize-eyebrow {
+  display: block;
+  font: 500 11px 'DM Mono', monospace;
+  letter-spacing: 0.22em;
+  color: var(--teal);
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.single-prize-tag h3 {
+  margin: 0;
+  font: 700 28px 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.is-grand .single-prize-tag h3 {
+  color: var(--gold);
+}
+
+/* Central Progress Badge */
+.single-draw-progress {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 28px;
+  background: rgba(4, 12, 22, 0.8);
+  border: 1px solid rgba(37, 198, 192, 0.45);
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(37, 198, 192, 0.2);
+}
+
+.progress-label {
+  font: 500 10px 'DM Mono', monospace;
+  letter-spacing: 0.25em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.progress-value {
+  font: 500 16px 'DM Mono', monospace;
+  letter-spacing: 0.18em;
+  color: var(--white);
+}
+
+.progress-value strong {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* Right Eligible Count */
+.single-eligible-tag {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.eligible-label {
+  font: 500 11px 'DM Mono', monospace;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.eligible-value {
+  font: 500 18px 'DM Mono', monospace;
+  letter-spacing: 0.12em;
+  color: var(--teal);
+}
+
+.eligible-value strong {
+  color: var(--white);
+}
+
+/* Main Dramatic Visual Arena */
+.single-arena-core {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+/* Volumetric Golden Spotlight Beam */
+.hero-spotlight-beam {
+  position: absolute;
+  top: -120px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 900px;
+  height: 900px;
+  background: radial-gradient(ellipse at 50% 0%, rgba(245, 185, 66, 0.32) 0%, rgba(245, 185, 66, 0.08) 50%, transparent 80%);
+  filter: blur(45px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Tunnel Horizon Rings */
+.tunnel-horizon-ring {
+  position: absolute;
+  width: 860px;
+  height: 860px;
+  border-radius: 50%;
+  border: 1px solid rgba(37, 198, 192, 0.15);
+  box-shadow: 0 0 60px rgba(0, 104, 181, 0.12);
+  pointer-events: none;
+  animation: spin 50s linear infinite;
+  z-index: 1;
+}
+
+/* The Monumental Hero Card */
+.single-hero-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: 520px;
+  padding: 36px 48px 42px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(165deg, rgba(14, 32, 54, 0.88), rgba(4, 10, 18, 0.94));
+  border: 1px solid rgba(160, 210, 235, 0.22);
+  border-top: 4px solid var(--blue);
+  border-radius: 12px;
+  backdrop-filter: blur(24px);
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+.single-hero-card.drawing {
+  border-top-color: var(--teal);
+  border-color: rgba(37, 198, 192, 0.5);
+  box-shadow: 0 0 80px rgba(37, 198, 192, 0.3), inset 0 0 50px rgba(37, 198, 192, 0.08);
+}
+
+.single-hero-card.reveal {
+  border-color: rgba(245, 185, 66, 0.65);
+  border-top-color: var(--gold);
+  box-shadow: 0 0 120px rgba(245, 185, 66, 0.35), inset 0 0 60px rgba(245, 185, 66, 0.12);
+}
+
+.single-hero-card.confirm {
+  border-top-color: var(--green);
+  border-color: rgba(16, 169, 125, 0.6);
+  box-shadow: 0 0 100px rgba(16, 169, 125, 0.3), inset 0 0 50px rgba(16, 169, 125, 0.08);
+}
+
+/* Header Badge */
+.hero-card-header {
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.prep-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--teal);
+  font: 500 13px 'DM Mono', monospace;
+  letter-spacing: 0.28em;
+  padding: 6px 18px;
+  background: rgba(37, 198, 192, 0.1);
+  border: 1px solid rgba(37, 198, 192, 0.35);
+  border-radius: 4px;
+}
+
+.rolling-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--teal);
+  font: 500 13px 'DM Mono', monospace;
+  letter-spacing: 0.22em;
+  padding: 6px 18px;
+  background: rgba(0, 104, 181, 0.25);
+  border: 1px solid var(--teal);
+  border-radius: 4px;
+  animation: pulse 1.2s infinite;
+}
+
+.winner-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--gold);
+  font: 700 15px 'DM Mono', monospace;
+  letter-spacing: 0.3em;
+  padding: 8px 24px;
+  background: rgba(245, 185, 66, 0.15);
+  border: 1px solid rgba(245, 185, 66, 0.6);
+  border-radius: 4px;
+  box-shadow: 0 0 25px rgba(245, 185, 66, 0.35);
+}
+
+.pulse-dot-cyan {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 10px var(--teal);
+  animation: pulse 1.4s infinite;
+}
+
+.pulse-dot-gold {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 10px var(--gold);
+  animation: pulse 0.8s infinite;
+}
+
+/* Enormous Central Bib Display */
+.hero-bib-container {
+  min-height: 230px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 12px 0 16px;
+}
+
+.hero-bib-text {
+  font-family: 'DM Mono', monospace;
+  font-size: 210px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--white);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.hero-bib-text.cycling {
+  color: rgba(170, 225, 235, 0.7);
+  filter: blur(1.5px);
+  animation: slotJitter 0.08s steps(2) infinite;
+  text-shadow: 0 0 40px rgba(37, 198, 192, 0.4);
+}
+
+.hero-bib-text.locked {
+  color: var(--gold);
+  text-shadow: 0 0 50px rgba(245, 185, 66, 0.65), 0 0 100px rgba(245, 185, 66, 0.3);
+}
+
+/* Participant Details Revealed Underneath */
+.hero-winner-details {
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.winner-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-winner-name {
+  margin: 0;
+  font: 800 68px/1.05 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--white);
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+}
+
+.hero-winner-meta {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.hero-category-pill {
+  font: 600 13px 'DM Mono', monospace;
+  letter-spacing: 0.2em;
+  padding: 5px 14px;
+  border-radius: 4px;
+  background: var(--teal);
+  color: var(--navy);
+  text-transform: uppercase;
+}
+
+.hero-congrats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 15px 'DM Mono', monospace;
+  letter-spacing: 0.24em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+/* Confirmed Stamp */
+.hero-confirmed-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 10px 24px;
+  border-radius: 6px;
+  background: rgba(16, 169, 125, 0.2);
+  border: 1px solid var(--green);
+  color: var(--green);
+  font: 600 15px 'DM Mono', monospace;
+  letter-spacing: 0.22em;
+  box-shadow: 0 0 30px rgba(16, 169, 125, 0.25);
+}
+
+/* Scanner Line during drawing */
+.hero-scanner-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--teal), var(--gold), transparent);
+  box-shadow: 0 0 16px var(--teal);
+  animation: scanSweep 1s linear infinite;
+}
+
+/* Card Sheen */
+.hero-card-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.1) 50%, transparent 65%);
+  transform: translateX(-120%);
+}
+
+.single-hero-card.reveal .hero-card-sheen {
+  animation: sheen 1.2s ease-out 0.2s 1;
+}
+
+/* ==========================================================================
+   CINEMATIC VAULT & SLOT MACHINE DRAW ANIMATION STYLES
+   - 3D Floating Bib Cards Swarm
+   - Gravitational Ingestion Vortex
+   - Seismic Rattle Vault Box
+   - Multi-Reel Mechanical Slot Machine Drum
+   ========================================================================== */
+
+/* 1. 3D Floating Bib Cards Swarm */
+.floating-swarm-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.swarm-bib-card {
+  width: 140px;
+  height: 84px;
+  margin-left: -70px;
+  margin-top: -42px;
+  border-radius: 6px;
+  background: rgba(7, 21, 37, 0.82);
+  border: 1px solid rgba(37, 198, 192, 0.45);
+  box-shadow: 0 0 20px rgba(0, 104, 181, 0.35), inset 0 0 14px rgba(37, 198, 192, 0.12);
+  backdrop-filter: blur(8px);
+  padding: 8px 10px;
+  transform-style: preserve-3d;
+}
+
+.swarm-card-inner {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.swarm-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 500 8px 'DM Mono', monospace;
+  letter-spacing: 0.12em;
+}
+
+.swarm-card-event {
+  color: var(--teal);
+}
+
+.swarm-card-cat {
+  color: var(--gold);
+  background: rgba(245, 185, 66, 0.15);
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+.swarm-card-bib {
+  font: 700 32px/1 'DM Mono', monospace;
+  letter-spacing: -0.04em;
+  color: var(--white);
+  text-align: center;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+}
+
+.swarm-card-footer {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font: 500 7px 'DM Mono', monospace;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+}
+
+.swarm-card-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--teal);
+}
+
+/* 2. Central Mystery Vault Box */
+.mystery-vault-box {
+  position: relative;
+  width: 100%;
+  max-width: 860px;
+  min-height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+}
+
+.vault-pedestal {
+  position: absolute;
+  bottom: -20px;
+  left: 5%;
+  right: 5%;
+  height: 30px;
+  background: radial-gradient(ellipse at center, rgba(37, 198, 192, 0.28) 0%, rgba(0, 104, 181, 0.08) 50%, transparent 80%);
+  filter: blur(12px);
+  pointer-events: none;
+}
+
+.vault-chamber {
+  position: relative;
+  width: 100%;
+  min-height: 230px;
+  border-radius: 12px;
+  background: rgba(4, 12, 22, 0.92);
+  border: 1px solid rgba(160, 210, 235, 0.25);
+  box-shadow: inset 0 0 50px rgba(0, 104, 181, 0.3), 0 0 40px rgba(0, 0, 0, 0.9);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vault-interior {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Vault Mechanical Doors */
+.vault-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  z-index: 10;
+  background: linear-gradient(175deg, #0b1a2e 0%, #06111e 60%, #030810 100%);
+  border: 1px solid rgba(37, 198, 192, 0.35);
+  box-shadow: inset 0 0 30px rgba(0, 104, 181, 0.5), 0 0 25px rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vault-door.door-left {
+  left: 0;
+  border-right: 2px solid var(--gold);
+}
+
+.vault-door.door-right {
+  right: 0;
+  border-left: 2px solid var(--gold);
+}
+
+.door-panel-texture {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.panel-bolt {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 8px var(--gold);
+}
+
+.panel-bolt.top {
+  top: 14px;
+}
+
+.panel-bolt.bottom {
+  bottom: 14px;
+}
+
+.panel-seam-light {
+  position: absolute;
+  top: 20%;
+  bottom: 20%;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--teal), transparent);
+}
+
+.door-chevron {
+  font: 700 24px 'DM Mono', monospace;
+  letter-spacing: 0.3em;
+  color: rgba(37, 198, 192, 0.4);
+}
+
+/* Seismic Rattle Keyframes */
+.mystery-vault-box.is-rattling .vault-chamber {
+  animation: vaultRattle 0.08s ease-in-out infinite;
+  border-color: rgba(245, 185, 66, 0.7);
+  box-shadow: 0 0 60px rgba(245, 185, 66, 0.5), inset 0 0 40px rgba(245, 185, 66, 0.3);
+}
+
+@keyframes vaultRattle {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(-3px, 2px) rotate(-0.5deg); }
+  50% { transform: translate(3px, -2px) rotate(0.5deg); }
+  75% { transform: translate(-2px, -3px) rotate(-0.3deg); }
+  100% { transform: translate(2px, 3px) rotate(0.3deg); }
+}
+
+/* Ingestion Vortex Portal */
+.vault-vortex-portal {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.vortex-core-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px dashed var(--teal);
+  box-shadow: 0 0 30px var(--teal);
+  animation: vortexSpin 3s linear infinite;
+}
+
+.vortex-core-ring.ring-1 {
+  width: 220px;
+  height: 220px;
+  border-color: var(--teal);
+  animation-duration: 2s;
+}
+
+.vortex-core-ring.ring-2 {
+  width: 150px;
+  height: 150px;
+  border-color: var(--gold);
+  animation-direction: reverse;
+  animation-duration: 1.5s;
+}
+
+.vortex-core-ring.ring-3 {
+  width: 80px;
+  height: 80px;
+  border-color: #fff;
+  animation-duration: 0.8s;
+}
+
+@keyframes vortexSpin {
+  0% { transform: rotate(0deg) scale(0.95); opacity: 0.7; }
+  50% { transform: rotate(180deg) scale(1.05); opacity: 1; }
+  100% { transform: rotate(360deg) scale(0.95); opacity: 0.7; }
+}
+
+.vortex-label {
+  position: relative;
+  z-index: 15;
+  font: 700 12px 'DM Mono', monospace;
+  letter-spacing: 0.3em;
+  color: var(--teal);
+  background: rgba(3, 8, 16, 0.9);
+  padding: 4px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--teal);
+}
+
+/* Volumetric Flash when Opening */
+.vault-open-flash {
+  position: absolute;
+  inset: -60px;
+  border-radius: 20px;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.9) 0%, rgba(245, 185, 66, 0.6) 40%, rgba(37, 198, 192, 0.2) 70%, transparent 100%);
+  pointer-events: none;
+  z-index: 15;
+}
+
+/* 3. Slot Machine Drum Console */
+.slot-machine-console {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 12px 16px;
+}
+
+.slot-bezel-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px 8px;
+  border-bottom: 1px solid rgba(160, 210, 235, 0.12);
+  margin-bottom: 8px;
+}
+
+.slot-bezel-title {
+  font: 600 11px 'DM Mono', monospace;
+  letter-spacing: 0.28em;
+  color: var(--teal);
+  text-transform: uppercase;
+}
+
+.slot-bezel-indicators {
+  display: flex;
+  gap: 8px;
+}
+
+.reel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(137, 160, 183, 0.3);
+  transition: all 0.3s;
+}
+
+.reel-dot.spinning {
+  background: var(--teal);
+  box-shadow: 0 0 10px var(--teal);
+  animation: pulse 0.5s infinite;
+}
+
+.reel-dot.locked {
+  background: var(--gold);
+  box-shadow: 0 0 12px var(--gold);
+}
+
+/* Reel Cluster Container */
+.slot-reels-cluster {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+/* Single Cylindrical Reel Drum */
+.slot-drum-cylinder {
+  position: relative;
+  width: 110px;
+  height: 180px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #02070f 0%, #081729 50%, #02070f 100%);
+  border: 2px solid rgba(160, 210, 235, 0.2);
+  box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.95), 0 8px 24px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.slot-drum-cylinder.is-spinning {
+  border-color: var(--teal);
+  box-shadow: 0 0 25px rgba(37, 198, 192, 0.35), inset 0 0 20px rgba(37, 198, 192, 0.15);
+}
+
+.slot-drum-cylinder.is-landed {
+  border-color: var(--gold);
+  box-shadow: 0 0 35px rgba(245, 185, 66, 0.45), inset 0 0 20px rgba(245, 185, 66, 0.2);
+}
+
+/* 3D Cylindrical Shadow Overlays */
+.drum-curve-shadow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 48px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.drum-curve-shadow.top {
+  top: 0;
+  background: linear-gradient(to bottom, rgba(2, 7, 15, 0.98) 0%, rgba(2, 7, 15, 0.6) 60%, transparent 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.drum-curve-shadow.bottom {
+  bottom: 0;
+  background: linear-gradient(to top, rgba(2, 7, 15, 0.98) 0%, rgba(2, 7, 15, 0.6) 60%, transparent 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Center Viewport & Digit Text */
+.drum-viewport {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.drum-digit {
+  font-family: 'DM Mono', monospace;
+  font-size: 140px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: slashed-zero tabular-nums;
+  user-select: none;
+}
+
+.drum-digit.spinning-text {
+  color: rgba(170, 225, 235, 0.85);
+  filter: blur(2px);
+  text-shadow: 0 0 30px rgba(37, 198, 192, 0.5);
+}
+
+.drum-digit.locked-text {
+  color: var(--gold);
+  text-shadow: 0 0 45px rgba(245, 185, 66, 0.75), 0 0 90px rgba(245, 185, 66, 0.4);
+}
+
+.drum-lock-rim {
+  position: absolute;
+  inset: -4px;
+  border-radius: 12px;
+  border: 3px solid var(--gold);
+  box-shadow: 0 0 25px var(--gold);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.slot-glass-reflection {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(130deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 40%, transparent 60%);
+  z-index: 8;
+}
+
+/* Bottom Live Status Bar */
+.single-stage-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px 0;
+  color: var(--muted);
+  font: 500 13px 'DM Mono', monospace;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.status-beacon {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 10px var(--teal);
+  animation: pulse 1s infinite;
+}
+
+.mode-reveal .status-beacon,
+.mode-confirm .status-beacon {
+  background: var(--gold);
+  box-shadow: 0 0 12px var(--gold);
+}
+
+/* ==========================================================================
+   PRIZE PHOTO SHOWCASE & GRAND PRIZE BOX STYLES
+   - Split Layout for Prize Photo Showcase + Grand Prize Box
+   - Blank Photo Frame Luxury Placeholder
+   - Grand Prize Box Crest & Golden Ribbons
+   ========================================================================== */
+
+/* Split Arena Layout */
+.arena-split-layout {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1680px;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 32px;
+}
+
+.arena-prize-column {
+  width: 440px;
+  flex-shrink: 0;
+  display: flex;
+}
+
+.arena-box-column {
+  flex: 1;
+  max-width: 1140px;
+  display: flex;
+}
+
+/* Official Prize Photo Card */
+.prize-photo-card {
+  width: 100%;
+  border-radius: 12px;
+  background: linear-gradient(170deg, rgba(14, 34, 56, 0.88) 0%, rgba(4, 12, 22, 0.96) 100%);
+  border: 1px solid rgba(160, 210, 235, 0.2);
+  border-top: 3px solid var(--gold);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(0, 104, 181, 0.2);
+  backdrop-filter: blur(16px);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.prize-photo-card.is-grand-prize {
+  border-top-color: var(--gold);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9), 0 0 45px rgba(245, 185, 66, 0.25);
+}
+
+.prize-photo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.prize-photo-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 11px 'DM Mono', monospace;
+  letter-spacing: 0.22em;
+  color: var(--teal);
+  text-transform: uppercase;
+}
+
+.prize-tier-badge {
+  font: 700 10px 'DM Mono', monospace;
+  letter-spacing: 0.2em;
+  padding: 3px 8px;
+  border-radius: 3px;
+  background: rgba(0, 104, 181, 0.25);
+  border: 1px solid var(--teal);
+  color: var(--teal);
+  text-transform: uppercase;
+}
+
+.prize-tier-badge.grand {
+  background: rgba(245, 185, 66, 0.18);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* Blank Prize Photo Frame */
+.prize-photo-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(245, 185, 66, 0.35);
+  background: #02060d;
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.9);
+  margin-bottom: 18px;
+}
+
+.prize-photo-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.prize-photo-blank {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.blank-spotlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(245, 185, 66, 0.15) 0%, rgba(37, 198, 192, 0.05) 50%, transparent 80%);
+  pointer-events: none;
+}
+
+.blank-watermark {
+  position: absolute;
+  color: rgba(245, 185, 66, 0.08);
+  pointer-events: none;
+}
+
+.blank-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.blank-camera-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 20px;
+  background: rgba(7, 21, 37, 0.85);
+  border: 1px solid rgba(37, 198, 192, 0.4);
+  color: var(--teal);
+  font: 500 11px 'DM Mono', monospace;
+  letter-spacing: 0.22em;
+}
+
+.blank-prize-name {
+  margin: 0;
+  font: 700 20px 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  text-transform: uppercase;
+}
+
+.blank-subtext {
+  margin: 0;
+  font: 500 10px 'DM Mono', monospace;
+  letter-spacing: 0.25em;
+  color: var(--muted);
+}
+
+/* Metallic Corner Accents */
+.photo-corner {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: var(--gold);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.photo-corner.tl {
+  top: 6px;
+  left: 6px;
+  border-width: 2px 0 0 2px;
+}
+
+.photo-corner.tr {
+  top: 6px;
+  right: 6px;
+  border-width: 2px 2px 0 0;
+}
+
+.photo-corner.bl {
+  bottom: 6px;
+  left: 6px;
+  border-width: 0 0 2px 2px;
+}
+
+.photo-corner.br {
+  bottom: 6px;
+  right: 6px;
+  border-width: 0 2px 2px 0;
+}
+
+.photo-lens-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(130deg, rgba(255, 255, 255, 0.08) 0%, transparent 40%);
+}
+
+/* Prize Details Under Photo */
+.prize-photo-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.prize-rule-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.single-rule-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 700 11px 'DM Mono', monospace;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  background: rgba(245, 185, 66, 0.12);
+  border: 1px solid rgba(245, 185, 66, 0.35);
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+
+.prize-category-tag {
+  font: 500 11px 'DM Mono', monospace;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+}
+
+.prize-showcase-title {
+  margin: 4px 0 0;
+  font: 800 32px/1.05 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.is-grand-prize .prize-showcase-title {
+  color: var(--gold);
+  text-shadow: 0 0 20px rgba(245, 185, 66, 0.35);
+}
+
+.prize-showcase-desc {
+  margin: 0;
+  font: 400 14px/1.4 'Manrope', sans-serif;
+  color: #a4b8cc;
+}
+
+.prize-card-glow-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--teal), var(--gold), transparent);
+}
+
+/* Grand Prize Box Crest & Seal */
+.grand-prize-box-crest {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 18px;
+  background: rgba(4, 12, 22, 0.95);
+  border: 1px solid var(--gold);
+  border-radius: 20px;
+  color: var(--gold);
+  font: 700 11px 'DM Mono', monospace;
+  letter-spacing: 0.28em;
+  box-shadow: 0 0 20px rgba(245, 185, 66, 0.35);
+  z-index: 15;
+}
+
+.crest-gold-icon {
+  color: var(--gold);
+}
+
+.crest-star {
+  color: var(--gold);
+  font-size: 13px;
+}
+
+.grand-box-center-seal {
+  position: absolute;
+  z-index: 14;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f5b942 0%, #aa820a 100%);
+  border: 2px solid #fff;
+  box-shadow: 0 0 25px rgba(245, 185, 66, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #03070d;
+}
+
+.panel-gold-ribbon {
+  position: absolute;
+  background: linear-gradient(90deg, rgba(245, 185, 66, 0.3), rgba(245, 185, 66, 0.8), rgba(245, 185, 66, 0.3));
+  box-shadow: 0 0 12px rgba(245, 185, 66, 0.5);
+}
+
+.panel-gold-ribbon.horizontal {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 3px;
+  transform: translateY(-50%);
+}
+
+
+/* ==========================================================================
+   NEW_FRONTEND MIGRATION: Shuffle State, Draw Box, Reel Window & Prize Photo
+   ========================================================================== */
+
+/* ---------- Header Progress Bar Fill ---------- */
+.tier-pip {
+  width: 110px;
+  white-space: nowrap;
+}
+
+.tier-pip i b {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--gold);
+  transition: width 0.6s ease;
+}
+
+.tier-pip.done i {
+  box-shadow: none;
+}
+
+/* ---------- Prize Photo Card ---------- */
+.prize-photo {
+  position: relative;
+  width: 560px;
+  height: 460px;
+  padding: 18px;
+  background: linear-gradient(160deg, rgba(20, 40, 64, 0.75), rgba(5, 14, 26, 0.75));
+  border: 1px solid rgba(160, 210, 235, 0.22);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.45), 0 0 90px rgba(0, 104, 181, 0.25);
+  box-sizing: border-box;
+}
+
+.prize-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-blank {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  color: rgba(160, 190, 210, 0.4);
+  border: 1px dashed rgba(160, 210, 235, 0.25);
+  background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.015) 0 14px, transparent 14px 28px);
+  font: 500 13px 'DM Mono', monospace;
+  letter-spacing: 0.3em;
+}
+
+.photo-tag {
+  position: absolute;
+  left: 50%;
+  bottom: -16px;
+  transform: translateX(-50%);
+  background: var(--navy);
+  border: 1px solid rgba(37, 198, 192, 0.45);
+  padding: 8px 18px;
+  color: var(--teal);
+  font: 500 13px 'DM Mono', monospace;
+  letter-spacing: 0.24em;
+  white-space: nowrap;
+  z-index: 5;
+}
+
+.prize-photo .corner {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--teal);
+}
+
+.corner.tl { left: -6px; top: -6px; border-right: 0; border-bottom: 0; }
+.corner.tr { right: -6px; top: -6px; border-left: 0; border-bottom: 0; }
+.corner.bl { left: -6px; bottom: -6px; border-right: 0; border-top: 0; }
+.corner.br { right: -6px; bottom: -6px; border-left: 0; border-top: 0; }
+
+.scene-intro.grand .prize-photo {
+  border-color: rgba(245, 185, 66, 0.5);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.45), 0 0 140px rgba(245, 185, 66, 0.3);
+}
+
+.scene-intro.grand .corner {
+  border-color: var(--gold);
+}
+
+.scene-intro.grand .photo-tag {
+  color: var(--gold);
+  border-color: rgba(245, 185, 66, 0.55);
+}
+
+.scene-intro.grand .photo-blank {
+  color: rgba(245, 185, 66, 0.45);
+  border-color: rgba(245, 185, 66, 0.3);
+}
+
+.intro-stats strong small {
+  font-size: 26px;
+  color: var(--muted);
+  margin-left: 4px;
+}
+
+/* ---------- Slot Machine Reels & Payline ---------- */
+.reel-window {
+  position: relative;
+  display: inline-flex;
+  gap: 0.05em;
+  padding: 0.04em 0.1em;
+  background: linear-gradient(180deg, #01050a, #0b1d30 50%, #01050a);
+  border: 1px solid rgba(160, 210, 235, 0.2);
+  box-shadow: inset 0 0.18em 0.3em rgba(0, 0, 0, 0.8), inset 0 -0.18em 0.3em rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(0, 0, 0, 0.5);
+}
+
+.reel {
+  position: relative;
+  display: block;
+  width: 0.66em;
+  height: 1.2em;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent);
+}
+
+.reel + .reel {
+  border-left: 1px solid rgba(160, 210, 235, 0.08);
+}
+
+.reel-strip {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.reel-strip span {
+  display: block;
+  height: 1.2em;
+  line-height: 1.2em;
+  text-align: center;
+}
+
+.reel-strip.spinning {
+  animation: reelSpin 0.34s linear infinite;
+  filter: blur(2px);
+}
+
+.reel-strip.stopped {
+  transition: transform 0.95s cubic-bezier(0.15, 0.85, 0.25, 1.12), filter 0.3s ease;
+  filter: none;
+}
+
+.payline {
+  position: absolute;
+  left: -0.08em;
+  right: -0.08em;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  background: linear-gradient(90deg, transparent, rgba(37, 198, 192, 0.7), transparent);
+  box-shadow: 0 0 10px rgba(37, 198, 192, 0.6);
+  pointer-events: none;
+}
+
+.slot.landed .payline {
+  background: linear-gradient(90deg, transparent, rgba(245, 185, 66, 0.8), transparent);
+  box-shadow: 0 0 12px rgba(245, 185, 66, 0.7);
+  opacity: 0.5;
+}
+
+.slot.landed .reel-window {
+  border-color: rgba(245, 185, 66, 0.45);
+}
+
+.slot.landed .slot-bib {
+  color: var(--gold);
+  text-shadow: 0 0 22px rgba(245, 185, 66, 0.55);
+}
+
+.size-xl .slot-grid {
+  grid-template-columns: minmax(0, 1240px);
+  justify-content: center;
+}
+
+.size-xl .slot {
+  align-items: center;
+  text-align: center;
+  padding: 48px 60px 56px;
+}
+
+.size-xl .slot-top {
+  width: 100%;
+  font-size: 16px;
+}
+
+.size-xl .slot-bib {
+  font-size: 230px;
+  margin: 26px 0 18px;
+}
+
+.size-xl .slot-name {
+  font-size: 76px;
+}
+
+.size-xl .slot-name-wrap {
+  min-height: 84px;
+}
+
+.size-xl .slot-confirm {
+  align-self: center;
+  font-size: 16px;
+}
+
+.size-l .slot { padding: 40px; }
+.size-l .slot-bib { font-size: 116px; margin: 22px 0 16px; }
+.size-l .slot-name { font-size: 48px; }
+.size-l .slot-name-wrap { min-height: 54px; }
+
+.size-m .slot { padding: 34px 26px; min-height: 420px; }
+.size-m .slot-bib { font-size: 70px; }
+.size-m .slot-name { font-size: 34px; }
+
+.size-s .slot-bib { font-size: 62px; }
+.size-s .slot-name { font-size: 26px; }
+
+/* ---------- D0. Shuffle: Floating Bib Cards -> Box -> Shake -> Open ---------- */
+.scene-shuffle {
+  position: relative;
+  overflow: visible;
+}
+
+.shuffle-cards {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 0;
+  height: 0;
+  z-index: 1;
+}
+
+.bib-card {
+  position: absolute;
+  width: 150px;
+  height: 92px;
+  margin: -46px 0 0 -75px;
+}
+
+.bib-card-inner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 16px;
+  background: linear-gradient(160deg, rgba(240, 247, 252, 0.96), rgba(205, 222, 235, 0.92));
+  color: var(--navy);
+  border-top: 6px solid var(--blue);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
+  animation: cardDrift 5s ease-in-out infinite;
+  box-sizing: border-box;
+}
+
+.bib-card:nth-child(3n) .bib-card-inner { border-top-color: var(--green); }
+.bib-card:nth-child(7n) .bib-card-inner { border-top-color: var(--gold); }
+.bib-card-inner small { font: 500 11px 'DM Mono', monospace; letter-spacing: 0.16em; color: #5b7184; }
+.bib-card-inner b { font: 500 38px/1 'DM Mono', monospace; letter-spacing: -0.03em; }
+
+.draw-box {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 480px;
+  height: 354px;
+  margin: -140px 0 0 -240px;
+  z-index: 10;
+}
+
+.draw-box.grand-box {
+  width: 530px;
+  height: 391px;
+  margin: -155px 0 0 -265px;
+}
+
+.box-shaker {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+/* Official Layered Gift Box Assembly (`Box_Closed.png`, `Box_Bottom_Open.png`, `Box_Lid_Open.png`, `Gold_Elipse.png`) */
+.gift-box-image-assembly {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+
+.gift-box-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Aligned geometry relative to `Box_Bottom_Open.png` (698x564) so bottom box anchors seamlessly across Closed -> Open */
+.gift-box-opened-body-layer {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+
+.gift-box-closed-layer {
+  left: -2.86%;
+  top: -47.87%;
+  width: 112.32%;
+  height: 147.87%;
+  z-index: 6;
+}
+
+/* Open Lid baseline at Live_Draw_Open.png suspended pose (offset relative to 698x564 body) */
+.gift-box-lid-layer {
+  left: -0.86%;
+  top: -111.7%;
+  width: 117.62%;
+  height: 118.97%;
+  z-index: 5;
+  transform-origin: 50% 62%;
+}
+
+.gift-box-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+/* Interior Golden Light Radiance (`Gold_Elipse.png`): Strictly scoped inside the open box cavity mouth rising toward lifted lid */
+.gift-box-cavity-radiance {
+  position: absolute;
+  left: 51.2%;
+  top: 18%;
+  width: 78%;
+  height: 42%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0;
+  z-index: 4;
+  will-change: transform, opacity;
+  -webkit-mask-image: radial-gradient(ellipse 44% 38% at 50% 62%, #000 0%, rgba(0, 0, 0, 0.55) 42%, transparent 78%);
+  mask-image: radial-gradient(ellipse 44% 38% at 50% 62%, #000 0%, rgba(0, 0, 0, 0.55) 42%, transparent 78%);
+}
+
+.gift-box-cavity-radiance-grand {
+  width: 82%;
+  height: 46%;
+}
+
+.gift-box-radiance-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Interactive Presentation Hotspot on Projector Screen */
+.gift-box-hit-area {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 6%;
+  bottom: 4%;
+  cursor: pointer !important;
+  z-index: 25;
+  border-radius: 28px;
+  background: transparent;
+  border: none;
+  outline: none;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stage-viewport.is-idle .gift-box-hit-area {
+  cursor: pointer !important;
+}
+
+.gift-box-hit-area:hover {
+  transform: scale(1.018);
+}
+
+.gift-box-hit-area:active {
+  transform: scale(0.982);
+}
+
+.step-shake .box-shaker {
+  animation: boxShake 0.5s ease-in-out 0.25s infinite;
+}
+
+.box-body {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  top: 70px;
+  bottom: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, #0a4f92 0%, #063767 55%, #04213f 100%);
+  border: 2px solid rgba(245, 185, 66, 0.75);
+  box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.45), 0 40px 80px rgba(0, 0, 0, 0.5);
+}
+
+.box-lid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 78px;
+  z-index: 3;
+  background: linear-gradient(180deg, #1478c6, #0a5aa0);
+  border: 2px solid rgba(245, 185, 66, 0.85);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+.ribbon {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 46px;
+  margin-left: -23px;
+  background: linear-gradient(90deg, #c98a17, var(--gold) 40%, #ffe3a1 50%, var(--gold) 60%, #c98a17);
+}
+
+.bow {
+  position: absolute;
+  left: 50%;
+  top: -38px;
+  width: 120px;
+  height: 44px;
+  margin-left: -60px;
+  background: radial-gradient(ellipse at 25% 60%, var(--gold) 0 36%, transparent 37%),
+    radial-gradient(ellipse at 75% 60%, var(--gold) 0 36%, transparent 37%),
+    radial-gradient(circle at 50% 80%, #ffe3a1 0 14%, transparent 15%);
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4));
+}
+
+.box-seam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: var(--gold);
+  opacity: 0;
+  z-index: 2;
+}
+
+.step-shake .box-seam {
+  animation: seamLeak 0.5s ease-in-out infinite;
+}
+
+.box-label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 22px;
+  background: var(--navy);
+  border: 1px solid rgba(245, 185, 66, 0.6);
+  white-space: nowrap;
+}
+
+.box-label small {
+  color: var(--muted);
+  font: 500 11px 'DM Mono', monospace;
+  letter-spacing: 0.2em;
+}
+
+.box-label b {
+  color: var(--gold);
+  font: 800 30px/1 'Barlow Condensed';
+  letter-spacing: 0.08em;
+}
+
+.box-glow {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 1420px;
+  height: 820px;
+  margin: -410px 0 0 -710px;
+  border-radius: 0;
+  background: radial-gradient(
+    ellipse 62% 52% at 50% 48%,
+    rgba(0, 104, 181, 0.22) 0%,
+    rgba(32, 184, 160, 0.1) 46%,
+    transparent 78%
+  );
+  animation: glowPulse 2.8s ease-in-out infinite;
+}
+
+.step-shake .box-glow {
+  animation-duration: 0.7s;
+}
+
+.box-rays {
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  width: 1400px;
+  height: 1400px;
+  margin: -700px 0 0 -700px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 217, 138, 0.55) 0 4deg, transparent 4deg 16deg);
+  -webkit-mask-image: radial-gradient(circle, #000 5%, transparent 62%);
+  mask-image: radial-gradient(circle, #000 5%, transparent 62%);
+  opacity: 0;
+  transform: scale(0.1);
+}
+
+.step-open .box-rays {
+  animation: raysOut 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.shuffle-flash {
+  position: absolute;
+  inset: -200px;
+  background: radial-gradient(circle at 50% 46%, #fff5d6, rgba(255, 217, 138, 0.6) 30%, transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.step-open .shuffle-flash {
+  animation: flash 1.1s ease-out forwards;
+}
+
+.shuffle-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--muted);
+  font: 500 13px 'DM Mono', monospace;
+  letter-spacing: 0.24em;
+}
+
+.shuffle-caption .eyebrow {
+  margin-bottom: 12px;
+  font-size: 20px;
+  color: var(--gold);
+}
+
+/* Grand Prize Box Specifics */
+.draw-box.grand-box {
+  width: 500px;
+  height: 380px;
+  margin: -150px 0 0 -250px;
+}
+
+.grand-box .box-body {
+  top: 84px;
+  background: linear-gradient(180deg, #ffd98a 0%, #f5b942 35%, #b97a10 100%);
+  border-color: #fff1c9;
+  box-shadow: inset 0 0 60px rgba(120, 70, 0, 0.4), 0 40px 100px rgba(0, 0, 0, 0.55), 0 0 120px rgba(245, 185, 66, 0.45);
+}
+
+.grand-box .box-lid {
+  height: 92px;
+  background: linear-gradient(180deg, #ffe7ad, #f2b13a);
+  border-color: #fff1c9;
+}
+
+.grand-box .ribbon {
+  width: 56px;
+  margin-left: -28px;
+  background: linear-gradient(90deg, #003f7a, var(--blue) 40%, #3d9be0 50%, var(--blue) 60%, #003f7a);
+}
+
+.grand-box .bow {
+  width: 150px;
+  height: 54px;
+  margin-left: -75px;
+  top: -46px;
+  background: radial-gradient(ellipse at 25% 60%, var(--blue) 0 36%, transparent 37%),
+    radial-gradient(ellipse at 75% 60%, var(--blue) 0 36%, transparent 37%),
+    radial-gradient(circle at 50% 80%, #3d9be0 0 14%, transparent 15%);
+}
+
+.grand-box .box-label {
+  border-color: var(--gold);
+}
+
+.grand-box .box-glow {
+  width: 1520px;
+  height: 880px;
+  margin: -440px 0 0 -760px;
+  background: radial-gradient(
+    ellipse 64% 52% at 50% 46%,
+    rgba(0, 104, 181, 0.24) 0%,
+    rgba(32, 184, 160, 0.12) 44%,
+    rgba(245, 185, 66, 0.05) 64%,
+    transparent 82%
+  );
+}
+
+.grand .step-shake .box-shaker,
+.scene-shuffle.grand.step-shake .box-shaker {
+  animation: boxShake 0.32s ease-in-out 0.25s infinite;
+}
+
+.grand-box .rays-2 {
+  transform: scale(0.1) rotate(8deg);
+  background: repeating-conic-gradient(from 8deg, rgba(255, 255, 255, 0.45) 0 2deg, transparent 2deg 16deg);
+}
+
+.step-open .grand-box .rays-2 {
+  animation: raysOut 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+}
+
+.scene-shuffle.grand .shuffle-flash {
+  background: radial-gradient(circle at 50% 46%, #fff, rgba(255, 217, 138, 0.8) 35%, transparent 75%);
+}
+
+.scene-shuffle.grand.step-open .shuffle-flash {
+  animation: flash 1.6s ease-out forwards;
+}
+
+.backdrop-shuffle .bd-spot {
+  opacity: 0.8;
+}
+
+/* Keyframe Animations for Reels and Shuffle Box */
+@keyframes reelSpin {
+  from { transform: translateY(0); }
+  to { transform: translateY(-12em); }
+}
+
+@keyframes cardDrift {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(6px, -14px) rotate(2deg); }
+}
+
+@keyframes boxShake {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  20% { transform: translate(-7px, -3px) rotate(-2.5deg); }
+  40% { transform: translate(6px, 2px) rotate(2deg); }
+  60% { transform: translate(-5px, -4px) rotate(-1.5deg); }
+  80% { transform: translate(7px, 1px) rotate(2.5deg); }
+}
+
+@keyframes seamLeak {
+  0%, 100% { opacity: 0.3; box-shadow: 0 0 10px 2px rgba(255, 217, 138, 0.5); }
+  50% { opacity: 1; box-shadow: 0 0 40px 10px rgba(255, 217, 138, 0.9); }
+}
+
+@keyframes glowPulse {
+  0%, 100% { transform: scale(0.92); opacity: 0.75; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+
+@keyframes raysOut {
+  0% { opacity: 0; transform: scale(0.1); }
+  30% { opacity: 1; }
+  100% { opacity: 0.8; transform: scale(1); }
+}
+
+@keyframes flash {
+  0% { opacity: 0; }
+  18% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+
+/* ==========================================================================
+   THE GRAND DRAW MACHINE — 4K Broadcast & 60 FPS Performance Architecture
+   ========================================================================== */
+
+/* Eliminate expensive backdrop-filter & SVG turbulence rasterization bottlenecks */
+.stage .glass {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: linear-gradient(160deg, rgba(16, 33, 54, 0.88), rgba(6, 14, 26, 0.92));
+}
+
+.bd-photo,
+.grain {
+  display: none !important;
+}
+
+.backdrop-BOX_ANIMATION .bd-spot,
+.backdrop-NUMBER_SELECTION .bd-spot {
+  opacity: 0.65;
+  background: radial-gradient(ellipse at 50% 54%, rgba(37, 198, 192, 0.2), transparent 48%);
+}
+
+.backdrop-BOX_REVEAL .bd-spot,
+.backdrop-WINNER_REVEAL .bd-spot,
+.backdrop-WINNER_CONFIRMED .bd-spot {
+  opacity: 1;
+  background: radial-gradient(ellipse at 50% 48%, rgba(245, 185, 66, 0.25), transparent 50%);
+}
+
+/* Main Cinematic Center-Focused Broadcast Stage (No Side Panels) */
+.gdm-arena {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+/* Back-Pass 4K Orbit Canvas (z=11: Orbiting Bibs Passing BEHIND the 3D Gift Box) */
+.grand-draw-orbit-back-canvas {
+  position: absolute;
+  left: -96px;
+  top: 0;
+  width: 1920px;
+  height: 100%;
+  pointer-events: none;
+  z-index: 11;
+}
+
+/* Front-Pass 4K Orbit & Particle Canvas (z=38: Orbiting Bibs Passing IN FRONT of Box + Gold Particles) */
+.grand-draw-fx-canvas {
+  position: absolute;
+  left: -96px;
+  top: 0;
+  width: 1920px;
+  height: 100%;
+  pointer-events: none;
+  z-index: 38;
+}
+
+.gdm-minimal-prize-caption {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 32;
+  font: 700 22px/1.1 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(226, 232, 240, 0.78);
+  text-shadow: 0 2px 14px rgba(2, 8, 20, 0.8);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.is-grand-arena .gdm-minimal-prize-caption {
+  color: var(--gold);
+}
+
+.gdm-preview-stage-banner {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: rgba(245, 185, 66, 0.16);
+  border: 1px solid rgba(245, 185, 66, 0.55);
+  color: #fde68a;
+  font: 700 11px 'DM Mono', monospace;
+  letter-spacing: 0.18em;
+  pointer-events: none;
+}
+
+/* Left Active Prize Showcase Panel */
+.gdm-left-panel {
+  position: relative;
+  z-index: 30;
+  padding: 28px;
+  border-radius: 14px;
+  background: linear-gradient(165deg, rgba(13, 25, 43, 0.92), rgba(7, 15, 27, 0.94));
+  border: 1px solid rgba(137, 160, 183, 0.18);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.42);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.is-grand-arena .gdm-left-panel {
+  border-color: rgba(245, 185, 66, 0.35);
+}
+
+.gdm-tier-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: rgba(0, 104, 181, 0.22);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  font: 600 12px 'DM Mono', monospace;
+  letter-spacing: 0.18em;
+  color: #7dd3fc;
+  text-transform: uppercase;
+}
+
+.is-grand-arena .gdm-tier-pill {
+  background: rgba(245, 185, 66, 0.16);
+  border-color: rgba(245, 185, 66, 0.45);
+  color: var(--gold);
+}
+
+.gdm-tier-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.gdm-prize-title {
+  margin: 0;
+  font: 800 36px/1.05 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.gdm-prize-visual-wrap {
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.gdm-prize-desc {
+  margin: 0;
+  font: 400 14px/1.55 'Manrope', sans-serif;
+  color: var(--muted);
+}
+
+/* Right Live Telemetry Column */
+.gdm-right-panel {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.gdm-telemetry-card {
+  padding: 22px 24px;
+  border-radius: 12px;
+  background: linear-gradient(165deg, rgba(13, 25, 43, 0.92), rgba(7, 15, 27, 0.94));
+  border: 1px solid rgba(137, 160, 183, 0.18);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.36);
+}
+
+.gdm-telemetry-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.gdm-telemetry-mini {
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: rgba(11, 22, 38, 0.92);
+  border: 1px solid rgba(137, 160, 183, 0.16);
+}
+
+.gdm-tel-label {
+  font: 600 11px 'DM Mono', monospace;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.gdm-tel-value {
+  font: 800 34px/1.05 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.03em;
+  color: var(--white);
+}
+
+.gdm-tel-highlight {
+  color: var(--gold);
+}
+
+.gdm-tel-muted {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.gdm-tel-num {
+  font: 800 32px/1 'Barlow Condensed', sans-serif;
+  color: var(--white);
+}
+
+.gdm-tel-teal {
+  color: var(--teal);
+}
+
+.gdm-tel-sub {
+  margin-top: 8px;
+  font: 500 11px 'DM Mono', monospace;
+  letter-spacing: 0.16em;
+  color: #64748b;
+}
+
+/* Center Stage Pedestal & Enlarged Grand Gift Box Group */
+.gdm-center-stage {
+  position: relative;
+  z-index: 20;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 12px;
+  overflow: visible;
+}
+
+.gdm-countdown-hud {
+  position: absolute;
+  top: 44px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 55;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 42px 20px;
+  border-radius: 14px;
+  background: rgba(7, 17, 31, 0.92);
+  border: 1.5px solid rgba(245, 185, 66, 0.55);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+.gdm-countdown-label {
+  font: 600 13px 'DM Mono', monospace;
+  letter-spacing: 0.24em;
+  color: var(--gold);
+  margin-bottom: 2px;
+}
+
+.gdm-countdown-digit {
+  font: 800 104px/0.95 'Barlow Condensed', sans-serif;
+  color: var(--white);
+}
+
+.gdm-stage-group {
+  position: relative;
+  width: 860px;
+  height: 760px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  perspective: 1100px;
+  transform: scale(1.06);
+  transform-origin: 50% 90%;
+}
+
+.gdm-stage-group.is-multi-draw-group.is-multi-reel-active {
+  position: absolute;
+  top: max(-2px, calc(var(--bw-inset-top, -116px) + 118px));
+  right: calc(var(--bw-inset-right, -96px) + 40px);
+  bottom: calc(var(--bw-inset-bottom, -44px) + 20px);
+  left: calc(var(--bw-inset-left, -96px) + 40px);
+  width: auto;
+  height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: none;
+  transform-origin: 50% 50%;
+  overflow: visible;
+}
+
+/* Scene 06 Backdrop Darkening Veil */
+.gdm-backdrop-dim-veil {
+  position: absolute;
+  left: -680px;
+  right: -680px;
+  top: -260px;
+  bottom: -200px;
+  background: radial-gradient(
+    ellipse at 50% 48%,
+    transparent 0%,
+    transparent 42%,
+    rgba(2, 6, 15, 0.65) 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  will-change: opacity;
+}
+
+/* Soft Overhead Studio Light Wash (Blends smoothly with zero visible circular edge) */
+.gdm-spotlight {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  width: 1540px;
+  height: 920px;
+  margin-left: -770px;
+  margin-top: -460px;
+  border-radius: 0;
+  background: radial-gradient(
+    ellipse 64% 48% at 50% 42%,
+    rgba(0, 104, 181, 0.16) 0%,
+    rgba(32, 184, 160, 0.08) 44%,
+    rgba(3, 14, 30, 0.02) 72%,
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 2;
+  will-change: transform, opacity;
+}
+
+/* Interior Cavity Opening Light Bloom (Anchored strictly to top mouth of box) */
+.gdm-burst-flash {
+  position: absolute;
+  top: 38px;
+  left: 50%;
+  width: 580px;
+  height: 460px;
+  margin-left: -290px;
+  border-radius: 40%;
+  background: radial-gradient(
+    ellipse 52% 48% at 50% 54%,
+    rgba(255, 250, 224, 0.92) 0%,
+    rgba(253, 230, 138, 0.42) 32%,
+    rgba(37, 198, 192, 0.16) 56%,
+    transparent 76%
+  );
+  opacity: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+/* Grounded Realistic Contact + Soft Studio Falloff Shadow Directly Beneath Gift Box Base */
+.gdm-floor-shadow {
+  position: absolute;
+  top: 604px;
+  left: 50%;
+  width: 440px;
+  height: 44px;
+  margin-left: -220px;
+  background:
+    radial-gradient(
+      ellipse 64% 64% at 50% 48%,
+      rgba(1, 6, 16, 0.74) 0%,
+      rgba(2, 8, 22, 0.42) 48%,
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse 100% 100% at 50% 54%,
+      rgba(2, 10, 24, 0.34) 0%,
+      rgba(3, 18, 38, 0.14) 55%,
+      transparent 86%
+    );
+  filter: blur(4px);
+  border-radius: 50%;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.is-grand-arena .gdm-floor-shadow {
+  top: 618px;
+  width: 490px;
+  height: 48px;
+  margin-left: -245px;
+  background:
+    radial-gradient(
+      ellipse 66% 64% at 50% 48%,
+      rgba(1, 6, 16, 0.78) 0%,
+      rgba(2, 10, 24, 0.44) 48%,
+      transparent 80%
+    ),
+    radial-gradient(
+      ellipse 100% 100% at 50% 54%,
+      rgba(0, 74, 138, 0.16) 0%,
+      rgba(2, 10, 24, 0.24) 52%,
+      transparent 86%
+    );
+}
+
+.gdm-pedestal-ring {
+  display: none;
+}
+
+/* ==========================================================================
+   SCENES 04, 05 & 06: VERTICAL THREE-CARD SLOT REEL & HERO WINNER CARD
+   ========================================================================== */
+
+.gdm-reel-stage-container {
+  position: absolute;
+  left: 50%;
+  top: 72px;
+  width: 580px;
+  height: 560px;
+  margin-left: -290px;
+  z-index: 44;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.gdm-three-card-bezel {
+  position: absolute;
+  inset: 22px 14px;
+  border-radius: 18px;
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  background: linear-gradient(
+    180deg,
+    rgba(5, 14, 28, 0.55) 0%,
+    rgba(8, 22, 42, 0.32) 50%,
+    rgba(5, 14, 28, 0.55) 100%
+  );
+  pointer-events: none;
+  z-index: 10;
+}
+
+.gdm-slot-center-brackets {
+  position: absolute;
+  left: -10px;
+  right: -10px;
+  top: 50%;
+  height: 174px;
+  margin-top: -87px;
+  border-top: 1.5px solid rgba(245, 185, 66, 0.55);
+  border-bottom: 1.5px solid rgba(245, 185, 66, 0.55);
+  background: linear-gradient(
+    90deg,
+    rgba(245, 185, 66, 0.1) 0%,
+    transparent 16%,
+    transparent 84%,
+    rgba(245, 185, 66, 0.1) 100%
+  );
+}
+
+.gdm-slot-tier-tag {
+  position: absolute;
+  right: 14px;
+  font: 700 9.5px 'DM Mono', monospace;
+  letter-spacing: 0.2em;
+  color: rgba(148, 163, 184, 0.62);
+  pointer-events: none;
+}
+.gdm-slot-tier-top {
+  top: 14px;
+}
+.gdm-slot-tier-center {
+  top: 50%;
+  right: auto;
+  left: -76px;
+  transform: translateY(-50%) rotate(-90deg);
+  color: #f5b942;
+}
+.gdm-slot-tier-bottom {
+  bottom: 14px;
+}
+
+/* Fixed 3-Card Vertical Slot Viewport (Strictly PREVIOUS / ACTIVE / NEXT) */
+.gdm-three-card-mask {
+  position: relative;
+  width: 520px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 15;
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    #000000 10%,
+    #000000 90%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    #000000 10%,
+    #000000 90%,
+    transparent 100%
+  );
+}
+
+/* Secondary / Rolling Marathon Bib Card inside the 3-Card Carousel */
+.gdm-reel-bib-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 472px;
+  margin-left: -236px;
+  margin-top: -74px;
+  border-radius: 11px;
+  background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
+  border: 2px solid rgba(148, 163, 184, 0.45);
+  box-shadow: 0 14px 32px rgba(2, 8, 20, 0.55);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+.gdm-reel-bib-card.is-center-slot-highlight {
+  border-color: #f5b942;
+  box-shadow:
+    0 20px 44px rgba(2, 8, 20, 0.72),
+    0 0 28px rgba(245, 185, 66, 0.32);
+}
+
+.gdm-reel-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 16px;
+  background: linear-gradient(90deg, #0068b5 0%, #064c8a 60%, #10a97d 100%);
+  color: #ffffff;
+}
+
+.gdm-reel-card-brand {
+  font: 700 10px 'DM Mono', monospace;
+  letter-spacing: 0.16em;
+}
+
+.gdm-reel-card-category {
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(7, 17, 31, 0.38);
+  font: 700 9.5px 'DM Mono', monospace;
+  letter-spacing: 0.1em;
+}
+
+.gdm-reel-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 18px 10px;
+}
+
+.gdm-reel-card-micro {
+  font: 600 9px 'DM Mono', monospace;
+  letter-spacing: 0.22em;
+  color: #64748b;
+}
+
+.gdm-reel-card-number {
+  font: 800 72px/0.95 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.05em;
+  color: #07111f;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Center Active Card -> Progressive Digit Odometer -> Final Hero Winner Card */
+.gdm-winner-ticket {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 496px;
+  margin-left: -248px;
+  z-index: 28;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+  border: 3px solid #f5b942;
+  box-shadow:
+    0 26px 58px rgba(2, 8, 20, 0.78),
+    0 0 42px rgba(245, 185, 66, 0.36);
+  overflow: visible;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.gdm-winner-ticket.is-active-slot-card {
+  margin-top: -86px;
+}
+
+.gdm-winner-ticket.is-final-hero-card {
+  width: 544px;
+  margin-left: -272px;
+  margin-top: -158px;
+  z-index: 50;
+  box-shadow:
+    0 34px 78px rgba(2, 8, 20, 0.88),
+    0 0 58px rgba(245, 185, 66, 0.48);
+}
+
+.gdm-winner-ticket.is-grand-ticket {
+  border-width: 3.5px;
+}
+
+.gdm-confirmed-seal {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: #064e3b;
+  border: 1.5px solid #10a97d;
+  color: #ecfdf5;
+  font: 700 11px 'DM Mono', monospace;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  z-index: 5;
+}
+
+.gdm-ticket-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 18px;
+  border-radius: 9px 9px 0 0;
+  background: linear-gradient(90deg, #0068b5 0%, #064c8a 58%, #10a97d 100%);
+  color: #ffffff;
+}
+
+.gdm-ticket-brand {
+  font: 700 11px 'DM Mono', monospace;
+  letter-spacing: 0.16em;
+}
+
+.gdm-ticket-category {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(7, 17, 31, 0.42);
+  font: 700 11px 'DM Mono', monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.gdm-pin {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #475569;
+  border: 1px solid #cbd5e1;
+}
+.gdm-pin-tl { top: 42px; left: 12px; }
+.gdm-pin-tr { top: 42px; right: 12px; }
+.gdm-pin-bl { bottom: 12px; left: 12px; }
+.gdm-pin-br { bottom: 12px; right: 12px; }
+
+.gdm-winner-proclamation {
+  display: none;
+  padding-top: 10px;
+  text-align: center;
+  font: 800 13px 'DM Mono', monospace;
+  letter-spacing: 0.28em;
+  color: #0068b5;
+}
+
+.gdm-winner-proclamation.is-visible {
+  display: block;
+}
+
+.gdm-ticket-body {
+  padding: 10px 20px 10px;
+  text-align: center;
+}
+
+.is-final-hero-card .gdm-ticket-body {
+  padding: 6px 24px 10px;
+  border-bottom: 1.5px dashed #cbd5e1;
+}
+
+/* Progressive Digit Odometer Indicators & Vertical Strips (Scene 05) */
+.gdm-odometer-lock-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.gdm-digit-lock-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  transition: background-color 140ms ease, transform 140ms ease;
+}
+
+.gdm-digit-lock-dot.is-locked {
+  background: #f5b942;
+  transform: scale(1.22);
+}
+
+.gdm-odometer-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.gdm-odometer-row.is-hidden-hero {
+  display: none;
+}
+
+.gdm-digit-drum-window {
+  width: 62px;
+  height: 84px;
+  border-radius: 8px;
+  background: linear-gradient(
+    180deg,
+    #e2e8f0 0%,
+    #ffffff 22%,
+    #ffffff 78%,
+    #cbd5e1 100%
+  );
+  border: 2px solid #cbd5e1;
+  overflow: hidden;
+  position: relative;
+  will-change: transform;
+}
+
+.gdm-digit-drum-window.is-digit-locked {
+  border-color: #f5b942;
+  background: #ffffff;
+  box-shadow: 0 0 0 2px rgba(245, 185, 66, 0.22);
+}
+
+.gdm-digit-drum-strip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform;
+}
+
+.gdm-digit-drum-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 84px;
+  font: 800 76px/84px 'Barlow Condensed', sans-serif;
+  color: #07111f;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.gdm-ticket-bib-number {
+  display: block;
+  font: 800 112px/0.94 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.04em;
+  color: #07111f;
+  font-variant-numeric: tabular-nums;
+}
+
+.gdm-ticket-bib-number.is-sr-only-bib {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.gdm-ticket-meta {
+  padding: 12px 22px 14px;
+  text-align: center;
+  background: #f8fafc;
+  border-radius: 0 0 10px 10px;
+}
+
+.gdm-ticket-meta.is-compact-slot-meta {
+  display: none;
+}
+
+.gdm-winner-name {
+  font: 800 28px/1.1 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #0068b5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gdm-winner-prize-sub {
+  margin-top: 3px;
+  font: 700 12px 'DM Mono', monospace;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #334155;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gdm-winner-congrats {
+  margin-top: 7px;
+  display: inline-block;
+  padding: 3px 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0068b5 0%, #10a97d 100%);
+  color: #ffffff;
+  font: 800 11px 'DM Mono', monospace;
+  letter-spacing: 0.22em;
+}
+
+/* Official BCA x CitraLand Gift Box Frame (Exact `Box_Bottom_Open.png` 698:564 Aspect Ratio) */
+.gdm-stage-group .gdm-draw-box {
+  position: absolute;
+  left: 50%;
+  top: 292px;
+  width: 420px;
+  height: 339px;
+  margin: 0 0 0 -210px;
+  z-index: 15;
+  will-change: transform, opacity;
+}
+
+.gdm-stage-group .gdm-draw-box.grand-box {
+  top: 268px;
+  width: 460px;
+  height: 372px;
+  margin: 0 0 0 -230px;
+}
+
+.gdm-stage-group .gdm-draw-box .box-shaker,
+.gdm-stage-group .gdm-draw-box .box-lid {
+  will-change: transform, opacity;
+}
+
+.gdm-stage-group .gdm-draw-box .box-seam {
+  box-shadow: 0 0 28px 8px rgba(255, 217, 138, 0.85);
+  will-change: transform, opacity;
+}
+
+/* Warm interior mouth glow visible when lid floats open */
+.gdm-box-mouth-glow {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: -18px;
+  height: 54px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 65%,
+    rgba(255, 248, 204, 0.92) 0%,
+    rgba(245, 185, 66, 0.58) 45%,
+    transparent 82%
+  );
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+  will-change: transform, opacity;
+}
+
+/* Directional Environmental Studio Lighting Behind Gift Box (Deep Navy, BCA Blue & Restrained Teal — No Yellow Circle) */
+.gdm-stage-group .gdm-draw-box-glow {
+  position: absolute;
+  left: 50%;
+  top: 380px;
+  width: 1560px;
+  height: 860px;
+  margin: -430px 0 0 -780px;
+  z-index: 4;
+  border-radius: 0;
+  animation: none;
+  background: none;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.gdm-ambient-plane {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.gdm-ambient-plane.ambient-plane-blue {
+  background: linear-gradient(
+    180deg,
+    rgba(0, 104, 181, 0) 8%,
+    rgba(0, 104, 181, 0.19) 42%,
+    rgba(0, 74, 140, 0.14) 68%,
+    rgba(3, 12, 28, 0) 94%
+  );
+  -webkit-mask-image: radial-gradient(ellipse 68% 58% at 50% 48%, #000 0%, rgba(0, 0, 0, 0.5) 56%, transparent 92%);
+  mask-image: radial-gradient(ellipse 68% 58% at 50% 48%, #000 0%, rgba(0, 0, 0, 0.5) 56%, transparent 92%);
+}
+
+.gdm-ambient-plane.ambient-plane-teal {
+  background: radial-gradient(
+    ellipse 58% 42% at 50% 56%,
+    rgba(32, 184, 160, 0.14) 0%,
+    rgba(0, 104, 181, 0.08) 52%,
+    transparent 82%
+  );
+}
+
+.gdm-ambient-plane.ambient-plane-rim {
+  background: linear-gradient(
+    165deg,
+    rgba(255, 248, 224, 0.06) 14%,
+    rgba(125, 211, 252, 0.08) 44%,
+    transparent 74%
+  );
+  -webkit-mask-image: radial-gradient(ellipse 46% 34% at 50% 38%, #000 0%, transparent 86%);
+  mask-image: radial-gradient(ellipse 46% 34% at 50% 38%, #000 0%, transparent 86%);
+}
+
+.gdm-gold-elipse-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.is-grand-arena .gdm-stage-group .gdm-draw-box-glow {
+  top: 368px;
+  width: 1640px;
+  height: 920px;
+  margin: -460px 0 0 -820px;
+}
+
+.is-grand-arena .gdm-ambient-plane.ambient-plane-rim {
+  background: linear-gradient(
+    165deg,
+    rgba(245, 185, 66, 0.08) 18%,
+    rgba(32, 184, 160, 0.08) 46%,
+    transparent 76%
+  );
+}
+
+.gdm-stage-group .gdm-draw-box-rays {
+  display: none;
+  pointer-events: none;
+}
+
+.gdm-stage-group .gdm-shuffle-flash {
+  position: absolute;
+  left: -530px;
+  right: -530px;
+  top: -180px;
+  bottom: -180px;
+  z-index: 42;
+  animation: none;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.is-grand-arena .gdm-stage-group .gdm-shuffle-flash {
+  background: radial-gradient(
+    ellipse 48% 36% at 50% 34%,
+    rgba(255, 255, 255, 0.92),
+    rgba(253, 230, 138, 0.45) 34%,
+    rgba(32, 184, 160, 0.14) 58%,
+    transparent 78%
+  );
+}
+
+/* Bottom Stage Narrative Status Pill */
+.gdm-status-bar {
+  position: relative;
+  z-index: 48;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: rgba(8, 18, 33, 0.9);
+  border: 1px solid rgba(37, 198, 192, 0.28);
+  font: 600 13px 'DM Mono', monospace;
+  letter-spacing: 0.2em;
+  color: var(--white);
+  text-transform: uppercase;
+}
+
+.gdm-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 10px var(--teal);
+}
+
+.scene-winner_reveal .gdm-status-dot,
+.scene-winner_confirmed .gdm-status-dot {
+  background: var(--gold);
+  box-shadow: 0 0 12px var(--gold);
+}
+
+/* ==========================================================================
+   STATIC THREE-CARD PRESENTATION & SINGLE PROGRESSIVE DIGIT ODOMETER
+   - TOP CARD: Static Previous Bib (dimmed, smaller scale)
+   - CENTER CARD: Static Active Winning Bib (progressive left-to-right digit lock)
+   - BOTTOM CARD: Static Next Bib (dimmed, smaller scale)
+   ========================================================================== */
+
+.gdm-three-card-reel-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 680px;
+  margin-left: -340px;
+  transform: translateY(-50%);
+  z-index: 44;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity;
+}
+
+.gdm-three-card-viewport {
+  position: relative;
+  width: 640px;
+  min-height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1100px;
+  transform-style: preserve-3d;
+}
+
+.gdm-reel-neighbors-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 12;
+  transform-style: preserve-3d;
+}
+
+.gdm-reel-slot-card.gdm-static-neighbor-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 520px;
+  margin-left: -260px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+  border: 2px solid rgba(148, 163, 184, 0.5);
+  box-shadow: 0 16px 38px rgba(2, 8, 20, 0.65);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+.gdm-reel-card-stripe {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 14px;
+  color: #ffffff;
+}
+
+.gdm-reel-card-stripe.is-bca-blue {
+  background: linear-gradient(90deg, #0068b5 0%, #05518f 62%, #10a97d 100%);
+}
+
+.gdm-reel-card-stripe.is-citra-green {
+  background: linear-gradient(90deg, #10a97d 0%, #0d8a68 58%, #0068b5 100%);
+}
+
+.gdm-reel-card-role-tag {
+  font: 700 9px 'DM Mono', monospace;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.gdm-reel-card-cat-pill {
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(7, 17, 31, 0.36);
+  font: 700 9px 'DM Mono', monospace;
+  letter-spacing: 0.1em;
+}
+
+.gdm-reel-card-bib-text {
+  font: 800 66px/0.96 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.05em;
+  color: #07111f;
+  font-variant-numeric: tabular-nums;
+}
+
+.gdm-reel-card-footer-bar {
+  height: 5px;
+  background: linear-gradient(90deg, #0068b5 0%, #25c6c0 50%, #10a97d 100%);
+}
+
+/* Center Static Active Bib Card */
+.gdm-active-center-ticket {
+  position: relative;
+  z-index: 28;
+  width: 564px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+  border: 3px solid #f5b942;
+  box-shadow:
+    0 28px 66px rgba(2, 8, 20, 0.86),
+    0 0 42px rgba(245, 185, 66, 0.32);
+  overflow: hidden;
+  transition:
+    width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s ease;
+}
+
+.gdm-active-center-ticket.is-hero-expanded {
+  width: 620px;
+  box-shadow:
+    0 36px 84px rgba(2, 8, 20, 0.92),
+    0 0 58px rgba(245, 185, 66, 0.48);
+}
+
+.gdm-ticket-header-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 18px;
+  background: linear-gradient(90deg, #0068b5 0%, #064c8a 58%, #10a97d 100%);
+  color: #ffffff;
+}
+
+.gdm-ticket-category-pill {
+  padding: 3px 9px;
+  border-radius: 4px;
+  background: rgba(7, 17, 31, 0.42);
+  font: 700 10.5px 'DM Mono', monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.gdm-ticket-body-core {
+  position: relative;
+  padding: 12px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.gdm-reel-pin {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #64748b;
+  border: 1px solid #cbd5e1;
+}
+.gdm-reel-pin.tl { top: 10px; left: 12px; }
+.gdm-reel-pin.tr { top: 10px; right: 12px; }
+.gdm-reel-pin.bl { bottom: 10px; left: 12px; }
+.gdm-reel-pin.br { bottom: 10px; right: 12px; }
+
+.gdm-ticket-bib-caption {
+  font: 700 10px 'DM Mono', monospace;
+  letter-spacing: 0.22em;
+  color: #475569;
+  margin-bottom: 6px;
+}
+
+/* Single Progressive Digit Odometer Row & Individual Digit Windows */
+.gdm-digit-odometer-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 2px 0 4px;
+}
+
+.gdm-digit-drum {
+  position: relative;
+  width: 72px;
+  height: 104px;
+  border-radius: 10px;
+  background: linear-gradient(
+    180deg,
+    #e2e8f0 0%,
+    #ffffff 20%,
+    #ffffff 80%,
+    #cbd5e1 100%
+  );
+  border: 2.5px solid #cbd5e1;
+  box-shadow: inset 0 3px 8px rgba(15, 23, 42, 0.12);
+  overflow: hidden;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.gdm-digit-drum[data-digit-waiting="true"] {
+  border-color: rgba(148, 163, 184, 0.65);
+  background: linear-gradient(180deg, #f1f5f9 0%, #ffffff 50%, #e2e8f0 100%);
+}
+
+.gdm-digit-drum[data-digit-active="true"] {
+  border-color: rgba(37, 198, 192, 0.72);
+  background: #ffffff;
+  box-shadow:
+    0 0 14px rgba(37, 198, 192, 0.32),
+    inset 0 0 8px rgba(37, 198, 192, 0.12);
+}
+
+.gdm-digit-drum[data-digit-focusing="true"] {
+  border-color: #25c6c0;
+  background: #ffffff;
+  box-shadow:
+    0 0 24px rgba(37, 198, 192, 0.65),
+    inset 0 0 12px rgba(37, 198, 192, 0.22);
+}
+
+.gdm-digit-drum[data-digit-locked="true"] {
+  border-color: #f5b942;
+  background: #ffffff;
+  box-shadow:
+    0 0 18px rgba(245, 185, 66, 0.42),
+    inset 0 0 8px rgba(245, 185, 66, 0.14);
+}
+
+.gdm-digit-drum[data-digit-pulse="true"] {
+  border-color: #fde68a;
+  background: #fffbeb;
+  box-shadow:
+    0 0 32px rgba(245, 185, 66, 0.85),
+    inset 0 0 14px rgba(245, 185, 66, 0.32);
+}
+
+.gdm-digit-drum-strip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  will-change: transform;
+}
+
+.gdm-digit-drum-cell {
+  width: 100%;
+  height: 104px;
+  min-height: 104px;
+  max-height: 104px;
+  flex: 0 0 104px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 800 84px/104px 'Barlow Condensed', sans-serif;
+  color: #07111f;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.gdm-digit-drum-cell.is-placeholder-dot {
+  font-size: 52px;
+  color: #94a3b8;
+}
+
+/* Winner Identity & Prize Metadata Panel (Revealed in Scene 06) */
+.gdm-winner-identity-panel {
+  width: 100%;
+  text-align: center;
+  overflow: hidden;
+  transition:
+    max-height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease,
+    margin-top 0.35s ease;
+}
+
+.gdm-winner-identity-panel.is-concealed {
+  max-height: 0;
+  opacity: 0;
+  margin-top: 0;
+}
+
+.gdm-winner-identity-panel.is-revealed {
+  max-height: 300px;
+  opacity: 1;
+  margin-top: 8px;
+}
+
+.gdm-ticket-divider {
+  width: 100%;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, #cbd5e1 20%, #cbd5e1 80%, transparent);
+  margin-bottom: 10px;
+}
+
+.gdm-winner-runner-name {
+  font: 800 34px/1.08 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #0068b5;
+}
+
+.gdm-winner-prize-row {
+  margin-top: 8px;
+  padding-bottom: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  max-width: 100%;
+}
+
+.gdm-winner-prize-label {
+  font: 700 10px 'DM Mono', monospace;
+  letter-spacing: 0.2em;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.gdm-winner-prize-value {
+  font: 800 15px/1.2 'DM Mono', monospace;
+  letter-spacing: 0.1em;
+  color: #0f172a;
+  text-transform: uppercase;
+  text-align: center;
+  max-width: 100%;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.gdm-winner-prize-row.is-long-prize-text .gdm-winner-prize-value {
+  font-size: 13px;
+  letter-spacing: 0.07em;
+}
+
+.gdm-winner-prize-row.is-very-long-prize-text .gdm-winner-prize-value {
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
+}
+
+.gdm-ticket-footer-band {
+  height: 6px;
+  background: linear-gradient(90deg, #0068b5 0%, #f5b942 50%, #10a97d 100%);
+}
+
+.gdm-hero-celebration-header {
+  text-align: center;
+  margin-bottom: 42px;
+  flex-shrink: 0;
+  z-index: 30;
+}
+
+.gdm-hero-celebration-kicker {
+  display: block;
+  font: 800 26px/1.15 'DM Mono', monospace;
+  letter-spacing: 0.24em;
+  color: #25c6c0;
+  margin-bottom: 6px;
+  text-shadow: 0 2px 14px rgba(2, 10, 24, 0.85);
+}
+
+.gdm-hero-celebration-title {
+  margin: 0;
+  font: 800 46px/1.05 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.04em;
+  color: #f5b942;
+  text-shadow: 0 4px 24px rgba(245, 185, 66, 0.35);
+}
+
+.gdm-reel-phase-subcaption {
+  margin-top: 12px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: rgba(7, 17, 31, 0.85);
+  border: 1px solid rgba(37, 198, 192, 0.35);
+  font: 600 11px 'DM Mono', monospace;
+  letter-spacing: 0.2em;
+  color: #e2e8f0;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   WELCOME SLIDESHOW & TODAY'S PRIZES FULLSCREEN SHOWCASE
+   - Automatic 2-Page Stage Rotation (Welcome <-> Today's Prizes)
+   - 3D Overlapping Premium Prize Deck
+   - Gold/Teal Event Branding & Ambient Atmosphere
+   ========================================================================== */
+
+.welcome-slideshow-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.welcome-slideshow-container[data-active-slide='brand-welcome'],
+.welcome-slideshow-container[data-active-slide='orbital-prize-showcase'],
+.welcome-slideshow-container[data-active-slide='prize-winner-overview'],
+.welcome-slideshow-container[data-active-slide='prizes'] {
+  overflow: visible;
+}
+
+.welcome-slideshow-brand-backdrop {
+  position: absolute;
+  top: var(--bw-inset-top, 0px);
+  right: var(--bw-inset-right, 0px);
+  bottom: var(--bw-inset-bottom, 0px);
+  left: var(--bw-inset-left, 0px);
+  z-index: 0;
+  background-color: #002236;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.welcome-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.scene-todays-prizes {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  user-select: none;
+}
+
+.todays-prizes-top-header {
+  justify-content: space-between;
+}
+
+.todays-prizes-header-title-lockup {
+  position: relative;
+  z-index: 1;
+  height: 5.4cqh;
+  width: auto;
+  aspect-ratio: 1232 / 650;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+  opacity: 0.94;
+}
+
+.todays-prizes-header {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin-top: 2.3cqh;
+  margin-bottom: 0.4cqh;
+  padding: 0 3cqw;
+  flex-shrink: 0;
+}
+
+.todays-prizes-eyebrow {
+  margin: 0 0 0.55cqh 0;
+  font-family: 'Montserrat', 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 600;
+  font-size: 1.55cqh;
+  line-height: 1.15;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #25C6C0;
+}
+
+.todays-prizes-title {
+  margin: 0;
+  font-family: var(--font-prize);
+  font-weight: 800;
+  font-size: 5.1cqh;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+  text-transform: uppercase;
+  text-shadow: 0 4px 16px rgba(0, 14, 28, 0.36);
+}
+
+.todays-prizes-title-rule {
+  display: block;
+  width: 7.5cqh;
+  height: max(2px, 0.22cqh);
+  margin-top: 1.1cqh;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #D4AF37 0%, #20B8A0 100%);
+}
+
+.todays-prizes-deck-container {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  max-width: 1720px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 2.5cqw 2cqh;
+  box-sizing: border-box;
+  z-index: 2;
+}
+
+.prize-orbit-fullscreen {
+  width: 100%;
+  height: 100%;
+  max-width: 1720px;
+  max-height: 760px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Integrated Color & Restrained Lighting on Today's Prizes Showcase */
+.scene-todays-prizes .prize-orbit-spotlight {
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(32, 184, 160, 0.08) 0%,
+    rgba(0, 91, 172, 0.04) 42%,
+    transparent 68%
+  );
+}
+
+.scene-todays-prizes .prize-orbit-grand-rings {
+  display: none;
+}
+
+.scene-todays-prizes .prize-orbit-grand-spotlight {
+  background: radial-gradient(
+    ellipse at 50% 48%,
+    rgba(243, 220, 146, 0.14) 0%,
+    rgba(212, 175, 55, 0.08) 32%,
+    transparent 66%
+  );
+}
+
+.scene-todays-prizes .poc-ring-near-glow {
+  opacity: 0.04;
+}
+
+.scene-todays-prizes .poc-ring-near-grand-glow {
+  opacity: 0.06;
+}
+
+.scene-todays-prizes .poc-ring-far.poc-ring-grand-gold-core {
+  stroke: rgba(212, 175, 55, 0.32);
+}
+
+.scene-todays-prizes .poc-ring-near-grand-core {
+  stroke-width: 1.6;
+}
+
+.scene-todays-prizes .prize-orbit-card {
+  background: linear-gradient(175deg, #0D233D 0%, #091A30 62%, #061222 100%);
+  border: 1px solid rgba(148, 179, 206, 0.24);
+  box-shadow: 0 18px 40px rgba(2, 10, 22, 0.46);
+}
+
+.scene-todays-prizes .prize-orbit-card.is-front-card {
+  border: 1.5px solid rgba(32, 184, 160, 0.68);
+}
+
+.scene-todays-prizes .prize-orbit-card.is-grand-tier {
+  background: linear-gradient(175deg, #10263F 0%, #0B1E34 62%, #071425 100%);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+}
+
+.scene-todays-prizes .prize-orbit-card.is-grand-tier.is-front-card,
+.scene-todays-prizes .prize-orbit-card.is-grand-tier.is-grand-spotlight {
+  border: 1.5px solid #D4AF37;
+  box-shadow:
+    0 22px 48px rgba(2, 10, 22, 0.54),
+    0 0 18px rgba(212, 175, 55, 0.18);
+}
+
+.scene-todays-prizes .prize-orbit-card-highlight {
+  border: none;
+  background: linear-gradient(
+    170deg,
+    rgba(255, 255, 255, 0.04) 0%,
+    transparent 45%
+  );
+  box-shadow: none;
+}
+
+.scene-todays-prizes .prize-orbit-card.is-grand-tier .prize-orbit-card-highlight {
+  border: none;
+  box-shadow: none;
+}
+
+.scene-todays-prizes .prize-orbit-tier,
+.scene-todays-prizes .prize-orbit-winner-count,
+.scene-todays-prizes .prize-orbit-rem {
+  color: #4DD4C0;
+}
+
+.scene-todays-prizes .prize-orbit-card.is-grand-tier .prize-orbit-tier,
+.scene-todays-prizes .prize-orbit-card.is-grand-tier .prize-orbit-winner-count,
+.scene-todays-prizes .prize-orbit-card.is-grand-tier .prize-orbit-rem,
+.scene-todays-prizes .prize-orbit-card.is-grand-tier .prize-orbit-qty {
+  color: #E2BE5A;
+}
+
+.scene-todays-prizes .prize-orbit-desc {
+  color: #A6BBD0;
+}
+
+/* ==========================================================================
+   PAGE_1_MARATHON_BRAND_WELCOME
+   - Official BCA x CitraLand Marathon 2026 Brand Welcome Projector Page
+   - Uses original Rectangle.png, Background_Image.png, Rectangle_Header.png,
+     BCA_Logo.png, Citraland_Logo.png, and TITLE.png
+   ========================================================================== */
+
+.scene-brand-welcome {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  container-type: size;
+  background-color: #002236;
+  user-select: none;
+}
+
+.stage .scene-brand-welcome,
+.welcome-slideshow-container .scene-brand-welcome {
+  position: absolute;
+  top: var(--bw-inset-top, 0px);
+  right: var(--bw-inset-right, 0px);
+  bottom: var(--bw-inset-bottom, 0px);
+  left: var(--bw-inset-left, 0px);
+  width: auto;
+  height: auto;
+}
+
+.brand-welcome-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: #002236;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.brand-welcome-bg-image,
+.brand-welcome-bg-rect {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  opacity: 1;
+  display: block;
+}
+
+.brand-welcome-bg-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  opacity: 1;
+  display: block;
+}
+
+.brand-welcome-header {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 10.163cqh;
+  display: flex;
+  align-items: center;
+  padding: 0 3.54cqh;
+  flex-shrink: 0;
+}
+
+.brand-welcome-header-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  display: block;
+}
+
+.brand-welcome-logos {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 1.16cqh;
+  height: 100%;
+}
+
+.brand-welcome-logo-bca {
+  height: 5.90cqh;
+  width: auto;
+  aspect-ratio: 115 / 65;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+
+.brand-welcome-logo-divider {
+  width: max(1.5px, 0.136cqh);
+  height: 5.17cqh;
+  background-color: rgba(255, 255, 255, 0.88);
+  flex-shrink: 0;
+}
+
+.brand-welcome-logo-citraland {
+  height: 5.54cqh;
+  width: auto;
+  aspect-ratio: 113 / 61;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+
+.brand-welcome-content {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4cqw;
+  text-align: center;
+}
+
+.brand-welcome-eyebrow {
+  display: none;
+  margin: 0;
+  font-family: 'Montserrat', 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 600;
+  font-size: 2.08cqh;
+  line-height: 1.15;
+  letter-spacing: 0.012em;
+  color: #ffffff;
+}
+
+.brand-welcome-title-artwork {
+  display: block;
+  height: 41.5cqh;
+  width: auto;
+  max-width: 82cqw;
+  aspect-ratio: 1232 / 650;
+  object-fit: contain;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.brand-welcome-tagline {
+  display: none;
+  margin: 2.38cqh 0 0;
+  max-width: 72cqw;
+  font-family: 'Montserrat', 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 700;
+  font-size: 2.04cqh;
+  line-height: 1.24;
+  letter-spacing: 0.008em;
+  color: #ffffff;
+  text-align: center;
+  white-space: pre-line;
+}
+
+@container (min-aspect-ratio: 3/2) {
+  .brand-welcome-bg-image,
+  .brand-welcome-bg-photo {
+    object-position: center center;
+  }
+
+  .brand-welcome-content {
+    padding: 0 4cqw;
+  }
+
+  .brand-welcome-eyebrow {
+    font-size: 2.22cqh;
+  }
+
+  .brand-welcome-title-artwork {
+    height: 42.5cqh;
+    margin: 0;
+  }
+
+  .brand-welcome-tagline {
+    margin-top: 2.6cqh;
+    font-size: 2.15cqh;
+  }
+}
+
+/* ==========================================================================
+   PAGE_2_ORBITAL_PRIZE_SHOWCASE
+   - Split-composition showcase pairing left-aligned brand identity with
+     the existing approved 3D <PrizeOrbit /> on the right.
+   - Reuses .scene-brand-welcome background & .brand-welcome-header seamlessly.
+   ========================================================================== */
+
+.orbital-showcase-body {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11.5cqh 2cqw 8.2cqh 3.54cqh;
+  gap: 1.2cqw;
+  box-sizing: border-box;
+}
+
+.orbital-showcase-left {
+  flex: 0 0 auto;
+  width: 34cqw;
+  max-width: 36cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: left;
+  z-index: 3;
+}
+
+.orbital-showcase-eyebrow {
+  margin: 0;
+  font-family: 'Montserrat', 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 600;
+  font-size: 2.02cqh;
+  line-height: 1.15;
+  letter-spacing: 0.012em;
+  color: #ffffff;
+}
+
+.orbital-showcase-title-artwork {
+  display: block;
+  width: 100%;
+  max-width: 41.5cqw;
+  height: auto;
+  aspect-ratio: 1232 / 650;
+  object-fit: contain;
+  object-position: left center;
+  margin-top: 1.05cqh;
+  margin-left: -0.5cqh;
+  flex-shrink: 0;
+}
+
+.orbital-showcase-tagline {
+  margin: 1.45cqh 0 0;
+  max-width: 100%;
+  font-family: 'Montserrat', 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 700;
+  font-size: 1.98cqh;
+  line-height: 1.24;
+  letter-spacing: 0.008em;
+  color: #ffffff;
+  text-align: left;
+  white-space: pre-line;
+}
+
+.orbital-showcase-right {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 78cqh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.orbital-showcase-orbit-scaler {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.prize-orbit-split {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@container (min-aspect-ratio: 3/2) {
+  .orbital-showcase-body {
+    padding: 11.5cqh 2.8cqw 8.2cqh 3.54cqh;
+    gap: 2.4cqw;
+  }
+
+  .orbital-showcase-left {
+    width: 38cqw;
+    max-width: 40cqw;
+  }
+
+  .orbital-showcase-eyebrow {
+    font-size: 2.18cqh;
+  }
+
+  .orbital-showcase-title-artwork {
+    max-width: 35.5cqw;
+    margin-top: 1.35cqh;
+  }
+
+  .orbital-showcase-tagline {
+    margin-top: 1.65cqh;
+    font-size: 2.12cqh;
+  }
+
+  .orbital-showcase-right {
+    height: 80cqh;
+  }
+}
+
+/* ==========================================================================
+   WINNER NUMBER REVEAL & ANNOUNCEMENT BRANDING (BCA x CitraLand Marathon 2026)
+   - Shared full-bleed official backdrop (Rectangle.png + Background_Image.png)
+   - Consistent top header bar (Rectangle_Header.png + BCA_Logo + Citraland_Logo)
+   - Restrained Midnight Navy / BCA Blue / CitraLand Green / Fresh Teal / Victory Gold palette
+   ========================================================================== */
+
+.gdm-reveal-brand-chrome {
+  position: absolute;
+  top: var(--bw-inset-top, -52px);
+  right: var(--bw-inset-right, -96px);
+  bottom: var(--bw-inset-bottom, -44px);
+  left: var(--bw-inset-left, -96px);
+  z-index: 0;
+  pointer-events: none;
+  container-type: size;
+  background-color: #071b32;
+  overflow: hidden;
+}
+
+.gdm-reveal-brand-bg {
+  background-color: #071b32;
+}
+
+.gdm-reveal-ambient-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 62% 52% at 50% 52%,
+      rgba(0, 91, 172, 0.24) 0%,
+      rgba(32, 184, 160, 0.12) 44%,
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 44% 36% at 50% 48%,
+      rgba(245, 185, 66, 0.08) 0%,
+      transparent 68%
+    );
+  pointer-events: none;
+}
+
+.is-grand-arena .gdm-reveal-ambient-glow,
+.scene-winner_reveal .gdm-reveal-ambient-glow,
+.scene-winner_confirmed .gdm-reveal-ambient-glow {
+  background:
+    radial-gradient(
+      ellipse 64% 54% at 50% 52%,
+      rgba(0, 91, 172, 0.22) 0%,
+      rgba(32, 184, 160, 0.11) 42%,
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 46% 38% at 50% 50%,
+      rgba(245, 185, 66, 0.14) 0%,
+      transparent 66%
+    );
+}
+
+.gdm-reveal-brand-header {
+  position: relative;
+  z-index: 4;
+}
+
+.is-reveal-brand-scene .gdm-backdrop-dim-veil {
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    transparent 0%,
+    transparent 48%,
+    rgba(7, 27, 50, 0.38) 100%
+  );
+}
+
+.is-reveal-brand-scene .gdm-spotlight {
+  background: radial-gradient(
+    closest-side at 50% 50%,
+    rgba(0, 91, 172, 0.14) 0%,
+    rgba(32, 184, 160, 0.09) 42%,
+    rgba(245, 185, 66, 0.05) 66%,
+    transparent 100%
+  );
+}
+
+.is-reveal-brand-scene.is-grand-arena .gdm-spotlight,
+.scene-winner_reveal.is-reveal-brand-scene .gdm-spotlight,
+.scene-winner_confirmed.is-reveal-brand-scene .gdm-spotlight {
+  background: radial-gradient(
+    ellipse 64% 48% at 50% 44%,
+    rgba(0, 91, 172, 0.16) 0%,
+    rgba(32, 184, 160, 0.11) 46%,
+    rgba(245, 185, 66, 0.05) 68%,
+    transparent 100%
+  );
+}
+
+.is-reveal-brand-scene .gdm-draw-box-glow-breathe {
+  background: radial-gradient(
+    ellipse 60% 46% at 50% 50%,
+    rgba(0, 91, 172, 0.18),
+    rgba(32, 184, 160, 0.09) 46%,
+    transparent 74%
+  );
+}
+
+.is-reveal-brand-scene .gdm-draw-box-rays {
+  filter: brightness(0.28) opacity(0.32) saturate(0.85);
+}
+
+/* Updated BCA x CitraLand Official Reveal Card & Digit Styling */
+.is-reveal-brand-scene .gdm-active-center-ticket {
+  background: linear-gradient(180deg, #f5f8fc 0%, #eaf0f8 100%);
+  border: 2.5px solid #005bac;
+  box-shadow:
+    0 24px 60px rgba(7, 27, 50, 0.72),
+    0 0 0 1px rgba(32, 184, 160, 0.35),
+    0 0 32px rgba(32, 184, 160, 0.2);
+}
+
+.is-reveal-brand-scene .gdm-active-center-ticket.is-hero-expanded,
+.is-reveal-brand-scene.is-grand-arena .gdm-active-center-ticket {
+  border-color: #f5b942;
+  box-shadow:
+    0 32px 76px rgba(7, 27, 50, 0.8),
+    0 0 0 1px rgba(245, 185, 66, 0.45),
+    0 0 42px rgba(245, 185, 66, 0.28);
+}
+
+.is-reveal-brand-scene .gdm-ticket-header-band {
+  background: linear-gradient(90deg, #071b32 0%, #005bac 52%, #007a53 100%);
+  border-bottom: 1.5px solid rgba(32, 184, 160, 0.55);
+  color: #f5f8fc;
+}
+
+.is-reveal-brand-scene .gdm-ticket-category-pill {
+  background: rgba(7, 27, 50, 0.78);
+  border: 1px solid rgba(32, 184, 160, 0.5);
+  color: #f5f8fc;
+}
+
+.is-reveal-brand-scene .gdm-ticket-bib-caption {
+  color: #071b32;
+  opacity: 0.72;
+}
+
+.is-reveal-brand-scene .gdm-digit-drum {
+  background: linear-gradient(
+    180deg,
+    #e6edf6 0%,
+    #f5f8fc 18%,
+    #ffffff 82%,
+    #d6e1ef 100%
+  );
+  border-color: rgba(0, 91, 172, 0.28);
+}
+
+.is-reveal-brand-scene .gdm-digit-drum[data-digit-waiting="true"] {
+  border-color: rgba(0, 91, 172, 0.24);
+  background: linear-gradient(180deg, #edf2f8 0%, #f5f8fc 50%, #dce6f2 100%);
+}
+
+.is-reveal-brand-scene .gdm-digit-drum[data-digit-active="true"] {
+  border-color: rgba(32, 184, 160, 0.78);
+  background: #f5f8fc;
+  box-shadow:
+    0 0 14px rgba(32, 184, 160, 0.28),
+    inset 0 0 8px rgba(32, 184, 160, 0.12);
+}
+
+.is-reveal-brand-scene .gdm-digit-drum[data-digit-focusing="true"] {
+  border-color: #20b8a0;
+  background: #ffffff;
+  box-shadow:
+    0 0 22px rgba(32, 184, 160, 0.55),
+    inset 0 0 10px rgba(32, 184, 160, 0.18);
+}
+
+.is-reveal-brand-scene .gdm-digit-drum[data-digit-locked="true"] {
+  border-color: #f5b942;
+  background: #ffffff;
+  box-shadow:
+    0 0 16px rgba(245, 185, 66, 0.36),
+    inset 0 0 8px rgba(245, 185, 66, 0.14);
+}
+
+.is-reveal-brand-scene .gdm-digit-drum-cell {
+  color: #071b32;
+}
+
+.is-reveal-brand-scene .gdm-winner-runner-name {
+  color: #005bac;
+}
+
+.is-reveal-brand-scene .gdm-winner-prize-label {
+  color: #007a53;
+}
+
+.is-reveal-brand-scene .gdm-winner-prize-value {
+  color: #071b32;
+}
+
+.is-reveal-brand-scene .gdm-ticket-footer-band {
+  background: linear-gradient(90deg, #005bac 0%, #20b8a0 40%, #f5b942 72%, #007a53 100%);
+}
+
+.is-reveal-brand-scene .gdm-hero-celebration-kicker {
+  color: #20b8a0;
+}
+
+.is-reveal-brand-scene .gdm-hero-celebration-title {
+  color: #f5b942;
+  text-shadow: 0 4px 22px rgba(7, 27, 50, 0.65);
+}
+
+/* ==========================================================================
+   PAGE_3_PRIZE_WINNER_OVERVIEW — DAFTAR PEMENANG & SISA HADIAH
+   - Reuses official BCA x CitraLand Marathon background, header & logos
+   - Full-width vertical stage announcement board (1080p / 1440p / 4K cqw/cqh)
+   ========================================================================== */
+
+.pwo-top-header-spacer {
+  height: 13.8cqh;
+  justify-content: center;
+}
+
+.pwo-header-meta {
+  position: relative;
+  z-index: 2;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.15cqw;
+}
+
+.pwo-event-edition {
+  font-family: var(--font-mono);
+  font-size: 1.32cqh;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #dbeafe;
+  text-transform: uppercase;
+}
+
+.pwo-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55cqw;
+  padding: 0.65cqh 1.15cqw;
+  border-radius: 999px;
+  background: rgba(7, 27, 50, 0.82);
+  border: 1px solid rgba(32, 184, 160, 0.58);
+  color: #f5f8fc;
+  font-family: var(--font-mono);
+  font-size: 1.25cqh;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.pwo-live-dot {
+  width: 0.85cqh;
+  height: 0.85cqh;
+  border-radius: 999px;
+  background: #20b8a0;
+  box-shadow: 0 0 10px rgba(32, 184, 160, 0.9);
+  animation: pwoPulseDot 1.8s ease-in-out infinite;
+}
+
+@keyframes pwoPulseDot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+.pwo-body {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0.35cqh 2.2cqw 8.0cqh;
+}
+
+.pwo-section {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  height: 100%;
+  min-height: 0;
+  border-radius: 12px;
+  background: rgba(5, 22, 42, 0.8);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 91, 172, 0.46);
+  box-shadow: 0 18px 40px rgba(2, 10, 22, 0.5);
+  overflow: hidden;
+}
+
+.pwo-winners-section {
+  min-width: 0;
+}
+
+.pwo-remaining-section {
+  min-width: 0;
+  border-color: rgba(32, 184, 160, 0.42);
+}
+
+.pwo-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2cqw;
+  padding: 0.82cqh 1.35cqw;
+  background: linear-gradient(90deg, rgba(13, 36, 61, 0.98) 0%, rgba(8, 29, 53, 0.96) 100%);
+  border-bottom: 1px solid rgba(32, 184, 160, 0.3);
+  flex-shrink: 0;
+}
+
+.pwo-section-header.is-compact {
+  padding: 0.88cqh 1.45cqw;
+  border-bottom-color: rgba(0, 91, 172, 0.35);
+}
+
+.pwo-section-title-group {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75cqw;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.pwo-section-icon {
+  width: 2.35cqh;
+  height: 2.35cqh;
+  align-self: center;
+  flex-shrink: 0;
+}
+
+.pwo-section-icon.is-gold {
+  color: #f5b942;
+}
+
+.pwo-section-icon.is-teal {
+  color: #20b8a0;
+}
+
+.pwo-section-title {
+  margin: 0;
+  font-family: 'Montserrat', 'Manrope', var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: 2.95cqh;
+  line-height: 1.05;
+  letter-spacing: 0.06em;
+  color: #f5f8fc;
+  text-transform: uppercase;
+}
+
+.pwo-section-title.is-sub {
+  font-size: 2.15cqh;
+  letter-spacing: 0.08em;
+  color: #e6f0fa;
+}
+
+.pwo-section-subtitle {
+  margin: 0.15cqh 0 0;
+  font-family: var(--font-editorial);
+  font-size: 1.56cqh;
+  font-weight: 500;
+  color: #b4c7da;
+}
+
+.pwo-header-badges {
+  display: flex;
+  align-items: center;
+  gap: 0.65cqw;
+  flex-shrink: 0;
+}
+
+.pwo-count-pill {
+  padding: 0.46cqh 0.96cqw;
+  border-radius: 999px;
+  background: rgba(13, 36, 61, 0.92);
+  border: 1px solid rgba(155, 175, 194, 0.36);
+  font-family: var(--font-mono);
+  font-size: 1.48cqh;
+  font-weight: 700;
+  color: #e2ecf7;
+  font-variant-numeric: tabular-nums;
+}
+
+.pwo-page-pill {
+  padding: 0.46cqh 1.0cqw;
+  border-radius: 999px;
+  background: rgba(0, 91, 172, 0.34);
+  border: 1px solid rgba(32, 184, 160, 0.55);
+  font-family: var(--font-mono);
+  font-size: 1.48cqh;
+  font-weight: 700;
+  color: #f5f8fc;
+  font-variant-numeric: tabular-nums;
+}
+
+.pwo-table-frame {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0.45cqh 1.35cqw 0.85cqh;
+}
+
+.pwo-dual-tables-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1cqw;
+  padding: 0.55cqh 1.1cqw 0.65cqh;
+  overflow: hidden;
+}
+
+.pwo-subtable-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  border-radius: 9px;
+  background: rgba(4, 17, 34, 0.55);
+  border: 1px solid rgba(32, 184, 160, 0.22);
+  padding: 0 0.55cqw 0.35cqh;
+  overflow: hidden;
+}
+
+.pwo-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.pwo-table thead th {
+  padding: 0.56cqh 0.55cqw;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 1.34cqh;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #cbd8e6;
+  border-bottom: 1.5px solid rgba(32, 184, 160, 0.38);
+  background: rgba(10, 30, 54, 0.76);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pwo-remaining-table thead th {
+  padding: 0.72cqh 0.85cqw;
+  font-size: 1.24cqh;
+  border-bottom-color: rgba(0, 91, 172, 0.42);
+}
+
+/* Main Winner Table Columns (5 Columns without Status, Calibrated for 2 Side-by-Side Tables x 25 Rows = 50 Winners) */
+.pwo-winners-table .wcol-no {
+  width: 7%;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: #b4c7da;
+}
+
+.pwo-winners-table .wcol-bib {
+  width: 16%;
+}
+
+.pwo-winners-table .wcol-name {
+  width: 31%;
+  font-weight: 700;
+  color: #f5f8fc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pwo-winners-table .wcol-prize {
+  width: 29%;
+  font-weight: 600;
+  color: #dbeafe;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pwo-winners-table .wcol-tier {
+  width: 17%;
+  text-align: right;
+}
+
+.pwo-winners-table tbody td {
+  height: 2.68cqh;
+  padding: 0.12cqh 0.55cqw;
+  font-size: 1.62cqh;
+  line-height: 1.12;
+  vertical-align: middle;
+  border-bottom: 1px solid rgba(155, 175, 194, 0.14);
+}
+
+.pwo-winner-row:nth-child(even) {
+  background: rgba(13, 36, 61, 0.42);
+}
+
+.pwo-winner-row.is-grand {
+  background: linear-gradient(90deg, rgba(245, 185, 66, 0.15) 0%, rgba(13, 36, 61, 0.48) 55%);
+  box-shadow: inset 4px 0 0 #f5b942;
+}
+
+.pwo-winner-row.is-grand td.wcol-name,
+.pwo-winner-row.is-grand td.wcol-prize {
+  color: #fef08a;
+}
+
+.pwo-winner-row.is-skipped {
+  background: rgba(127, 29, 29, 0.16);
+  box-shadow: inset 4px 0 0 #f87171;
+}
+
+.pwo-winner-row.is-skipped td.wcol-no,
+.pwo-winner-row.is-skipped td.wcol-name,
+.pwo-winner-row.is-skipped td.wcol-prize {
+  color: #9bafc2;
+}
+
+.pwo-winner-row.is-skipped .pwo-bib-code {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(248, 113, 113, 0.45);
+  color: #fca5a5;
+}
+
+.pwo-bib-code {
+  display: inline-block;
+  padding: 0.14cqh 0.48cqw;
+  border-radius: 5px;
+  background: rgba(0, 91, 172, 0.24);
+  border: 1px solid rgba(32, 184, 160, 0.45);
+  font-family: var(--font-mono);
+  font-size: 1.48cqh;
+  font-weight: 800;
+  color: #5eead4;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.pwo-tier-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16cqh 0.52cqw;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 1.28cqh;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pwo-tier-badge.tier-grand {
+  background: rgba(245, 185, 66, 0.18);
+  border: 1px solid rgba(245, 185, 66, 0.65);
+  color: #fde68a;
+}
+
+.pwo-tier-badge.tier-special {
+  background: rgba(32, 184, 160, 0.16);
+  border: 1px solid rgba(32, 184, 160, 0.55);
+  color: #99f6e4;
+}
+
+.pwo-tier-badge.tier-main {
+  background: rgba(0, 91, 172, 0.26);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #dbeafe;
+}
+
+.pwo-tier-badge.tier-lucky {
+  background: rgba(155, 175, 194, 0.14);
+  border: 1px solid rgba(155, 175, 194, 0.42);
+  color: #e2e8f0;
+}
+
+.pwo-status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.16cqh 0.48cqw;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.98cqh;
+  font-weight: 700;
+  white-space: nowrap;
+  border: 1px solid rgba(155, 175, 194, 0.35);
+  background: rgba(13, 36, 61, 0.85);
+  color: #cbd5e1;
+}
+
+.pwo-status-badge.tone-received {
+  background: rgba(0, 122, 83, 0.26);
+  border-color: rgba(16, 185, 129, 0.68);
+  color: #6ee7b7;
+}
+
+.pwo-status-badge.tone-confirmed {
+  background: rgba(32, 184, 160, 0.2);
+  border-color: rgba(32, 184, 160, 0.65);
+  color: #5eead4;
+}
+
+.pwo-status-badge.tone-called {
+  background: rgba(245, 185, 66, 0.18);
+  border-color: rgba(245, 185, 66, 0.62);
+  color: #fde68a;
+}
+
+.pwo-status-badge.tone-pending {
+  background: rgba(0, 91, 172, 0.22);
+  border-color: rgba(96, 165, 250, 0.5);
+  color: #bfdbfe;
+}
+
+.pwo-status-badge.tone-skipped {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(248, 113, 113, 0.68);
+  color: #fca5a5;
+}
+
+.pwo-empty-cell {
+  text-align: center;
+  padding: 6.5cqh 2cqw;
+  font-size: 2.15cqh;
+  font-style: italic;
+  color: #b4c7da;
+}
+
+/* Right Section: LIST HADIAH (Full Height + Seamless Repeating Loop) */
+.pwo-prize-table-shell {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0.45cqh 1.15cqw 0.85cqh;
+  overflow: hidden;
+}
+
+.pwo-prize-scroll-viewport {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.pwo-prize-scroll-viewport.is-scrolling {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 3%, #000 96%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 3%, #000 96%, transparent 100%);
+}
+
+.pwo-marquee-track {
+  display: flex;
+  flex-direction: column;
+}
+
+.pwo-marquee-track.is-active {
+  will-change: transform;
+  animation: pwoVerticalLoop var(--pwo-marquee-duration, 20s) linear infinite;
+}
+
+.pwo-marquee-track.is-active.is-paused {
+  animation-play-state: paused;
+}
+
+@keyframes pwoVerticalLoop {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, var(--pwo-marquee-distance, -50%), 0);
+  }
+}
+
+.pwo-remaining-table .rcol-name {
+  width: 42%;
+  font-weight: 700;
+  color: #f5f8fc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pwo-remaining-table .rcol-tier {
+  width: 25%;
+}
+
+.pwo-remaining-table .rcol-num {
+  width: 11%;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+
+.pwo-remaining-table tbody td {
+  padding: 0.92cqh 0.6cqw;
+  font-size: 1.54cqh;
+  line-height: 1.24;
+  vertical-align: middle;
+  border-bottom: 1px solid rgba(155, 175, 194, 0.14);
+}
+
+.pwo-remaining-table tbody td.rcol-num {
+  font-size: 1.68cqh;
+  color: #e2ecf7;
+}
+
+.pwo-remaining-table tbody td.rcol-num.is-drawn {
+  color: #20b8a0;
+}
+
+.pwo-remaining-table tbody td.rcol-num.is-remaining {
+  color: #f5b942;
+}
+
+.pwo-remaining-row.is-exhausted {
+  opacity: 0.62;
+}
+
+.pwo-remaining-row.is-exhausted td.rcol-num.is-remaining {
+  color: #94a3b8;
+}
+
+.pwo-remaining-row:nth-child(even) {
+  background: rgba(13, 36, 61, 0.4);
+}
+
+.pwo-remaining-row.is-grand {
+  background: linear-gradient(90deg, rgba(245, 185, 66, 0.14) 0%, rgba(13, 36, 61, 0.45) 55%);
+  box-shadow: inset 4px 0 0 #f5b942;
+}
+
+.pwo-remaining-row.is-grand td.rcol-name {
+  color: #fde68a;
+}
+
+.pwo-all-finished-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8cqw;
+  padding: 2.2cqh 2cqw;
+  font-family: 'Montserrat', var(--font-display), sans-serif;
+  font-size: 1.85cqh;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #6ee7b7;
+  text-transform: uppercase;
+}
+
+.pwo-finished-icon {
+  width: 2.5cqh;
+  height: 2.5cqh;
+  color: #20b8a0;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   PRIZE PREVIEW BEFORE DRAW SCREEN
+   Matches Prize_preview_Before_DRaw.png with dynamic DB prize
+   metadata & official BCA x CitraLand Marathon 2026 identity.
+   ============================================================ */
+
+.scene-prize-preview {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+  container-type: size;
+  background-color: #09263e;
+  user-select: none;
+}
+
+.stage .scene-prize-preview {
+  position: absolute;
+  top: var(--bw-inset-top, 0px);
+  right: var(--bw-inset-right, 0px);
+  bottom: calc(var(--bw-inset-bottom, -44px) - 32px);
+  left: var(--bw-inset-left, 0px);
+  width: auto;
+  height: auto;
+  overflow: visible;
+}
+
+.ppv-bg-photo {
+  opacity: 0.11;
+}
+
+.ppv-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 74% 66% at 50% 58%, rgba(28, 86, 122, 0.24) 0%, rgba(10, 38, 64, 0.56) 66%, rgba(6, 28, 49, 0.82) 100%),
+    linear-gradient(180deg, rgba(11, 39, 67, 0.72) 0%, rgba(12, 46, 70, 0.58) 52%, rgba(7, 49, 68, 0.76) 100%);
+  pointer-events: none;
+}
+
+.ppv-stage-body {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.6cqh;
+  padding: 13.5cqh 0 4.2cqh;
+  overflow: visible;
+}
+
+.ppv-header {
+  text-align: center;
+  max-width: 78cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5cqh;
+}
+
+.ppv-sequence {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', var(--font-display), sans-serif;
+  font-size: 2.35cqh;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(248, 251, 255, 0.94);
+  line-height: 1.25;
+}
+
+.ppv-title {
+  margin: 0;
+  font-family: 'Montserrat', 'Plus Jakarta Sans', var(--font-display), sans-serif;
+  font-size: clamp(22px, 4.1cqh, 96px);
+  font-weight: 800;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: #ffffff;
+  line-height: 1.15;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+  text-shadow: 0 0.4cqh 1.8cqh rgba(0, 12, 28, 0.42);
+}
+
+.ppv-card {
+  position: relative;
+  width: 30cqw;
+  min-width: 300px;
+  max-width: 60cqh;
+  border-radius: 1.5cqh;
+  border: 1px solid rgba(148, 179, 206, 0.32);
+  background: linear-gradient(175deg, #0D233D 0%, #091A30 62%, #061222 100%);
+  box-shadow: 0 1.8cqh 4.2cqh rgba(2, 10, 22, 0.54);
+  font-family: var(--font-prize);
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+.ppv-card.is-grand {
+  border: 1.5px solid #D4AF37;
+  box-shadow: 0 2cqh 4.5cqh rgba(2, 10, 22, 0.58);
+}
+
+.ppv-card-glow {
+  display: none;
+}
+
+.ppv-card-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2.5cqh 2.4cqh 2.4cqh;
+  gap: 1.8cqh;
+}
+
+.ppv-image-frame {
+  width: 100%;
+  height: 36cqh;
+  border-radius: 1.0cqh;
+  background: linear-gradient(180deg, #f1f4f7 0%, #e4e9ee 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 1.8cqh;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.ppv-prize-image {
+  max-width: 92%;
+  max-height: 92%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 0.7cqh 1.4cqh rgba(5, 24, 44, 0.16));
+}
+
+.ppv-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4cqh;
+  color: #164863;
+}
+
+.ppv-placeholder-icon {
+  width: 9.2cqh;
+  height: 9.2cqh;
+  color: #14506d;
+  opacity: 0.86;
+}
+
+.ppv-placeholder-tier {
+  font-family: var(--font-prize);
+  font-size: 1.25cqh;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #1e5b78;
+  opacity: 0.88;
+}
+
+.ppv-card-copy {
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65cqh;
+  padding: 0 0.6cqw;
+}
+
+.ppv-card-name {
+  margin: 0;
+  font-family: var(--font-prize);
+  font-size: 2.15cqh;
+  font-weight: 800;
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+  color: #F8FAFC;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.ppv-card-desc {
+  margin: 0;
+  font-family: var(--font-prize);
+  font-size: 1.38cqh;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #A6BBD0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+/* ==========================================================================
+   CINEMATIC PRIZE FLYING SHOWCASE & PREMIUM PRIZE BOX REFINEMENTS
+   ========================================================================== */
+
+.scene-prize-preview.is-embedded-in-stage {
+  position: absolute;
+  top: var(--bw-inset-top, -116px);
+  right: var(--bw-inset-right, -96px);
+  bottom: calc(var(--bw-inset-bottom, -44px) - 32px);
+  left: var(--bw-inset-left, -96px);
+  width: auto;
+  height: auto;
+  z-index: 26;
+  background: transparent;
+  opacity: 0;
+  overflow: visible;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.ppv-flight-stage {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1500px;
+  transform-style: preserve-3d;
+  overflow: visible;
+}
+
+.ppv-float-anchor {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  overflow: visible;
+  will-change: transform;
+}
+
+.ppv-trail-glow,
+.ppv-gloss-sweep-clip,
+.ppv-gloss-sweep {
+  display: none;
+}
+
+.ppv-card {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+/* Enhanced 3D Box Idle & Opening Layers */
+.gdm-box-assembly {
+  transform-style: preserve-3d;
+  perspective: 1300px;
+  will-change: transform, opacity;
+}
+
+.gdm-box-shaker {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.gift-box-dynamic-light {
+  position: absolute;
+  inset: -4% -5% -2% -5%;
+  z-index: 1;
+  border-radius: 36px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(125, 211, 252, 0.22) 0%,
+      rgba(37, 198, 192, 0.1) 28%,
+      rgba(0, 104, 181, 0.06) 62%,
+      transparent 92%
+    ),
+    radial-gradient(
+      ellipse 68% 36% at 50% 18%,
+      rgba(255, 248, 224, 0.14) 0%,
+      transparent 78%
+    );
+  -webkit-mask-image: radial-gradient(ellipse 76% 78% at 50% 48%, #000 0%, rgba(0, 0, 0, 0.45) 56%, transparent 90%);
+  mask-image: radial-gradient(ellipse 76% 78% at 50% 48%, #000 0%, rgba(0, 0, 0, 0.45) 56%, transparent 90%);
+  mix-blend-mode: screen;
+  opacity: 0.46;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.gift-box-sheen-clip {
+  position: absolute;
+  inset: 14% 12% 10% 12%;
+  border-radius: 28px;
+  overflow: hidden;
+  z-index: 7;
+  pointer-events: none;
+}
+
+.gift-box-sheen-layer {
+  position: absolute;
+  top: -50%;
+  left: -45%;
+  width: 78%;
+  height: 200%;
+  transform: rotate(28deg);
+  background: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 248, 220, 0.04) 30%,
+    rgba(255, 248, 220, 0.38) 48%,
+    rgba(255, 255, 255, 0.62) 51%,
+    rgba(190, 230, 255, 0.25) 55%,
+    rgba(255, 255, 255, 0) 76%
+  );
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.gift-box-opening-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.gift-box-particle-mote {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #ffffff 0%,
+    #ffe58f 42%,
+    rgba(255, 197, 61, 0.45) 72%,
+    rgba(255, 197, 61, 0) 100%
+  );
+  box-shadow: 0 0 14px rgba(255, 224, 118, 0.85);
+}
+
+.gift-box-particle-mote.mote-1 { left: 32%; top: 44%; width: 10px; height: 10px; }
+.gift-box-particle-mote.mote-2 { left: 41%; top: 36%; width: 14px; height: 14px; }
+.gift-box-particle-mote.mote-3 { left: 48%; top: 32%; width: 9px; height: 9px; }
+.gift-box-particle-mote.mote-4 { left: 55%; top: 35%; width: 13px; height: 13px; }
+.gift-box-particle-mote.mote-5 { left: 63%; top: 42%; width: 11px; height: 11px; }
+.gift-box-particle-mote.mote-6 { left: 37%; top: 49%; width: 8px; height: 8px; }
+.gift-box-particle-mote.mote-7 { left: 52%; top: 46%; width: 12px; height: 12px; }
+.gift-box-particle-mote.mote-8 { left: 60%; top: 50%; width: 9px; height: 9px; }
+
+/* ==========================================================================
+   CINEMATIC WINNER CARD REVEAL & ANIMATED WINNER CELEBRATION IDLE STATE
+   ========================================================================== */
+
+/* A. Ambient Card Glow (BCA Blue + CitraLand Teal + Gold outer aura) */
+.gdm-ticket-ambient-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 710px;
+  height: 410px;
+  margin-left: -355px;
+  margin-top: -205px;
+  border-radius: 32px;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(245, 185, 66, 0.34) 0%,
+    rgba(37, 198, 192, 0.24) 38%,
+    rgba(0, 104, 181, 0.2) 64%,
+    rgba(0, 0, 0, 0) 82%
+  );
+  filter: blur(22px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 22;
+  will-change: transform, opacity;
+}
+
+.gdm-ticket-ambient-glow.is-grand-glow {
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(245, 185, 66, 0.48) 0%,
+    rgba(37, 198, 192, 0.28) 40%,
+    rgba(0, 104, 181, 0.22) 66%,
+    rgba(0, 0, 0, 0) 84%
+  );
+}
+
+/* B. Animated Border Highlight Sweep along the Winner Card border */
+.gdm-ticket-border-sweep-clip {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2.5px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 34;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.gdm-ticket-border-sweep {
+  position: absolute;
+  left: -35%;
+  top: -65%;
+  width: 170%;
+  height: 230%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 255, 255, 0) 0deg,
+    rgba(37, 198, 192, 0.55) 48deg,
+    rgba(255, 250, 224, 0.92) 72deg,
+    rgba(245, 185, 66, 0.85) 96deg,
+    rgba(0, 104, 181, 0.45) 128deg,
+    rgba(255, 255, 255, 0) 170deg,
+    rgba(255, 255, 255, 0) 360deg
+  );
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* 1. Challenge Category Badge: Delayed appearance & smooth scale/glow entrance */
+.gdm-ticket-category-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity, box-shadow;
+}
+
+.gdm-ticket-category-pill[data-badge-visible="false"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* D. Bib Number Highlight: Reflective left-to-right sweep across the 6 number boxes */
+.gdm-digit-odometer-row {
+  position: relative;
+  z-index: 3;
+  will-change: transform, filter;
+}
+
+.gdm-odometer-reflection-clip {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.gdm-odometer-reflection-sweep {
+  position: absolute;
+  top: -35%;
+  left: -30%;
+  width: 48%;
+  height: 170%;
+  transform: rotate(22deg);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 252, 235, 0.14) 28%,
+    rgba(255, 255, 255, 0.62) 50%,
+    rgba(186, 238, 255, 0.24) 72%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* C. Winner Name Emphasis & Periodic Soft Shimmer */
+.gdm-winner-runner-name {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  padding: 0 6px;
+  z-index: 3;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+}
+
+.gdm-winner-name-text {
+  position: relative;
+  z-index: 1;
+}
+
+.gdm-winner-name-shimmer {
+  position: absolute;
+  top: -20%;
+  left: -35%;
+  width: 56%;
+  height: 140%;
+  transform: rotate(20deg);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 250, 220, 0.55) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  will-change: transform, opacity;
+}
+
+.gdm-winner-prize-label,
+.gdm-winner-prize-value {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* E. Ambient Floating Particles behind text and number boxes */
+.gdm-ticket-ambient-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+.gdm-ticket-bib-caption,
+.gdm-winner-identity-panel {
+  position: relative;
+  z-index: 3;
+}
+
+.gdm-ticket-particle-mote {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.gdm-ticket-particle-mote.p-gold {
+  background: radial-gradient(circle, rgba(245, 185, 66, 0.72) 0%, rgba(245, 185, 66, 0) 75%);
+}
+
+.gdm-ticket-particle-mote.p-blue {
+  background: radial-gradient(circle, rgba(0, 104, 181, 0.52) 0%, rgba(37, 198, 192, 0) 75%);
+}
+
+.gdm-ticket-particle-mote.p-white {
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(148, 163, 184, 0) 75%);
+}
+
+.gdm-ticket-particle-mote.p-1 { left: 7%; top: 22%; width: 10px; height: 10px; }
+.gdm-ticket-particle-mote.p-2 { left: 16%; top: 72%; width: 12px; height: 12px; }
+.gdm-ticket-particle-mote.p-3 { left: 28%; top: 14%; width: 8px; height: 8px; }
+.gdm-ticket-particle-mote.p-4 { left: 74%; top: 16%; width: 11px; height: 11px; }
+.gdm-ticket-particle-mote.p-5 { left: 86%; top: 30%; width: 12px; height: 12px; }
+.gdm-ticket-particle-mote.p-6 { left: 82%; top: 76%; width: 9px; height: 9px; }
+.gdm-ticket-particle-mote.p-7 { left: 12%; top: 48%; width: 9px; height: 9px; }
+.gdm-ticket-particle-mote.p-8 { left: 91%; top: 56%; width: 10px; height: 10px; }
+
+/* ==========================================================================
+   GRAND PRIZE EXCLUSIVE CINEMATIC VISUAL IDENTITY & CELEBRATION STYLES
+   - Premium Gold, Champagne, Dark Navy, and BCA Blue / CitraLand Teal Accents
+   - Multi-layered Box Glow, Shockwave Landing, Floating Gold Particles,
+     Emerging Energy Waves, and Opening Golden Light Explosion
+   - Exclusive Grand Prize Winner Badge, Sparkling Stars Halo, & Prize Accents
+   ========================================================================== */
+
+.gdm-arena.is-grand-prize-exclusive {
+  --gp-primary: var(--gp-primary-color, #f5b942);
+  --gp-secondary: var(--gp-secondary-color, #0068b5);
+  --gp-glow: var(--gp-glow-color, #fde68a);
+  --gp-winner-accent: var(--gp-winner-accent-color, #f5b942);
+}
+
+.grand-prize-atmosphere-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse 78% 62% at 50% 42%,
+    rgba(0, 104, 181, 0.16) 0%,
+    rgba(32, 184, 160, 0.08) 46%,
+    rgba(3, 12, 26, 0) 78%
+  );
+}
+
+.grand-atmosphere-beam {
+  position: absolute;
+  top: -12%;
+  width: 38vw;
+  height: 92vh;
+  background: linear-gradient(
+    180deg,
+    rgba(125, 211, 252, 0.12) 0%,
+    rgba(37, 198, 192, 0.07) 42%,
+    rgba(253, 230, 138, 0.04) 68%,
+    rgba(0, 104, 181, 0) 100%
+  );
+  filter: blur(28px);
+  opacity: 0.68;
+  will-change: transform, opacity;
+}
+
+.grand-atmosphere-beam.beam-left {
+  left: 6%;
+  transform: rotate(22deg);
+}
+
+.grand-atmosphere-beam.beam-right {
+  right: 6%;
+  transform: rotate(-22deg);
+}
+
+.grand-atmosphere-crown {
+  position: absolute;
+  top: 84px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 960px;
+  height: 240px;
+  background: radial-gradient(
+    ellipse 70% 100% at 50% 0%,
+    rgba(125, 211, 252, 0.15) 0%,
+    rgba(253, 230, 138, 0.08) 42%,
+    rgba(0, 0, 0, 0) 82%
+  );
+  pointer-events: none;
+}
+
+/* Grand Prize Broad Environmental Backlight (Deep Navy, BCA Blue & Restrained Teal — No Yellow Circle) */
+.grand-box-multi-glow {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  width: 1460px;
+  height: 840px;
+  margin-left: -730px;
+  margin-top: -420px;
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform, opacity;
+}
+
+.grand-box-halo-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+  pointer-events: none;
+}
+
+.grand-box-halo-ring.halo-ring-outer {
+  background: radial-gradient(
+    ellipse 66% 52% at 50% 48%,
+    rgba(0, 104, 181, 0.2) 0%,
+    rgba(32, 184, 160, 0.09) 48%,
+    rgba(3, 14, 30, 0) 82%
+  );
+}
+
+.grand-box-halo-ring.halo-ring-mid {
+  inset: 6%;
+  background: radial-gradient(
+    ellipse 58% 42% at 50% 54%,
+    rgba(37, 198, 192, 0.14) 0%,
+    rgba(0, 91, 172, 0.08) 52%,
+    rgba(0, 0, 0, 0) 84%
+  );
+}
+
+.grand-box-halo-ring.halo-ring-core {
+  inset: 14%;
+  background: linear-gradient(
+    180deg,
+    rgba(253, 230, 138, 0.09) 0%,
+    rgba(125, 211, 252, 0.08) 44%,
+    transparent 82%
+  );
+  -webkit-mask-image: radial-gradient(ellipse 46% 36% at 50% 38%, #000 0%, transparent 86%);
+  mask-image: radial-gradient(ellipse 46% 36% at 50% 38%, #000 0%, transparent 86%);
+}
+
+/* Grand Prize Floor Impact Ripple on Box Landing */
+.grand-box-landing-shockwave {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 580px;
+  height: 150px;
+  margin-left: -290px;
+  margin-top: 132px;
+  border-radius: 50%;
+  border: 2px solid rgba(125, 211, 252, 0.62);
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(37, 198, 192, 0.28) 0%,
+    rgba(245, 185, 66, 0.14) 48%,
+    rgba(0, 104, 181, 0) 78%
+  );
+  box-shadow:
+    0 0 28px rgba(37, 198, 192, 0.42),
+    inset 0 0 18px rgba(253, 230, 138, 0.35);
+  pointer-events: none;
+  z-index: 2;
+  will-change: transform, opacity;
+}
+
+/* Grand Prize Upward Interior Cavity Flare on Box Opening (Anchored at Box Mouth, Never Behind Box) */
+.grand-box-opening-explosion {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  width: 560px;
+  height: 440px;
+  margin-left: -280px;
+  margin-top: -220px;
+  border-radius: 42%;
+  border: none;
+  background: radial-gradient(
+    ellipse 52% 48% at 50% 62%,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(253, 230, 138, 0.62) 26%,
+    rgba(37, 198, 192, 0.24) 50%,
+    rgba(0, 104, 181, 0.12) 68%,
+    rgba(0, 0, 0, 0) 84%
+  );
+  box-shadow: none;
+  pointer-events: none;
+  z-index: 17;
+  will-change: transform, opacity;
+}
+
+/* Grand Prize Subtle Rim Energy Accent */
+.grand-box-energy-waves {
+  position: absolute;
+  inset: -6%;
+  pointer-events: none;
+  z-index: 2;
+  will-change: transform, opacity;
+}
+
+.grand-box-energy-ring {
+  position: absolute;
+  inset: 14%;
+  border-radius: 44%;
+  border: 1.5px solid rgba(125, 211, 252, 0.36);
+  box-shadow: 0 0 18px rgba(37, 198, 192, 0.24);
+}
+
+.grand-box-energy-ring.energy-ring-2 {
+  inset: 22%;
+  border-color: rgba(253, 230, 138, 0.28);
+}
+
+/* Subtle Sparse Floating Champagne Micro-Sparks Around the Box */
+.grand-box-floating-particles {
+  position: absolute;
+  inset: -10%;
+  pointer-events: none;
+  z-index: 6;
+  will-change: transform, opacity;
+}
+
+.grand-box-gold-orb {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #ffffff 0%,
+    rgba(253, 230, 138, 0.85) 36%,
+    rgba(245, 185, 66, 0) 72%
+  );
+  box-shadow: 0 0 8px rgba(253, 230, 138, 0.55);
+}
+
+.grand-box-gold-orb.gold-orb-1 { left: 10%; top: 24%; width: 7px; height: 7px; }
+.grand-box-gold-orb.gold-orb-2 { left: 86%; top: 20%; width: 8px; height: 8px; }
+.grand-box-gold-orb.gold-orb-3 { left: 6%; top: 58%; width: 6px; height: 6px; }
+.grand-box-gold-orb.gold-orb-4 { left: 90%; top: 54%; width: 7px; height: 7px; }
+.grand-box-gold-orb.gold-orb-5 { left: 22%; top: 10%; width: 6px; height: 6px; }
+.grand-box-gold-orb.gold-orb-6 { left: 76%; top: 12%; width: 7px; height: 7px; }
+.grand-box-gold-orb.gold-orb-7 { left: 16%; top: 78%; width: 5px; height: 5px; }
+.grand-box-gold-orb.gold-orb-8 { left: 82%; top: 76%; width: 6px; height: 6px; }
+
+/* Grand Prize Winner Card Enhancements */
+.gdm-ticket-badges-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gdm-winner-grand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font: 800 11px/1 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #1e1300;
+  background: linear-gradient(135deg, #fde68a 0%, #f5b942 52%, #d97706 100%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    0 0 18px rgba(245, 185, 66, 0.68),
+    inset 0 1px 1px rgba(255, 255, 255, 0.75);
+  will-change: transform, opacity;
+}
+
+.gdm-winner-sparkle-stars {
+  position: absolute;
+  inset: -28px -42px;
+  pointer-events: none;
+  z-index: 4;
+  will-change: transform, opacity;
+}
+
+.gdm-sparkle-star {
+  position: absolute;
+  color: var(--gp-primary, #fde68a);
+  font-size: 20px;
+  line-height: 1;
+  text-shadow:
+    0 0 14px rgba(245, 185, 66, 0.95),
+    0 0 28px rgba(253, 230, 138, 0.75);
+}
+
+.gdm-sparkle-star.star-1 { left: 2%; top: 10%; font-size: 22px; }
+.gdm-sparkle-star.star-2 { right: 2%; top: 12%; font-size: 20px; }
+.gdm-sparkle-star.star-3 { left: -1%; top: 52%; font-size: 18px; }
+.gdm-sparkle-star.star-4 { right: -1%; top: 54%; font-size: 22px; }
+.gdm-sparkle-star.star-5 { left: 8%; bottom: 8%; font-size: 19px; }
+.gdm-sparkle-star.star-6 { right: 8%; bottom: 10%; font-size: 21px; }
+
+.gdm-winner-prize-value-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+}
+
+.gdm-winner-prize-accents {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--gp-winner-accent, #f5b942);
+  font-size: 15px;
+  text-shadow: 0 0 12px rgba(245, 185, 66, 0.85);
+  will-change: transform, opacity;
+}
+
+.gdm-three-card-reel-stage.is-grand-prize .gdm-active-center-ticket.is-hero-expanded {
+  border-color: var(--gp-winner-accent, rgba(245, 185, 66, 0.88));
+  box-shadow:
+    0 26px 68px rgba(2, 8, 22, 0.92),
+    0 0 42px rgba(245, 185, 66, 0.34),
+    0 0 22px rgba(0, 104, 181, 0.28);
+}
+
+/* ============================================================================
+ * MULTIPLE DRAW WINNER CARDS GRID LAYOUT (Max 3/row, incomplete row at TOP)
+ * ============================================================================ */
+
+.gdm-three-card-reel-stage.is-multi-winner-stage {
+  position: relative;
+  left: auto;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  transform: none;
+  transform-origin: 50% 50%;
+  padding: 8px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  z-index: 46;
+  overflow: visible;
+  box-sizing: border-box;
+}
+
+.gdm-three-card-reel-stage.is-multi-winner-stage[data-size-tier="row-3"],
+.gdm-three-card-reel-stage.is-multi-winner-stage[data-size-tier="row-4-plus"] {
+  padding: 4px 16px;
+  gap: 10px;
+}
+
+.gdm-hero-celebration-header.is-multi-winner-header {
+  margin-bottom: 2px;
+}
+
+.gdm-hero-celebration-header.is-multi-winner-header .gdm-hero-celebration-kicker {
+  font-size: 16px;
+  letter-spacing: 0.24em;
+  margin-bottom: 4px;
+}
+
+.gdm-hero-celebration-header.is-multi-winner-header .gdm-hero-celebration-title {
+  font-size: 38px;
+  line-height: 1.04;
+}
+
+.gdm-three-card-reel-stage[data-size-tier="row-2"]
+  .gdm-hero-celebration-header.is-multi-winner-header
+  .gdm-hero-celebration-title {
+  font-size: 34px;
+}
+
+.gdm-three-card-reel-stage[data-size-tier="row-3"]
+  .gdm-hero-celebration-header.is-multi-winner-header,
+.gdm-three-card-reel-stage[data-size-tier="row-4-plus"]
+  .gdm-hero-celebration-header.is-multi-winner-header {
+  margin-bottom: 0;
+}
+
+.gdm-three-card-reel-stage[data-size-tier="row-3"]
+  .gdm-hero-celebration-header.is-multi-winner-header
+  .gdm-hero-celebration-kicker,
+.gdm-three-card-reel-stage[data-size-tier="row-4-plus"]
+  .gdm-hero-celebration-header.is-multi-winner-header
+  .gdm-hero-celebration-kicker {
+  font-size: 11px;
+  margin-bottom: 2px;
+}
+
+.gdm-three-card-reel-stage[data-size-tier="row-3"]
+  .gdm-hero-celebration-header.is-multi-winner-header
+  .gdm-hero-celebration-title,
+.gdm-three-card-reel-stage[data-size-tier="row-4-plus"]
+  .gdm-hero-celebration-header.is-multi-winner-header
+  .gdm-hero-celebration-title {
+  font-size: 30px;
+}
+
+.gdm-multi-winner-grid {
+  width: 100%;
+  max-width: 1760px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mw-row-gap, 18px);
+  margin: 0 auto;
+  transition: opacity 0.28s ease;
+}
+
+.gdm-multi-winner-row {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  justify-content: center;
+  gap: var(--mw-col-gap, 24px);
+  flex-wrap: nowrap;
+}
+
+.gdm-multi-winner-card-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  will-change: transform, opacity;
+}
+
+/* Scope each card's ambient glow & sparkles tightly to its own shell */
+.gdm-multi-winner-card-shell .gdm-ticket-ambient-glow {
+  inset: -14px;
+  border-radius: 20px;
+}
+
+.gdm-multi-winner-card-shell .gdm-winner-sparkle-stars {
+  inset: -16px;
+}
+
+.gdm-multi-winner-grid .gdm-active-center-ticket,
+.gdm-multi-winner-grid .gdm-active-center-ticket.is-hero-expanded {
+  width: var(--mw-card-width, 540px);
+  max-width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-width: 3px;
+  border-radius: 14px;
+  box-shadow:
+    0 24px 56px rgba(2, 8, 20, 0.86),
+    0 0 34px rgba(245, 185, 66, 0.3);
+}
+
+.gdm-three-card-reel-stage.is-grand-prize
+  .gdm-multi-winner-grid
+  .gdm-active-center-ticket.is-hero-expanded {
+  border-color: var(--gp-winner-accent, rgba(245, 185, 66, 0.9));
+  box-shadow:
+    0 26px 60px rgba(2, 8, 22, 0.9),
+    0 0 40px rgba(245, 185, 66, 0.4),
+    0 0 22px rgba(0, 104, 181, 0.3);
+}
+
+.gdm-multi-winner-grid .gdm-ticket-header-band {
+  padding: 9px 18px;
+}
+
+.gdm-multi-winner-grid .gdm-ticket-brand {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+}
+
+.gdm-multi-winner-grid .gdm-ticket-category-pill,
+.gdm-multi-winner-grid .gdm-winner-grand-badge {
+  font-size: 10.5px;
+  padding: 3px 9px;
+}
+
+.gdm-multi-winner-grid .gdm-ticket-body-core {
+  flex: 1;
+  justify-content: center;
+  padding: 12px 18px 14px;
+}
+
+.gdm-multi-winner-grid .gdm-ticket-bib-caption {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  margin-bottom: 6px;
+}
+
+.gdm-multi-winner-grid .gdm-digit-odometer-row {
+  display: grid;
+  grid-template-columns: repeat(6, calc(var(--mw-drum-w, 64px) + 4px));
+  justify-content: center;
+  align-items: center;
+  gap: var(--mw-digit-gap, 8px);
+  width: 100%;
+  margin: 2px 0 4px;
+}
+
+.gdm-multi-winner-grid .gdm-digit-drum {
+  box-sizing: content-box;
+  width: var(--mw-drum-w, 64px);
+  height: var(--mw-drum-h, 86px);
+  border-radius: 9px;
+  border-width: 2px;
+}
+
+.gdm-multi-winner-grid .gdm-digit-drum .gdm-digit-drum-cell {
+  height: var(--mw-drum-h, 86px);
+  min-height: var(--mw-drum-h, 86px);
+  max-height: var(--mw-drum-h, 86px);
+  flex: 0 0 var(--mw-drum-h, 86px);
+  font-size: var(--mw-digit-font, 70px);
+  line-height: var(--mw-drum-h, 86px);
+  box-sizing: border-box;
+}
+
+.gdm-multi-winner-grid .gdm-digit-drum .gdm-digit-drum-cell.is-placeholder-dot {
+  font-size: calc(var(--mw-digit-font, 70px) * 0.62);
+}
+
+.gdm-multi-winner-grid .gdm-ticket-divider {
+  margin: 8px auto 7px;
+}
+
+.gdm-multi-winner-grid .gdm-winner-identity-panel {
+  width: 100%;
+  text-align: center;
+}
+
+.gdm-multi-winner-grid .gdm-winner-runner-name {
+  font-size: 31px;
+  line-height: 1.08;
+  max-width: 100%;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.gdm-multi-winner-grid .gdm-winner-runner-name.is-long-runner-name {
+  font-size: 26px;
+}
+
+.gdm-multi-winner-grid .gdm-winner-prize-row {
+  margin-top: 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  max-width: 100%;
+}
+
+.gdm-multi-winner-grid .gdm-winner-prize-label {
+  font-size: 10px;
+}
+
+.gdm-multi-winner-grid .gdm-winner-prize-value {
+  font-size: 14px;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  max-width: 100%;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.gdm-multi-winner-grid .gdm-winner-prize-row.is-long-prize-text .gdm-winner-prize-value {
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+}
+
+.gdm-multi-winner-grid .gdm-winner-prize-row.is-very-long-prize-text .gdm-winner-prize-value {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.gdm-multi-winner-grid .gdm-winner-confirmed-seal {
+  margin-top: 8px;
+  padding: 4px 14px;
+  font-size: 10.5px;
+}
+
+/* Tier 2 (4-6 winners, 2 rows): large cards scaled proportionally within 1080p/4K frame */
+.gdm-multi-winner-grid.tier-row-2 .gdm-ticket-header-band {
+  padding: 7px 16px;
+}
+
+.gdm-multi-winner-grid.tier-row-2 .gdm-ticket-brand {
+  font-size: 10px;
+}
+
+.gdm-multi-winner-grid.tier-row-2 .gdm-ticket-category-pill,
+.gdm-multi-winner-grid.tier-row-2 .gdm-winner-grand-badge {
+  font-size: 9.5px;
+  padding: 2px 8px;
+}
+
+.gdm-multi-winner-grid.tier-row-2 .gdm-ticket-body-core {
+  padding: 10px 16px 11px;
+}
+
+.gdm-multi-winner-grid.tier-row-2 .gdm-ticket-bib-caption {
+  font-size: 9.5px;
+  margin-bottom: 5px;
+}
+
+.gdm-multi-winner-grid.tier-row-2 .gdm-winner-runner-name {
+  font-size: 26px;
+}
+
+.gdm-multi-winner-grid.tier-row-2 .gdm-winner-runner-name.is-long-runner-name {
+  font-size: 22px;
+}
+
+.gdm-multi-winner-grid.tier-row-2 .gdm-winner-prize-value {
+  font-size: 12.5px;
+}
+
+.gdm-multi-winner-grid.tier-row-2 .gdm-winner-prize-row.is-long-prize-text .gdm-winner-prize-value {
+  font-size: 11.5px;
+}
+
+.gdm-multi-winner-grid.tier-row-2 .gdm-winner-prize-row.is-very-long-prize-text .gdm-winner-prize-value {
+  font-size: 10.2px;
+}
+
+.gdm-multi-winner-grid.tier-row-2 .gdm-winner-confirmed-seal {
+  margin-top: 6px;
+  padding: 3.5px 12px;
+  font-size: 10px;
+}
+
+/* Tier 3 (7-9 winners, 3 rows) & Tier 4+ (10+ winners) compact density for 1080p/4K fit */
+.gdm-multi-winner-grid.tier-row-3 .gdm-active-center-ticket,
+.gdm-multi-winner-grid.tier-row-3 .gdm-active-center-ticket.is-hero-expanded,
+.gdm-multi-winner-grid.tier-row-4-plus .gdm-active-center-ticket,
+.gdm-multi-winner-grid.tier-row-4-plus .gdm-active-center-ticket.is-hero-expanded {
+  border-width: 2.5px;
+  border-radius: 12px;
+}
+
+.gdm-multi-winner-grid.tier-row-3 .gdm-ticket-header-band,
+.gdm-multi-winner-grid.tier-row-4-plus .gdm-ticket-header-band {
+  padding: 6px 13px;
+}
+
+.gdm-multi-winner-grid.tier-row-3 .gdm-ticket-brand,
+.gdm-multi-winner-grid.tier-row-4-plus .gdm-ticket-brand {
+  font-size: 9px;
+  letter-spacing: 0.11em;
+}
+
+.gdm-multi-winner-grid.tier-row-3 .gdm-ticket-category-pill,
+.gdm-multi-winner-grid.tier-row-3 .gdm-winner-grand-badge,
+.gdm-multi-winner-grid.tier-row-4-plus .gdm-ticket-category-pill,
+.gdm-multi-winner-grid.tier-row-4-plus .gdm-winner-grand-badge {
+  font-size: 9px;
+  padding: 2px 7px;
+}
+
+.gdm-multi-winner-grid.tier-row-3 .gdm-ticket-body-core,
+.gdm-multi-winner-grid.tier-row-4-plus .gdm-ticket-body-core {
+  padding: 8px 14px 9px;
+}
+
+.gdm-multi-winner-grid.tier-row-3 .gdm-ticket-bib-caption,
+.gdm-multi-winner-grid.tier-row-4-plus .gdm-ticket-bib-caption {
+  font-size: 9px;
+  margin-bottom: 4px;
+}
+
+.gdm-multi-winner-grid.tier-row-3 .gdm-ticket-divider,
+.gdm-multi-winner-grid.tier-row-4-plus .gdm-ticket-divider {
+  margin: 6px auto 5px;
+}
+
+.gdm-multi-winner-grid.tier-row-3 .gdm-winner-runner-name {
+  font-size: 22px;
+}
+
+.gdm-multi-winner-grid.tier-row-3 .gdm-winner-runner-name.is-long-runner-name {
+  font-size: 18px;
+}
+
+.gdm-multi-winner-grid.tier-row-4-plus .gdm-ticket-header-band {
+  padding: 4.5px 11px;
+}
+
+.gdm-multi-winner-grid.tier-row-4-plus .gdm-ticket-body-core {
+  padding: 6px 12px 7px;
+}
+
+.gdm-multi-winner-grid.tier-row-4-plus .gdm-winner-runner-name {
+  font-size: 18.5px;
+}
+
+.gdm-multi-winner-grid.tier-row-4-plus .gdm-winner-runner-name.is-long-runner-name {
+  font-size: 15.5px;
+}
+
+.gdm-multi-winner-grid.tier-row-3 .gdm-winner-prize-row,
+.gdm-multi-winner-grid.tier-row-4-plus .gdm-winner-prize-row {
+  margin-top: 3px;
+}
+
+.gdm-multi-winner-grid.tier-row-3 .gdm-winner-prize-label,
+.gdm-multi-winner-grid.tier-row-4-plus .gdm-winner-prize-label {
+  font-size: 8.8px;
+}
+
+.gdm-multi-winner-grid.tier-row-3 .gdm-winner-prize-value {
+  font-size: 11.5px;
+}
+
+.gdm-multi-winner-grid.tier-row-4-plus .gdm-winner-prize-value {
+  font-size: 10.5px;
+}
+
+.gdm-multi-winner-grid.tier-row-3 .gdm-winner-confirmed-seal,
+.gdm-multi-winner-grid.tier-row-4-plus .gdm-winner-confirmed-seal {
+  margin-top: 4px;
+  padding: 2.5px 9px;
+  font-size: 9px;
+}
+
+.stage-viewport.is-embedded-preview {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: 100%;
+  cursor: default !important;
+}
+
+.stage-viewport.is-embedded-preview.is-idle,
+.stage-viewport.is-embedded-preview.is-idle * {
+  cursor: default !important;
+}
+
+.gdm-arena[data-disable-card-glow="true"] .gdm-ticket-ambient-glow,
+.gdm-arena[data-disable-card-glow="true"] .gdm-reveal-ambient-glow,
+.gdm-arena[data-disable-card-glow="true"] .grand-prize-atmosphere-layer,
+.gdm-arena[data-disable-card-glow="true"] .grand-box-multi-glow {
+  opacity: 0 !important;
+}
+
+.gdm-arena[data-disable-light-sweep="true"] .gdm-ticket-border-sweep,
+.gdm-arena[data-disable-light-sweep="true"] .gdm-odometer-reflection-sweep,
+.gdm-arena[data-disable-light-sweep="true"] .gdm-winner-name-shimmer,
+.gdm-arena[data-disable-light-sweep="true"] .gift-box-dynamic-light {
+  opacity: 0 !important;
+  animation: none !important;
+}
+
+.gdm-arena[data-disable-ambient-particles="true"] .grand-draw-fx-canvas,
+.gdm-arena[data-disable-ambient-particles="true"] .gift-box-opening-particles,
+.gdm-arena[data-disable-ambient-particles="true"] .grand-box-floating-particles,
+.gdm-arena[data-disable-ambient-particles="true"] .gdm-winner-sparkle-stars {
+  opacity: 0 !important;
+}
+
+/* ==========================================================================
+   FINAL CEREMONY UNIFIED THEME (Entrance & Main Screen)
+   - Shared deep navy stadium-track atmosphere, diagonal lighting & spotlights
+   - Official BCA × CitraLand Marathon 2026 header lockup
+   - Zero legacy stage-stadium-bg.jpg or darkened event photo leak
+   ========================================================================== */
+
+.fc-background {
+  position: absolute;
+  top: calc(-52px - var(--stage-extra-y, 0px));
+  right: var(--bw-inset-right, -96px);
+  bottom: var(--bw-inset-bottom, -44px);
+  left: var(--bw-inset-left, -96px);
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: #030a16;
+}
+
+.fc-background > * {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.fc-bg-base {
+  background:
+    radial-gradient(ellipse 85% 65% at 50% 18%, rgba(0, 91, 172, 0.34) 0%, transparent 66%),
+    radial-gradient(ellipse 68% 55% at 86% 24%, rgba(16, 169, 125, 0.16) 0%, transparent 62%),
+    radial-gradient(ellipse 56% 42% at 50% 72%, rgba(245, 185, 66, 0.1) 0%, transparent 64%),
+    linear-gradient(180deg, #040d1c 0%, #071730 46%, #030914 100%);
+}
+
+.fc-bg-stadium-glow {
+  background:
+    radial-gradient(ellipse 110% 38% at 50% 62%, rgba(32, 184, 160, 0.11) 0%, transparent 70%),
+    radial-gradient(ellipse 75% 24% at 50% 54%, rgba(0, 104, 181, 0.22) 0%, transparent 74%);
+  mix-blend-mode: screen;
+}
+
+.fc-diagonal-beam {
+  inset: auto;
+  top: -260px;
+  height: 1620px;
+  filter: blur(32px);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.fc-beam-blue {
+  left: 220px;
+  width: 420px;
+  opacity: 0.18;
+  background: linear-gradient(90deg, transparent, rgba(0, 104, 181, 0.9), transparent);
+  animation: sweepA 13s ease-in-out infinite;
+}
+
+.fc-beam-teal {
+  right: 180px;
+  width: 360px;
+  opacity: 0.15;
+  background: linear-gradient(90deg, transparent, rgba(32, 184, 160, 0.85), transparent);
+  animation: sweepB 15s ease-in-out -4s infinite;
+}
+
+.fc-beam-gold {
+  left: 50%;
+  width: 300px;
+  margin-left: -150px;
+  opacity: 0.11;
+  background: linear-gradient(90deg, transparent, rgba(245, 185, 66, 0.85), transparent);
+  transform: rotate(14deg);
+}
+
+.fc-spot-crown {
+  background:
+    radial-gradient(ellipse 58% 36% at 50% 24%, rgba(245, 185, 66, 0.16) 0%, transparent 70%),
+    radial-gradient(ellipse 46% 32% at 50% 55%, rgba(245, 185, 66, 0.12) 0%, transparent 68%);
+  mix-blend-mode: screen;
+}
+
+.fc-vignette {
+  background: radial-gradient(ellipse at center, transparent 52%, rgba(2, 6, 14, 0.68) 100%);
+}
+
+/* Shared Final Ceremony Branding Header */
+.fc-header {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  padding: 0 4px 12px;
+  border-bottom: 1px solid rgba(245, 185, 66, 0.24);
+  flex-shrink: 0;
+}
+
+.fc-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.fc-header-logos {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.fc-logo-bca {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.fc-logo-sep {
+  color: rgba(219, 234, 254, 0.6);
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.fc-logo-citraland {
+  height: 34px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.fc-header-event-tag {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  border-left: 1px solid rgba(255, 255, 255, 0.22);
+  padding-left: 20px;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: #dbeafe;
+  text-transform: uppercase;
+}
+
+.fc-header-event-tag b {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.fc-header-right {
+  display: flex;
+  align-items: center;
+}
+
+.fc-ceremony-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 15px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, rgba(10, 29, 58, 0.85), rgba(20, 44, 78, 0.85));
+  border: 1px solid rgba(245, 185, 66, 0.42);
+  box-shadow: 0 0 22px rgba(245, 185, 66, 0.14);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: #fde68a;
+  text-transform: uppercase;
+}
+
+.fc-ceremony-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 10px var(--gold);
+}
+
+/* Hero Accent Rule inside Final Ceremony */
+.fc-hero-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.fc-hero-rule {
+  width: 440px;
+  height: 2px;
+  margin: -18px 0 24px;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #f5b942 0%, rgba(32, 184, 160, 0.72) 55%, transparent 100%);
+  box-shadow: 0 0 14px rgba(245, 185, 66, 0.35);
+}
+
+.scene-final-entrance-frame {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+.scene-final-entrance-frame > section {
+  flex: 1;
+  min-width: 0;
+}
+
+.stage.is-final-ceremony .final-col.glass {
+  background: linear-gradient(165deg, rgba(10, 29, 56, 0.76), rgba(4, 14, 30, 0.72));
+  border-color: rgba(148, 200, 236, 0.2);
+}
+
+.stage.is-final-ceremony .final-col.grand {
+  background: linear-gradient(165deg, rgba(24, 42, 68, 0.82), rgba(7, 19, 38, 0.82));
+  border-color: rgba(245, 185, 66, 0.62);
+  box-shadow:
+    0 0 64px rgba(245, 185, 66, 0.22),
+    inset 0 1px 0 rgba(253, 230, 138, 0.25);
+}
+
+/* Interactive Control Room Live Stage Monitor Ripple & Hover Halo */
+@keyframes crMonitorRippleExpand {
+  0% {
+    transform: translate(-50%, -50%) scale(0.32);
+    opacity: 0.96;
+  }
+  70% {
+    transform: translate(-50%, -50%) scale(1.65);
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.15);
+    opacity: 0;
+  }
+}
+
+.cr-monitor-interactive-ready:hover {
+  box-shadow: inset 0 0 0 2px rgba(56, 189, 248, 0.55);
+}
+
+.cr-monitor-interactive-ready.is-grand:hover {
+  box-shadow: inset 0 0 0 2px rgba(245, 185, 66, 0.72);
+}
+
+.cr-monitor-click-ripple {
+  position: absolute;
+  width: 68px;
+  height: 68px;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 40;
+  animation: crMonitorRippleExpand 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.cr-monitor-click-ripple.is-standard {
+  border: 2.5px solid rgba(56, 189, 248, 0.92);
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.36) 0%, transparent 68%);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.6);
+}
+
+.cr-monitor-click-ripple.is-grand {
+  border: 2.5px solid rgba(251, 191, 36, 0.95);
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.44) 0%, transparent 68%);
+  box-shadow: 0 0 22px rgba(245, 185, 66, 0.72);
+}
+
+/* ==========================================================================
+   PERSISTENT STAGE ROOM PRIZE NAME DISPLAY
+   - Visible continuously across Showcase, Box Entrance/Idle/Opening, Number Rolling & Reveal
+   - Centered cleanly ABOVE Gift Box; docks into top header lane during Number Rolling / Reveal
+   ========================================================================== */
+
+@keyframes gdmPrizeTitleEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.gdm-persistent-prize-display {
+  position: absolute;
+  left: 50%;
+  transform: translate3d(-50%, 0, 0);
+  z-index: 36;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+  max-width: min(1160px, 84%);
+  padding: 6px 26px 10px;
+  animation: gdmPrizeTitleEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transition:
+    top 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+    max-width 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.36s ease;
+  will-change: transform, opacity, top;
+}
+
+.gdm-persistent-prize-display::after {
+  content: '';
+  display: block;
+  margin-top: 8px;
+  width: 148px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent 0%, rgba(37, 198, 192, 0.78) 35%, rgba(0, 104, 181, 0.85) 65%, transparent 100%);
+  box-shadow: 0 0 12px rgba(37, 198, 192, 0.35);
+  transition: width 0.35s ease, opacity 0.35s ease;
+}
+
+.gdm-persistent-prize-display.is-grand-prize::after {
+  width: 192px;
+  background: linear-gradient(90deg, transparent 0%, rgba(245, 185, 66, 0.92) 32%, rgba(253, 230, 138, 0.95) 50%, rgba(245, 185, 66, 0.92) 68%, transparent 100%);
+  box-shadow: 0 0 14px rgba(245, 185, 66, 0.42);
+}
+
+.gdm-persistent-prize-display.is-above-box {
+  top: 8px;
+}
+
+.gdm-persistent-prize-display.is-docked-top {
+  top: 6px;
+  height: 212px;
+  max-width: min(1360px, 86%);
+  padding: 8px 32px 10px;
+}
+
+.gdm-persistent-prize-display.is-docked-top.is-crowded-multi-draw {
+  top: 4px;
+  height: auto;
+  max-width: min(1160px, 80%);
+  padding: 4px 22px 6px;
+}
+
+.gdm-persistent-prize-display.is-docked-top::after {
+  margin-top: 10px;
+  width: 210px;
+  opacity: 0.92;
+}
+
+.gdm-persistent-prize-display.is-docked-top.is-crowded-multi-draw::after {
+  margin-top: 5px;
+  width: 132px;
+}
+
+.gdm-persistent-prize-kicker {
+  font-family: var(--font-mono), 'DM Mono', monospace;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: #38d5cf;
+  text-shadow: 0 2px 10px rgba(2, 10, 24, 0.9);
+  margin-bottom: 3px;
+  transition: font-size 0.32s ease, letter-spacing 0.32s ease;
+}
+
+.gdm-persistent-prize-display.is-grand-prize .gdm-persistent-prize-kicker {
+  color: #fde68a;
+  text-shadow:
+    0 2px 12px rgba(2, 10, 24, 0.92),
+    0 0 14px rgba(245, 185, 66, 0.4);
+}
+
+.gdm-persistent-prize-display.is-docked-top .gdm-persistent-prize-kicker {
+  font-size: 16px;
+  letter-spacing: 0.36em;
+  margin-bottom: 6px;
+}
+
+.gdm-persistent-prize-display.is-docked-top.is-crowded-multi-draw .gdm-persistent-prize-kicker {
+  font-size: 12px;
+  letter-spacing: 0.28em;
+  margin-bottom: 2px;
+}
+
+.gdm-persistent-prize-title {
+  margin: 0;
+  font-family: var(--font-display), 'Barlow Condensed', sans-serif;
+  font-size: 50px;
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow:
+    0 3px 18px rgba(2, 8, 22, 0.9),
+    0 0 28px rgba(0, 104, 181, 0.35);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  transition: font-size 0.32s ease, line-height 0.32s ease;
+}
+
+.gdm-persistent-prize-display.is-grand-prize .gdm-persistent-prize-title {
+  color: #fffcf0;
+  text-shadow:
+    0 3px 20px rgba(2, 8, 22, 0.94),
+    0 0 26px rgba(245, 185, 66, 0.34);
+}
+
+/* Automatic typography scaling for long prize names (scales inside 1920x1080 & 4K .stage) */
+.gdm-persistent-prize-display.is-long-prize .gdm-persistent-prize-title {
+  font-size: 40px;
+  letter-spacing: 0.03em;
+}
+
+.gdm-persistent-prize-display.is-very-long-prize .gdm-persistent-prize-title {
+  font-size: 33px;
+  letter-spacing: 0.02em;
+}
+
+/* Enlarged Stage Prize Display in Upper Announcement Band (Number Rolling & Winner Reveal) */
+.gdm-persistent-prize-display.is-docked-top .gdm-persistent-prize-title {
+  font-size: 62px;
+  line-height: 1.04;
+}
+
+.gdm-persistent-prize-display.is-docked-top.is-long-prize .gdm-persistent-prize-title {
+  font-size: 50px;
+  letter-spacing: 0.03em;
+}
+
+.gdm-persistent-prize-display.is-docked-top.is-very-long-prize .gdm-persistent-prize-title {
+  font-size: 40px;
+  letter-spacing: 0.02em;
+}
+
+.gdm-persistent-prize-display.is-docked-top.is-crowded-multi-draw .gdm-persistent-prize-title {
+  font-size: 38px;
+  -webkit-line-clamp: 1;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+
+
+
+
+
+
+
