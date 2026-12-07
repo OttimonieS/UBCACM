@@ -1,5 +1,6 @@
 import React from 'react';
 import ArenaCanvas from './ArenaCanvas';
+import { STAGE_BG_8K, STAGE_BG_FHD, useIsEmbeddedPreview } from './stageBrandAssets';
 import type { RenderingQuality } from '@/types';
 
 export interface FinalCeremonyBackgroundProps {
@@ -16,16 +17,18 @@ export const FinalCeremonyBackground: React.FC<FinalCeremonyBackgroundProps> = (
   enableAtmosphericParticles = true,
   renderingQuality = 'high',
 }) => {
+  const isEmbedded = useIsEmbeddedPreview();
   return (
     <div
       className="fc-background"
       data-testid="final-ceremony-background"
       aria-hidden="true"
     >
-      {/* Official BG_New.jpeg background (contains CitraLand top-left, BCA top-right, and sponsor footer) */}
+      {/* Official background (contains CitraLand top-left, BCA top-right, and sponsor footer) */}
       <img
-        src="/assets/brand-welcome/BG_New.jpeg"
+        src={isEmbedded ? STAGE_BG_FHD : STAGE_BG_8K}
         alt=""
+        decoding={isEmbedded ? 'async' : undefined}
         className="brand-welcome-bg-image"
         draggable={false}
       />

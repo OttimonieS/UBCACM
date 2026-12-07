@@ -23,7 +23,7 @@
   position: fixed;
   inset: 0;
   background-color: #002236;
-  background-image: url('/assets/brand-welcome/BG_New.jpeg');
+  background-image: url('/assets/brand-welcome/BG_NEW_8K.jpg');
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
@@ -35,7 +35,7 @@
 }
 
 .stage-viewport.is-brand-welcome {
-  background-image: url('/assets/brand-welcome/BG_New.jpeg');
+  background-image: url('/assets/brand-welcome/BG_NEW_8K.jpg');
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
@@ -43,7 +43,7 @@
 }
 
 .stage-viewport.is-final-ceremony {
-  background-image: url('/assets/brand-welcome/BG_New.jpeg');
+  background-image: url('/assets/brand-welcome/BG_NEW_8K.jpg');
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
@@ -155,7 +155,7 @@
 .backdrop {
   z-index: 0;
   background-color: #002236;
-  background-image: url('/assets/brand-welcome/BG_New.jpeg');
+  background-image: url('/assets/brand-welcome/BG_NEW_8K.jpg');
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
@@ -973,17 +973,17 @@
   justify-content: center;
   overflow: hidden;
   color: #164863;
-  background: linear-gradient(180deg, #f3f6fa 0%, #dee6ef 100%) !important;
+  background: #ffffff !important;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.65) !important;
+  border: 1px solid rgba(255, 255, 255, 0.75) !important;
   margin: 0 0 14px;
   padding: 12px;
 }
 
 .prize-orbit-card.is-grand-tier .prize-orbit-visual {
   color: #b48618;
-  background: linear-gradient(180deg, #f7f8fa 0%, #e5ebf2 100%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.75) !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
 }
 
 .prize-orbit-icon-emblem {
@@ -1004,15 +1004,19 @@
 
 .prize-orbit-thumb-img {
   position: relative;
-  max-width: 90%;
-  max-height: 90%;
+  max-width: 92%;
+  max-height: 92%;
   width: auto;
   height: auto;
   object-fit: contain;
   object-position: center;
   display: block;
-  filter: drop-shadow(0 10px 16px rgba(2, 10, 22, 0.45));
+  filter: none;
   pointer-events: none;
+}
+
+.prize-orbit-thumb-img[data-has-alpha="true"] {
+  filter: drop-shadow(0 10px 16px rgba(2, 10, 22, 0.24));
 }
 
 .prize-orbit-body {
@@ -4902,8 +4906,8 @@
 
 .gdm-three-card-viewport {
   position: relative;
-  width: 640px;
-  min-height: 240px;
+  width: 780px;
+  min-height: 280px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4978,138 +4982,170 @@
   background: linear-gradient(90deg, #0068b5 0%, #25c6c0 50%, #10a97d 100%);
 }
 
-/* Center Static Active Bib Card */
+/* Center Floating Number-Locking & Winner Presentation (matches approved golden-tile design) */
 .gdm-active-center-ticket {
   position: relative;
   z-index: 28;
-  width: 564px;
-  border-radius: 14px;
-  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-  border: 3px solid #f5b942;
-  box-shadow:
-    0 28px 66px rgba(2, 8, 20, 0.86),
-    0 0 42px rgba(245, 185, 66, 0.32);
-  overflow: hidden;
-  transition:
-    width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.45s ease;
+  width: auto;
+  min-width: 720px;
+  border-radius: 18px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  overflow: visible;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .gdm-active-center-ticket.is-hero-expanded {
-  width: 620px;
-  box-shadow:
-    0 36px 84px rgba(2, 8, 20, 0.92),
-    0 0 58px rgba(245, 185, 66, 0.48);
+  width: auto;
+  min-width: 740px;
+  box-shadow: none;
+}
+
+.gdm-active-center-ticket:not(.is-multi-grid-card) .gdm-ticket-border-sweep-clip,
+.gdm-active-center-ticket:not(.is-multi-grid-card) .gdm-ticket-divider {
+  display: none;
 }
 
 .gdm-ticket-header-band {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 9px 18px;
-  background: linear-gradient(90deg, #0068b5 0%, #064c8a 58%, #10a97d 100%);
+  justify-content: center;
+  padding: 7px 16px;
+  background: linear-gradient(90deg, #071b32 0%, #005bac 50%, #071b32 100%);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.32);
   color: #ffffff;
 }
 
 .gdm-ticket-category-pill {
-  padding: 3px 9px;
-  border-radius: 4px;
-  background: rgba(7, 17, 31, 0.42);
-  font: 700 10.5px 'DM Mono', monospace;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(7, 27, 50, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #e2e8f0;
+  font: 700 11px 'Montserrat', var(--font-mono), sans-serif;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
 .gdm-ticket-body-core {
   position: relative;
-  padding: 12px 20px 18px;
+  padding: 12px 18px 18px;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-.gdm-reel-pin {
-  position: absolute;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #64748b;
-  border: 1px solid #cbd5e1;
-}
-.gdm-reel-pin.tl { top: 10px; left: 12px; }
-.gdm-reel-pin.tr { top: 10px; right: 12px; }
-.gdm-reel-pin.bl { bottom: 10px; left: 12px; }
-.gdm-reel-pin.br { bottom: 10px; right: 12px; }
-
+/* Deep royal-blue centered "PEMENANG HARI INI" pill ribbon above the 6 boxes */
 .gdm-ticket-bib-caption {
-  font: 700 10px 'DM Mono', monospace;
-  letter-spacing: 0.22em;
-  color: #475569;
-  margin-bottom: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 34px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(2, 43, 102, 0.96) 0%,
+    #0052a8 28%,
+    #0068c8 50%,
+    #0052a8 72%,
+    rgba(2, 43, 102, 0.96) 100%
+  );
+  border: 1.5px solid rgba(96, 165, 250, 0.55);
+  box-shadow:
+    0 6px 20px rgba(0, 20, 60, 0.6),
+    0 0 22px rgba(0, 104, 181, 0.42);
+  font: 800 18px/1 'Montserrat', 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.16em;
+  color: #ffffff;
+  text-transform: uppercase;
+  margin-bottom: 16px;
 }
 
-/* Single Progressive Digit Odometer Row & Individual Digit Windows */
+/* Single Progressive Digit Odometer Row & Individual White/Gold Digit Windows */
 .gdm-digit-odometer-row {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  margin: 2px 0 4px;
+  gap: 14px;
+  margin: 0 0 8px;
+}
+
+.gdm-active-center-ticket:not(.is-multi-grid-card) .gdm-digit-odometer-row::before {
+  content: '';
+  position: absolute;
+  left: -95px;
+  right: -95px;
+  top: 50%;
+  height: 16px;
+  transform: translateY(-50%);
+  background: radial-gradient(
+    ellipse 50% 100% at 50% 50%,
+    rgba(253, 224, 71, 0.72) 0%,
+    rgba(245, 185, 66, 0.42) 48%,
+    rgba(245, 185, 66, 0) 100%
+  );
+  filter: blur(6px);
+  pointer-events: none;
+  z-index: 0;
 }
 
 .gdm-digit-drum {
   position: relative;
-  width: 72px;
-  height: 104px;
-  border-radius: 10px;
-  background: linear-gradient(
-    180deg,
-    #e2e8f0 0%,
-    #ffffff 20%,
-    #ffffff 80%,
-    #cbd5e1 100%
-  );
-  border: 2.5px solid #cbd5e1;
-  box-shadow: inset 0 3px 8px rgba(15, 23, 42, 0.12);
+  z-index: 2;
+  width: 96px;
+  height: 124px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 82%, #e8eef6 100%);
+  border: 3px solid #f5b942;
+  box-shadow:
+    0 12px 28px rgba(2, 12, 32, 0.58),
+    0 0 22px rgba(245, 185, 66, 0.36),
+    inset 0 2px 6px rgba(15, 23, 42, 0.08);
   overflow: hidden;
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .gdm-digit-drum[data-digit-waiting="true"] {
-  border-color: rgba(148, 163, 184, 0.65);
-  background: linear-gradient(180deg, #f1f5f9 0%, #ffffff 50%, #e2e8f0 100%);
+  border-color: rgba(245, 185, 66, 0.45);
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 50%, #e2e8f0 100%);
 }
 
 .gdm-digit-drum[data-digit-active="true"] {
-  border-color: rgba(37, 198, 192, 0.72);
+  border-color: rgba(56, 189, 248, 0.85);
   background: #ffffff;
   box-shadow:
-    0 0 14px rgba(37, 198, 192, 0.32),
-    inset 0 0 8px rgba(37, 198, 192, 0.12);
+    0 10px 24px rgba(2, 12, 32, 0.55),
+    0 0 18px rgba(56, 189, 248, 0.42),
+    inset 0 0 8px rgba(56, 189, 248, 0.12);
 }
 
 .gdm-digit-drum[data-digit-focusing="true"] {
-  border-color: #25c6c0;
+  border-color: #fde047;
   background: #ffffff;
   box-shadow:
-    0 0 24px rgba(37, 198, 192, 0.65),
-    inset 0 0 12px rgba(37, 198, 192, 0.22);
+    0 10px 26px rgba(2, 12, 32, 0.58),
+    0 0 28px rgba(250, 204, 21, 0.72),
+    inset 0 0 12px rgba(250, 204, 21, 0.2);
 }
 
 .gdm-digit-drum[data-digit-locked="true"] {
   border-color: #f5b942;
   background: #ffffff;
   box-shadow:
-    0 0 18px rgba(245, 185, 66, 0.42),
-    inset 0 0 8px rgba(245, 185, 66, 0.14);
+    0 12px 28px rgba(2, 12, 32, 0.6),
+    0 0 26px rgba(245, 185, 66, 0.52),
+    inset 0 0 8px rgba(245, 185, 66, 0.16);
 }
 
 .gdm-digit-drum[data-digit-pulse="true"] {
-  border-color: #fde68a;
-  background: #fffbeb;
+  border-color: #fef08a;
+  background: #fffdf5;
   box-shadow:
-    0 0 32px rgba(245, 185, 66, 0.85),
-    inset 0 0 14px rgba(245, 185, 66, 0.32);
+    0 14px 32px rgba(2, 12, 32, 0.62),
+    0 0 38px rgba(250, 204, 21, 0.9),
+    inset 0 0 14px rgba(245, 185, 66, 0.3);
 }
 
 .gdm-digit-drum-strip {
@@ -5122,29 +5158,29 @@
 
 .gdm-digit-drum-cell {
   width: 100%;
-  height: 104px;
-  min-height: 104px;
-  max-height: 104px;
-  flex: 0 0 104px;
+  height: 124px;
+  min-height: 124px;
+  max-height: 124px;
+  flex: 0 0 124px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font: 800 84px/104px 'Barlow Condensed', sans-serif;
-  color: #07111f;
+  font: 800 92px/124px 'Montserrat', 'Barlow Condensed', sans-serif;
+  color: #072556;
   font-variant-numeric: tabular-nums;
   user-select: none;
 }
 
 .gdm-digit-drum-cell.is-placeholder-dot {
-  font-size: 52px;
-  color: #94a3b8;
+  font-size: 56px;
+  color: #64748b;
 }
 
 /* Winner Identity & Prize Metadata Panel (Revealed in Scene 06) */
 .gdm-winner-identity-panel {
   width: 100%;
   text-align: center;
-  overflow: hidden;
+  overflow: visible;
   transition:
     max-height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 0.35s ease,
@@ -5155,52 +5191,56 @@
   max-height: 0;
   opacity: 0;
   margin-top: 0;
+  overflow: hidden;
 }
 
 .gdm-winner-identity-panel.is-revealed {
-  max-height: 300px;
+  max-height: 360px;
   opacity: 1;
-  margin-top: 8px;
+  margin-top: 16px;
 }
 
 .gdm-ticket-divider {
   width: 100%;
   height: 1.5px;
-  background: linear-gradient(90deg, transparent, #cbd5e1 20%, #cbd5e1 80%, transparent);
+  background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.35) 20%, rgba(148, 163, 184, 0.35) 80%, transparent);
   margin-bottom: 10px;
 }
 
 .gdm-winner-runner-name {
-  font: 800 34px/1.08 'Barlow Condensed', sans-serif;
+  font: 800 46px/1.1 'Montserrat', 'Barlow Condensed', sans-serif;
   letter-spacing: 0.03em;
   text-transform: uppercase;
-  color: #0068b5;
+  color: #ffffff;
+  text-shadow: 0 4px 20px rgba(2, 12, 32, 0.85);
 }
 
 .gdm-winner-prize-row {
-  margin-top: 8px;
+  margin-top: 12px;
   padding-bottom: 2px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: 3px;
   max-width: 100%;
 }
 
 .gdm-winner-prize-label {
-  font: 700 10px 'DM Mono', monospace;
-  letter-spacing: 0.2em;
-  color: #64748b;
+  font: 800 16px/1.2 'Montserrat', sans-serif;
+  letter-spacing: 0.14em;
+  color: #22c55e;
   text-transform: uppercase;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.78);
 }
 
 .gdm-winner-prize-value {
-  font: 800 15px/1.2 'DM Mono', monospace;
-  letter-spacing: 0.1em;
-  color: #0f172a;
+  font: 800 28px/1.2 'Montserrat', sans-serif;
+  letter-spacing: 0.05em;
+  color: #f8fafc;
   text-transform: uppercase;
   text-align: center;
+  text-shadow: 0 3px 16px rgba(2, 12, 32, 0.85);
   max-width: 100%;
   white-space: normal;
   word-break: break-word;
@@ -5208,17 +5248,25 @@
 }
 
 .gdm-winner-prize-row.is-long-prize-text .gdm-winner-prize-value {
-  font-size: 13px;
-  letter-spacing: 0.07em;
+  font-size: 22px;
+  letter-spacing: 0.04em;
 }
 
 .gdm-winner-prize-row.is-very-long-prize-text .gdm-winner-prize-value {
-  font-size: 11.5px;
-  letter-spacing: 0.05em;
+  font-size: 18px;
+  letter-spacing: 0.03em;
+}
+
+.gdm-winner-footer-badges {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 
 .gdm-ticket-footer-band {
-  height: 6px;
+  height: 5px;
   background: linear-gradient(90deg, #0068b5 0%, #f5b942 50%, #10a97d 100%);
 }
 
@@ -5321,13 +5369,13 @@
 .todays-prizes-header-title-lockup {
   position: relative;
   z-index: 1;
-  height: 5.4cqh;
+  height: 9.2cqh;
   width: auto;
-  aspect-ratio: 1232 / 650;
+  aspect-ratio: 13028 / 6928;
   object-fit: contain;
   display: block;
   flex-shrink: 0;
-  opacity: 0.94;
+  opacity: 0.96;
 }
 
 .todays-prizes-header {
@@ -5641,7 +5689,7 @@
   height: 41.5cqh;
   width: auto;
   max-width: 82cqw;
-  aspect-ratio: 1232 / 650;
+  aspect-ratio: 13028 / 6928;
   object-fit: contain;
   margin: 0;
   flex-shrink: 0;
@@ -5735,7 +5783,7 @@
   width: 100%;
   max-width: 41.5cqw;
   height: auto;
-  aspect-ratio: 1232 / 650;
+  aspect-ratio: 13028 / 6928;
   object-fit: contain;
   object-position: left center;
   margin-top: 1.05cqh;
@@ -5762,9 +5810,71 @@
   min-width: 0;
   height: 78cqh;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   z-index: 2;
+}
+
+/* Safe zone below top-right BCA logo (y <= ~17.2cqh) when filtered group heading is shown */
+.orbital-showcase-right.has-tier-heading {
+  padding-top: 6.8cqh;
+  justify-content: flex-start;
+  gap: 1.1cqh;
+}
+
+.orbital-showcase-tier-heading {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25cqw;
+  max-width: 92%;
+  padding: 0 1cqw;
+  z-index: 4;
+}
+
+.orbital-tier-heading-rule {
+  width: 3.4cqw;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.78), transparent);
+}
+
+.orbital-showcase-tier-heading.is-grand .orbital-tier-heading-rule {
+  background: linear-gradient(90deg, transparent, rgba(245, 185, 66, 0.9), transparent);
+}
+
+.orbital-tier-heading-text {
+  margin: 0;
+  font-family: 'Montserrat', 'Manrope', var(--font-display), sans-serif;
+  font-weight: 900;
+  font-size: clamp(26px, 4.5cqh, 88px);
+  line-height: 1.05;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #f8fafc;
+  text-shadow:
+    0 4px 20px rgba(2, 10, 24, 0.85),
+    0 0 24px rgba(56, 189, 248, 0.35);
+}
+
+.orbital-showcase-tier-heading.is-grand .orbital-tier-heading-text {
+  background: linear-gradient(180deg, #fffbeb 0%, #fde68a 48%, #f5b942 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 18px rgba(2, 10, 24, 0.85));
+}
+
+.orbital-showcase-orbit-slot {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .orbital-showcase-orbit-scaler {
@@ -5925,26 +6035,29 @@
 
 /* Updated BCA x CitraLand Official Reveal Card & Digit Styling */
 .is-reveal-brand-scene .gdm-active-center-ticket {
-  background: linear-gradient(180deg, #f5f8fc 0%, #eaf0f8 100%);
-  border: 2.5px solid #005bac;
-  box-shadow:
-    0 24px 60px rgba(7, 27, 50, 0.72),
-    0 0 0 1px rgba(32, 184, 160, 0.35),
-    0 0 32px rgba(32, 184, 160, 0.2);
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
 
 .is-reveal-brand-scene .gdm-active-center-ticket.is-hero-expanded,
 .is-reveal-brand-scene.is-grand-arena .gdm-active-center-ticket {
-  border-color: #f5b942;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.is-reveal-brand-scene .gdm-multi-winner-grid .gdm-active-center-ticket,
+.is-reveal-brand-scene .gdm-multi-winner-grid .gdm-active-center-ticket.is-hero-expanded {
+  background: linear-gradient(180deg, rgba(6, 26, 52, 0.88) 0%, rgba(4, 18, 38, 0.92) 100%);
+  border: 2px solid rgba(245, 185, 66, 0.58);
   box-shadow:
-    0 32px 76px rgba(7, 27, 50, 0.8),
-    0 0 0 1px rgba(245, 185, 66, 0.45),
-    0 0 42px rgba(245, 185, 66, 0.28);
+    0 24px 56px rgba(2, 8, 20, 0.86),
+    0 0 34px rgba(245, 185, 66, 0.28);
 }
 
 .is-reveal-brand-scene .gdm-ticket-header-band {
-  background: linear-gradient(90deg, #071b32 0%, #005bac 52%, #007a53 100%);
-  border-bottom: 1.5px solid rgba(32, 184, 160, 0.55);
+  background: linear-gradient(90deg, #071b32 0%, #005bac 50%, #071b32 100%);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.42);
   color: #f5f8fc;
 }
 
@@ -5955,64 +6068,65 @@
 }
 
 .is-reveal-brand-scene .gdm-ticket-bib-caption {
-  color: #071b32;
-  opacity: 0.72;
+  color: #ffffff;
+  opacity: 1;
 }
 
 .is-reveal-brand-scene .gdm-digit-drum {
-  background: linear-gradient(
-    180deg,
-    #e6edf6 0%,
-    #f5f8fc 18%,
-    #ffffff 82%,
-    #d6e1ef 100%
-  );
-  border-color: rgba(0, 91, 172, 0.28);
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 82%, #e8eef6 100%);
+  border-color: #f5b942;
 }
 
 .is-reveal-brand-scene .gdm-digit-drum[data-digit-waiting="true"] {
-  border-color: rgba(0, 91, 172, 0.24);
-  background: linear-gradient(180deg, #edf2f8 0%, #f5f8fc 50%, #dce6f2 100%);
+  border-color: rgba(245, 185, 66, 0.45);
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 50%, #e2e8f0 100%);
 }
 
 .is-reveal-brand-scene .gdm-digit-drum[data-digit-active="true"] {
-  border-color: rgba(32, 184, 160, 0.78);
-  background: #f5f8fc;
+  border-color: rgba(56, 189, 248, 0.88);
+  background: #ffffff;
   box-shadow:
-    0 0 14px rgba(32, 184, 160, 0.28),
-    inset 0 0 8px rgba(32, 184, 160, 0.12);
+    0 10px 24px rgba(2, 12, 32, 0.55),
+    0 0 18px rgba(56, 189, 248, 0.42),
+    inset 0 0 8px rgba(56, 189, 248, 0.14);
 }
 
 .is-reveal-brand-scene .gdm-digit-drum[data-digit-focusing="true"] {
-  border-color: #20b8a0;
+  border-color: #fde047;
   background: #ffffff;
   box-shadow:
-    0 0 22px rgba(32, 184, 160, 0.55),
-    inset 0 0 10px rgba(32, 184, 160, 0.18);
+    0 10px 26px rgba(2, 12, 32, 0.58),
+    0 0 28px rgba(250, 204, 21, 0.72),
+    inset 0 0 12px rgba(250, 204, 21, 0.22);
 }
 
 .is-reveal-brand-scene .gdm-digit-drum[data-digit-locked="true"] {
   border-color: #f5b942;
   background: #ffffff;
   box-shadow:
-    0 0 16px rgba(245, 185, 66, 0.36),
-    inset 0 0 8px rgba(245, 185, 66, 0.14);
+    0 12px 28px rgba(2, 12, 32, 0.6),
+    0 0 26px rgba(245, 185, 66, 0.52),
+    inset 0 0 8px rgba(245, 185, 66, 0.16);
 }
 
 .is-reveal-brand-scene .gdm-digit-drum-cell {
-  color: #071b32;
+  color: #072556;
 }
 
 .is-reveal-brand-scene .gdm-winner-runner-name {
-  color: #005bac;
+  color: #ffffff;
 }
 
 .is-reveal-brand-scene .gdm-winner-prize-label {
-  color: #007a53;
+  color: #22c55e;
 }
 
 .is-reveal-brand-scene .gdm-winner-prize-value {
-  color: #071b32;
+  color: #f8fafc;
+}
+
+.is-reveal-brand-scene.is-grand-arena .gdm-winner-prize-value {
+  color: #fde68a;
 }
 
 .is-reveal-brand-scene .gdm-ticket-footer-band {
@@ -6034,8 +6148,10 @@
    - Full-width vertical stage announcement board (1080p / 1440p / 4K cqw/cqh)
    ========================================================================== */
 
+/* Safe zone: keeps the table clear of the CitraLand (top-left) & BCA (top-right)
+   logos (end ~17.2% of BG height) baked into BG_NEW_8K.jpg */
 .pwo-top-header-spacer {
-  height: 13.8cqh;
+  height: 18.6cqh;
   justify-content: center;
 }
 
@@ -6100,7 +6216,8 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
-  padding: 0.35cqh 2.2cqw 8.0cqh;
+  /* Bottom safe zone: sponsor row (ISOPLUS / Le Minerale) starts at ~91% of BG height */
+  padding: 0 2.2cqw 10.6cqh;
 }
 
 .pwo-section {
@@ -6135,6 +6252,34 @@
   background: linear-gradient(90deg, rgba(13, 36, 61, 0.98) 0%, rgba(8, 29, 53, 0.96) 100%);
   border-bottom: 1px solid rgba(32, 184, 160, 0.3);
   flex-shrink: 0;
+}
+
+.pwo-section-header.is-centered {
+  position: relative;
+  justify-content: center;
+  padding: 0.7cqh 1.35cqw 0.75cqh;
+}
+
+.pwo-section-header.is-centered .pwo-section-title-group {
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  text-align: center;
+}
+
+.pwo-section-header.is-centered .pwo-section-title {
+  font-size: 2.7cqh;
+}
+
+.pwo-section-header.is-centered .pwo-section-subtitle {
+  font-size: 1.42cqh;
+}
+
+.pwo-section-header.is-centered .pwo-header-badges {
+  position: absolute;
+  right: 1.35cqw;
+  top: 50%;
+  transform: translateY(-50%);
 }
 
 .pwo-section-header.is-compact {
@@ -6234,7 +6379,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.1cqw;
-  padding: 0.55cqh 1.1cqw 0.65cqh;
+  padding: 0.5cqh 1.1cqw 0.55cqh;
   overflow: hidden;
 }
 
@@ -6258,10 +6403,10 @@
 }
 
 .pwo-table thead th {
-  padding: 0.56cqh 0.55cqw;
+  padding: 0.46cqh 0.55cqw;
   text-align: left;
   font-family: var(--font-mono);
-  font-size: 1.34cqh;
+  font-size: 1.24cqh;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -6317,9 +6462,9 @@
 }
 
 .pwo-winners-table tbody td {
-  height: 2.68cqh;
-  padding: 0.12cqh 0.55cqw;
-  font-size: 1.62cqh;
+  height: 2.18cqh;
+  padding: 0.08cqh 0.55cqw;
+  font-size: 1.44cqh;
   line-height: 1.12;
   vertical-align: middle;
   border-bottom: 1px solid rgba(155, 175, 194, 0.14);
@@ -6363,7 +6508,7 @@
   background: rgba(0, 91, 172, 0.24);
   border: 1px solid rgba(32, 184, 160, 0.45);
   font-family: var(--font-mono);
-  font-size: 1.48cqh;
+  font-size: 1.32cqh;
   font-weight: 800;
   color: #5eead4;
   letter-spacing: 0.04em;
@@ -6373,10 +6518,10 @@
 .pwo-tier-badge {
   display: inline-flex;
   align-items: center;
-  padding: 0.16cqh 0.52cqw;
+  padding: 0.1cqh 0.52cqw;
   border-radius: 5px;
   font-family: var(--font-mono);
-  font-size: 1.28cqh;
+  font-size: 1.16cqh;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -6718,13 +6863,13 @@
   width: 100%;
   height: 36cqh;
   border-radius: 1.0cqh;
-  background: linear-gradient(180deg, #f1f4f7 0%, #e4e9ee 100%);
+  background: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
   padding: 1.8cqh;
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.65);
 }
 
 .ppv-prize-image {
@@ -6734,7 +6879,11 @@
   height: auto;
   object-fit: contain;
   display: block;
-  filter: drop-shadow(0 0.7cqh 1.4cqh rgba(5, 24, 44, 0.16));
+  filter: none;
+}
+
+.ppv-prize-image[data-has-alpha="true"] {
+  filter: drop-shadow(0 0.7cqh 1.4cqh rgba(5, 24, 44, 0.18));
 }
 
 .ppv-placeholder {
@@ -7641,9 +7790,10 @@
 }
 
 .gdm-multi-winner-grid .gdm-ticket-bib-caption {
-  font-size: 10px;
-  letter-spacing: 0.2em;
-  margin-bottom: 6px;
+  font-size: 11.5px;
+  letter-spacing: 0.15em;
+  padding: 5px 18px;
+  margin-bottom: 10px;
 }
 
 .gdm-multi-winner-grid .gdm-digit-odometer-row {
@@ -7669,8 +7819,10 @@
   min-height: var(--mw-drum-h, 86px);
   max-height: var(--mw-drum-h, 86px);
   flex: 0 0 var(--mw-drum-h, 86px);
+  font-family: 'Montserrat', 'Barlow Condensed', sans-serif;
   font-size: var(--mw-digit-font, 70px);
   line-height: var(--mw-drum-h, 86px);
+  color: #072556;
   box-sizing: border-box;
 }
 
@@ -7764,8 +7916,9 @@
 }
 
 .gdm-multi-winner-grid.tier-row-2 .gdm-ticket-bib-caption {
-  font-size: 9.5px;
-  margin-bottom: 5px;
+  font-size: 10px;
+  padding: 4px 14px;
+  margin-bottom: 7px;
 }
 
 .gdm-multi-winner-grid.tier-row-2 .gdm-winner-runner-name {
@@ -7830,7 +7983,8 @@
 .gdm-multi-winner-grid.tier-row-3 .gdm-ticket-bib-caption,
 .gdm-multi-winner-grid.tier-row-4-plus .gdm-ticket-bib-caption {
   font-size: 9px;
-  margin-bottom: 4px;
+  padding: 3px 12px;
+  margin-bottom: 5px;
 }
 
 .gdm-multi-winner-grid.tier-row-3 .gdm-ticket-divider,
@@ -7892,7 +8046,22 @@
   inset: auto;
   width: 100%;
   height: 100%;
+  background-image: url('/assets/brand-welcome/BG_NEW_FHD.jpg');
   cursor: default !important;
+}
+
+.stage-viewport.is-embedded-preview.is-brand-welcome,
+.stage-viewport.is-embedded-preview.is-final-ceremony,
+.stage-viewport.is-embedded-preview .backdrop {
+  background-image: url('/assets/brand-welcome/BG_NEW_FHD.jpg');
+}
+
+.stage-viewport.is-embedded-preview .glass,
+.stage-viewport.is-embedded-preview .pwo-section,
+.stage-viewport.is-embedded-preview .prize-orbit-card,
+.stage-viewport.is-embedded-preview [style*='backdrop-filter'] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
 .stage-viewport.is-embedded-preview.is-idle,

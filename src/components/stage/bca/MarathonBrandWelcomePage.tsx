@@ -1,6 +1,7 @@
 import React, { memo } from 'react';
 import { getTaglineDisplayLines } from '@/constants/animationSettings';
 import { PAGE_1_MARATHON_BRAND_WELCOME } from '@/types';
+import { STAGE_BG_8K, STAGE_BG_FHD, useIsEmbeddedPreview } from './stageBrandAssets';
 
 export interface MarathonBrandWelcomePageProps {
   /** Editable supporting description displayed beneath fixed TITLE.png */
@@ -24,6 +25,7 @@ export interface MarathonBrandWelcomePageProps {
 export const MarathonBrandWelcomePage: React.FC<MarathonBrandWelcomePageProps> = memo(
   ({ tagline, showTagline = true, className = '' }) => {
     const taglineLines = getTaglineDisplayLines(tagline, showTagline);
+    const isEmbedded = useIsEmbeddedPreview();
 
     return (
       <section
@@ -32,17 +34,18 @@ export const MarathonBrandWelcomePage: React.FC<MarathonBrandWelcomePageProps> =
         data-page-id={PAGE_1_MARATHON_BRAND_WELCOME}
         aria-label="BCA x CitraLand Marathon 2026 Official Brand Welcome"
       >
-        {/* Full-screen BG_New.jpeg background (contains CitraLand top-left, BCA top-right, and sponsor footer) */}
+        {/* Full-screen background (contains CitraLand top-left, BCA top-right, and sponsor footer) */}
         <div className="brand-welcome-bg" aria-hidden="true">
           <img
-            src="/assets/brand-welcome/BG_New.jpeg"
+            src={isEmbedded ? STAGE_BG_FHD : STAGE_BG_8K}
             alt=""
+            decoding={isEmbedded ? 'async' : undefined}
             className="brand-welcome-bg-image"
             draggable={false}
           />
         </div>
 
-        {/* Centered vertical hero composition: TITLE.png placed directly at center matching Frame 1.png */}
+        {/* Centered vertical hero composition: TITLE.png placed cleanly over bg_new_polos_8k.jpg */}
         <div className="brand-welcome-content">
           <img
             src="/assets/brand-welcome/TITLE.png"

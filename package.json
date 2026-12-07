@@ -11,7 +11,9 @@
     "test": "node tests/run_tests.mjs && node tests/test_bca_stage.mjs && node tests/test_grand_draw_workflow.mjs && node tests/test_orbit_and_three_card_reveal.mjs && node tests/test_welcome_prize_orbit.mjs && node tests/test_prize_image_controls.mjs && node tests/test_3d_prize_deck.mjs && node tests/test_gift_box_cinematic_animation.mjs && node tests/test_welcome_slideshow.mjs && node tests/test_bib_intake_animation.mjs && node tests/test_high_density_bib_orbit.mjs && node tests/test_critical_animation_quality_fix.mjs && node tests/test_brand_welcome_page.mjs && node tests/test_orbital_prize_showcase.mjs && node tests/test_number_reveal_redesign.mjs && node tests/test_prize_winner_overview.mjs && node tests/test_prize_preview_before_draw.mjs",
     "tauri": "tauri",
     "tauri:dev": "tauri dev",
-    "tauri:build": "tauri build"
+    "tauri:build": "tauri build",
+    "deploy:web": "node scripts/deploy-sync.mjs web",
+    "deploy:all": "node scripts/deploy-sync.mjs all"
   },
   "dependencies": {
     "@fontsource/montserrat": "^5.3.0",

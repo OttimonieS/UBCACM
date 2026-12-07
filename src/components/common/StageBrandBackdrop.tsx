@@ -1,22 +1,27 @@
 import React from 'react';
+import { STAGE_BG_8K, STAGE_BG_FHD } from '@/components/stage/bca/stageBrandAssets';
 
 export interface StageBrandBackdropProps {
   /** 'fixed' spans the viewport behind scrollable pages; 'absolute' fills a positioned parent. */
   position?: 'fixed' | 'absolute';
-  /** Opacity of the BG_New.jpeg background layer (defaults to 1 for full visual fidelity). */
+  /** Opacity of the background layer (defaults to 1 for full visual fidelity). */
   photoOpacity?: number;
+  /** 'backstage' uses lightweight 1920x1080 FHD (~8 MB VRAM); 'stage' uses full 8K for full-screen displays. */
+  variant?: 'backstage' | 'stage';
   className?: string;
 }
 
 /**
- * Shared Stage-identical background layer rendering BG_New.jpeg full-screen
- * with preserved aspect ratio (object-fit: cover).
+ * Shared Stage-identical background layer rendering the marathon brand backdrop
+ * full-screen with preserved aspect ratio (object-fit: cover).
  */
 export const StageBrandBackdrop: React.FC<StageBrandBackdropProps> = ({
   position = 'fixed',
   photoOpacity = 1,
+  variant = 'backstage',
   className = '',
 }) => {
+  const src = variant === 'stage' ? STAGE_BG_8K : STAGE_BG_FHD;
   return (
     <div
       aria-hidden="true"
@@ -24,8 +29,9 @@ export const StageBrandBackdrop: React.FC<StageBrandBackdropProps> = ({
       data-testid="stage-brand-backdrop"
     >
       <img
-        src="/assets/brand-welcome/BG_New.jpeg"
+        src={src}
         alt=""
+        decoding="async"
         style={photoOpacity < 1 ? { opacity: photoOpacity } : undefined}
         className="absolute inset-0 w-full h-full object-cover object-center block"
         draggable={false}

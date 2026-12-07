@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import type { RenderingQuality } from '@/types';
+import { useIsEmbeddedPreview } from './stageBrandAssets';
 
 export interface ArenaCanvasProps {
   phase: string;
@@ -83,6 +84,12 @@ export const ArenaCanvas: React.FC<ArenaCanvasProps> = ({
   const phaseRef = useRef<string>(phase);
   const particlesEnabledRef = useRef<boolean>(enableAtmosphericParticles);
   const qualityRef = useRef<RenderingQuality>(renderingQuality);
+  const isEmbedded = useIsEmbeddedPreview();
+  const isEmbeddedRef = useRef<boolean>(isEmbedded);
+
+  useEffect(() => {
+    isEmbeddedRef.current = isEmbedded;
+  }, [isEmbedded]);
 
   useEffect(() => {
     phaseRef.current = phase;
@@ -139,6 +146,7 @@ export const ArenaCanvas: React.FC<ArenaCanvasProps> = ({
     const runtime = {
       rafId: 0,
       lastTime: performance.now(),
+      lastDrawTime: 0,
       angleA: 0,
       angleB: Math.PI,
       tieOffset: 0,
@@ -149,6 +157,17 @@ export const ArenaCanvas: React.FC<ArenaCanvasProps> = ({
     };
 
     const syncSize = () => {
+      if (isEmbeddedRef.current) {
+        const targetW = 640;
+        const targetH = 360;
+        if (canvas.width !== targetW || canvas.height !== targetH) {
+          canvas.width = targetW;
+          canvas.height = targetH;
+        }
+        runtime.scaleX = canvas.width / LOGICAL_W;
+        runtime.scaleY = canvas.height / LOGICAL_H;
+        return;
+      }
       const q = qualityRef.current;
       const cap = q === 'performance' ? 1.0 : q === 'high' ? 2.0 : runtime.qualityCap;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -171,6 +190,16 @@ export const ArenaCanvas: React.FC<ArenaCanvasProps> = ({
     window.addEventListener('resize', syncSize);
 
     const render = (now: number) => {
+      if (typeof document !== 'undefined' && document.hidden) {
+        runtime.lastTime = now;
+        runtime.rafId = window.requestAnimationFrame(render);
+        return;
+      }
+      if (isEmbeddedRef.current && now - runtime.lastDrawTime < 42) {
+        runtime.rafId = window.requestAnimationFrame(render);
+        return;
+      }
+      runtime.lastDrawTime = now;
       const dtMs = Math.min(50, Math.max(4, now - runtime.lastTime));
       runtime.lastTime = now;
       const dt = dtMs / 16.667;

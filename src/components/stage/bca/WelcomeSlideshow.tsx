@@ -16,6 +16,7 @@ import { MarathonBrandWelcomePage } from './MarathonBrandWelcomePage';
 import { OrbitalPrizeShowcasePage } from './OrbitalPrizeShowcasePage';
 import { PrizeWinnerOverviewPage } from './PrizeWinnerOverviewPage';
 import { stageSync } from '@/services/stageSync';
+import { STAGE_BG_8K, STAGE_BG_FHD, useIsEmbeddedPreview } from './stageBrandAssets';
 
 export interface WelcomeSlideshowProps {
   runnerCount?: number;
@@ -58,6 +59,7 @@ export const WelcomeSlideshow: React.FC<WelcomeSlideshowProps> = ({
   orbitalShowcaseTierFilter,
   onActiveSlideChange,
 }) => {
+  const contextEmbedded = useIsEmbeddedPreview();
   const effectiveBranding = useMemo<StageBrandingSettings>(
     () => ({
       tagline:
@@ -386,8 +388,9 @@ export const WelcomeSlideshow: React.FC<WelcomeSlideshowProps> = ({
       {isOfficialBrandSlide && (
         <div className="welcome-slideshow-brand-backdrop" aria-hidden="true">
           <img
-            src="/assets/brand-welcome/BG_New.jpeg"
+            src={isEmbeddedPreview || contextEmbedded ? STAGE_BG_FHD : STAGE_BG_8K}
             alt=""
+            decoding={isEmbeddedPreview || contextEmbedded ? 'async' : undefined}
             className="brand-welcome-bg-image"
             draggable={false}
           />
@@ -424,6 +427,7 @@ export const WelcomeSlideshow: React.FC<WelcomeSlideshowProps> = ({
               stageScale={stageScale}
               previewGrandNonce={previewGrandNonce}
               isPaused={activeSlide !== 'orbital-prize-showcase'}
+              tierFilter={effectiveOrbitalTierFilter}
               emptyMessage={orbitalEmptyMessage}
             />
           </motion.div>

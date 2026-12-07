@@ -1,6 +1,7 @@
-import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
+import React, { memo, useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 import { Backdrop } from './Backdrop';
+import { EmbeddedPreviewContext } from './stageBrandAssets';
 import { subscribeConfettiEvents } from './celebrate';
 import { StageHeader, StageFooter } from './Chrome';
 import { FinalState } from './Scenes';
@@ -64,6 +65,7 @@ export interface BcaStageDisplayProps {
   sampleBibs?: string[];
   winner?: WinningCandidate | null;
   winners?: WinningCandidate[];
+  prizes?: Prize[];
   allConfirmedWinners?: DrawRecord[];
   animationSettings?: DrawAnimationSettings;
   brandingSettings?: StageBrandingSettings;
@@ -109,9 +111,10 @@ function mapCanonicalToPhase(scene: CanonicalStageScene): PresentationPhase {
   }
 }
 
-export const BcaStageDisplay: React.FC<BcaStageDisplayProps> = ({
+export const BcaStageDisplay: React.FC<BcaStageDisplayProps> = memo(({
   currentScene = 'WELCOME',
   activePrize = null,
+  prizes: externalPrizes,
   poolSize: initialPoolSize = 0,
   countdown: initialCountdown = 3,
   drawNumber,
@@ -152,18 +155,25 @@ export const BcaStageDisplay: React.FC<BcaStageDisplayProps> = ({
     () => sanitizeStageBranding(brandingSettings ?? resolvedAnimSettings),
     [brandingSettings, resolvedAnimSettings]
   );
-  const windowScale = useStageScale();
+  const windowScale = useStageScale(overrideScale !== undefined || isEmbeddedPreview);
   const scale = overrideScale !== undefined && overrideScale > 0 ? overrideScale : windowScale;
   const viewportExpansion = useViewportExpansion(
     scale,
     overrideScale !== undefined || isEmbeddedPreview
   );
-  const idle = useIdle(2500);
+  const idle = useIdle(2500, isEmbeddedPreview);
   const [activeWelcomeSlide, setActiveWelcomeSlide] = useState<WelcomeSlideId>('brand-welcome');
   const [finalEntranceNonce, setFinalEntranceNonce] = useState<number>(0);
   const lastBcaCelebrationNonceRef = useRef<number>(0);
 
-  const [prizes, setPrizes] = useState<Prize[]>([]);
+  const [dbPrizes, setDbPrizes] = useState<Prize[]>([]);
+  const prizes = useMemo(
+    () =>
+      externalPrizes && externalPrizes.length > 0
+        ? externalPrizes.filter((p) => p.status !== 'archived')
+        : dbPrizes,
+    [externalPrizes, dbPrizes]
+  );
   const [stageConfirmedWinners, setStageConfirmedWinners] = useState<DrawRecord[] | null>(null);
   const [totalRunners, setTotalRunners] = useState<number>(0);
   const [dbSampleBibs, setDbSampleBibs] = useState<string[]>([]);
@@ -198,25 +208,34 @@ export const BcaStageDisplay: React.FC<BcaStageDisplayProps> = ({
       .catch(() => {});
   }, []);
 
-  const refreshAuthoritativePrizes = useCallback(async (revision?: number, fallbackPrizes?: Prize[]) => {
-    try {
-      const dbPrizes = await StorageService.getActiveShowcasePrizes();
-      const activePrizes = dbPrizes.filter((p) => p.status !== 'archived');
-      setPrizes(activePrizes);
-      stageSync.acknowledgePrizesRevision(revision, activePrizes.length);
-      realtimeClient.send('prizes.ack', { revision, activeCount: activePrizes.length });
-    } catch {
-      if (fallbackPrizes) {
-        const activeFallback = fallbackPrizes.filter((p) => p.status !== 'archived');
-        setPrizes(activeFallback);
-        stageSync.acknowledgePrizesRevision(revision, activeFallback.length);
-        realtimeClient.send('prizes.ack', { revision, activeCount: activeFallback.length });
+  const refreshAuthoritativePrizes = useCallback(
+    async (revision?: number, fallbackPrizes?: Prize[]) => {
+      if (isEmbeddedPreview && externalPrizes) return;
+      try {
+        const dbList = await StorageService.getActiveShowcasePrizes();
+        const activePrizes = dbList.filter((p) => p.status !== 'archived');
+        setDbPrizes(activePrizes);
+        if (!isEmbeddedPreview) {
+          stageSync.acknowledgePrizesRevision(revision, activePrizes.length);
+          realtimeClient.send('prizes.ack', { revision, activeCount: activePrizes.length });
+        }
+      } catch {
+        if (fallbackPrizes) {
+          const activeFallback = fallbackPrizes.filter((p) => p.status !== 'archived');
+          setDbPrizes(activeFallback);
+          if (!isEmbeddedPreview) {
+            stageSync.acknowledgePrizesRevision(revision, activeFallback.length);
+            realtimeClient.send('prizes.ack', { revision, activeCount: activeFallback.length });
+          }
+        }
       }
-    }
-  }, []);
+    },
+    [isEmbeddedPreview, externalPrizes]
+  );
 
   // Load real prizes and public runner/winner data from Central Server
   const loadStageFeed = useCallback(async () => {
+    if (isEmbeddedPreview && externalPrizes) return;
     try {
       const [prizeRows, publicData, drawCfg] = await Promise.all([
         getAuthToken() ? StorageService.getPrizes() : StorageService.getActiveShowcasePrizes(),
@@ -227,12 +246,14 @@ export const BcaStageDisplay: React.FC<BcaStageDisplayProps> = ({
         setDbDrawSettings(drawCfg);
       }
       const activePrizes = prizeRows.filter((p) => p.status !== 'archived');
-      setPrizes(activePrizes);
-      stageSync.acknowledgePrizesRevision(stageSync.getPrizesRevision(), activePrizes.length);
-      realtimeClient.send('prizes.ack', {
-        revision: stageSync.getPrizesRevision(),
-        activeCount: activePrizes.length,
-      });
+      setDbPrizes(activePrizes);
+      if (!isEmbeddedPreview) {
+        stageSync.acknowledgePrizesRevision(stageSync.getPrizesRevision(), activePrizes.length);
+        realtimeClient.send('prizes.ack', {
+          revision: stageSync.getPrizesRevision(),
+          activeCount: activePrizes.length,
+        });
+      }
       setStageConfirmedWinners(
         (publicData.confirmed_winners ?? []).filter((d) => d.draw_status === 'confirmed')
       );
@@ -243,9 +264,10 @@ export const BcaStageDisplay: React.FC<BcaStageDisplayProps> = ({
     } catch {
       // Offline / server temporarily unreachable
     }
-  }, []);
+  }, [isEmbeddedPreview, externalPrizes]);
 
   useEffect(() => {
+    if (isEmbeddedPreview && externalPrizes) return;
     if (
       currentScene === 'WELCOME' ||
       currentScene === 'DRAW_PREPARATION' ||
@@ -255,10 +277,11 @@ export const BcaStageDisplay: React.FC<BcaStageDisplayProps> = ({
     ) {
       void loadStageFeed();
     }
-  }, [currentScene, loadStageFeed]);
+  }, [currentScene, loadStageFeed, isEmbeddedPreview, externalPrizes]);
 
   // Subscribe to real-time CRM mutations (`prizes:updated` & central WebSocket events)
   useEffect(() => {
+    if (isEmbeddedPreview && externalPrizes) return undefined;
     const unsubPrizes = stageSync.subscribePrizes((event) => {
       void refreshAuthoritativePrizes(event.revision, event.prizes);
     });
@@ -300,7 +323,7 @@ export const BcaStageDisplay: React.FC<BcaStageDisplayProps> = ({
       unsubWsOverview();
       window.removeEventListener('storage', onStorageChange);
     };
-  }, [refreshAuthoritativePrizes, loadStageFeed]);
+  }, [refreshAuthoritativePrizes, loadStageFeed, isEmbeddedPreview, externalPrizes]);
 
   const canonicalScene = useMemo<CanonicalStageScene>(
     () => normalizeStageScene(currentScene),
@@ -568,8 +591,9 @@ export const BcaStageDisplay: React.FC<BcaStageDisplayProps> = ({
   ]);
 
   return (
-    <MotionConfig reducedMotion="never">
-      <main
+    <EmbeddedPreviewContext.Provider value={isEmbeddedPreview}>
+      <MotionConfig reducedMotion="never">
+        <main
         ref={stageViewportRef}
         className={`stage-viewport ${isEmbeddedPreview ? 'is-embedded-preview' : ''} ${
           idle ? 'is-idle' : ''
@@ -768,7 +792,8 @@ export const BcaStageDisplay: React.FC<BcaStageDisplayProps> = ({
         />
       </main>
     </MotionConfig>
+    </EmbeddedPreviewContext.Provider>
   );
-};
+});
 
 export default BcaStageDisplay;

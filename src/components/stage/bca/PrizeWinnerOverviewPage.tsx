@@ -15,6 +15,7 @@ import {
   paginateRows,
   type WinnerHistoryRow,
 } from '@/utils/prizeWinnerOverview';
+import { STAGE_BG_8K, STAGE_BG_FHD, useIsEmbeddedPreview } from './stageBrandAssets';
 
 export interface PrizeWinnerOverviewPageProps {
   prizes: Prize[];
@@ -119,6 +120,7 @@ export const PrizeWinnerOverviewPage: React.FC<PrizeWinnerOverviewPageProps> = m
       ));
     };
 
+    const isEmbedded = useIsEmbeddedPreview();
     return (
       <section
         className={`scene-brand-welcome scene-prize-winner-overview ${className}`.trim()}
@@ -126,17 +128,18 @@ export const PrizeWinnerOverviewPage: React.FC<PrizeWinnerOverviewPageProps> = m
         data-page-id={PAGE_3_PRIZE_WINNER_OVERVIEW}
         aria-label="Daftar Pemenang dan Sisa Hadiah BCA x CitraLand Marathon 2026"
       >
-        {/* Official Background: BG_New.jpeg (contains CitraLand top-left, BCA top-right, and sponsor footer) */}
+        {/* Official Background (contains CitraLand top-left, BCA top-right, and sponsor footer) */}
         <div className="brand-welcome-bg" aria-hidden="true">
           <img
-            src="/assets/brand-welcome/BG_New.jpeg"
+            src={isEmbedded ? STAGE_BG_FHD : STAGE_BG_8K}
             alt=""
+            decoding={isEmbedded ? 'async' : undefined}
             className="brand-welcome-bg-image"
             draggable={false}
           />
         </div>
 
-        {/* Top Header Spacer preserving CitraLand (left) and BCA (right) from BG_New.jpeg without duplicating logos */}
+        {/* Top Header Spacer preserving CitraLand (left) and BCA (right) logos with centered TITLE.png */}
         <header className="brand-welcome-header pwo-top-header-spacer" data-testid="pwo-brand-header">
           <div className="pwo-header-meta">
             <img
@@ -154,28 +157,23 @@ export const PrizeWinnerOverviewPage: React.FC<PrizeWinnerOverviewPageProps> = m
             className="pwo-section pwo-winners-section"
             data-testid="pwo-winners-section"
           >
-            <div className="pwo-section-header">
+            <div className="pwo-section-header is-centered">
               <div className="pwo-section-title-group">
-                <div>
-                  <h1 className="pwo-section-title" data-testid="pwo-winners-title">
-                    DAFTAR PEMENANG
-                  </h1>
-                  <p className="pwo-section-subtitle">
-                    Pengumuman resmi pemenang undian BCA x CitraLand Marathon 2026
-                  </p>
-                </div>
+                <h1 className="pwo-section-title" data-testid="pwo-winners-title">
+                  DAFTAR PEMENANG
+                </h1>
+                <p className="pwo-section-subtitle">
+                  Pengumuman resmi pemenang undian BCA x CitraLand Marathon 2026
+                </p>
               </div>
 
-              <div className="pwo-header-badges">
-                <span className="pwo-count-pill" data-testid="pwo-winner-total-count">
-                  {winnerRows.length} Pemenang Tercatat
-                </span>
-                {winnerPages.length > 1 && (
+              {winnerPages.length > 1 && (
+                <div className="pwo-header-badges">
                   <span className="pwo-page-pill" data-testid="pwo-winners-pagination">
                     Halaman {winnerPageIdx + 1} / {winnerPages.length}
                   </span>
-                )}
-              </div>
+                </div>
+              )}
             </div>
 
             <div className="pwo-dual-tables-grid" data-testid="pwo-dual-tables-grid">

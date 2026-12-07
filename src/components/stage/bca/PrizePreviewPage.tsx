@@ -1,9 +1,11 @@
 import React, { memo, useEffect, useMemo, useState } from 'react';
 import PrizeIcon from '@/components/stage/bca/PrizeIcon';
+import { PrizeCutoutImage } from '@/components/stage/bca/PrizeCutoutImage';
 import type { GrandBoxRefs } from '@/components/stage/grand-draw/timelines';
 import type { Prize } from '@/types';
 import { computePrizeImageStyle } from '@/utils/imageAdjustments';
 import { getPrizeTierDisplayLabel } from '@/utils/prizePreview';
+import { STAGE_BG_8K, STAGE_BG_FHD, useIsEmbeddedPreview } from './stageBrandAssets';
 
 export interface PrizePreviewPageProps {
   prize: Prize;
@@ -31,6 +33,7 @@ export const PrizePreviewPage: React.FC<PrizePreviewPageProps> = memo(
     embeddedInStage = false,
   }) => {
     const [failedImagePath, setFailedImagePath] = useState<string | null>(null);
+    const isEmbedded = useIsEmbeddedPreview();
 
     const assignRef = <K extends keyof GrandBoxRefs>(key: K) => {
       return (el: GrandBoxRefs[K]) => {
@@ -75,11 +78,12 @@ export const PrizePreviewPage: React.FC<PrizePreviewPageProps> = memo(
       >
         {!embeddedInStage && (
           <>
-            {/* Official Background: BG_New.jpeg (contains CitraLand top-left, BCA top-right, and sponsor footer) */}
+            {/* Official Background (contains CitraLand top-left, BCA top-right, and sponsor footer) */}
             <div className="brand-welcome-bg ppv-bg-layer" aria-hidden="true">
               <img
-                src="/assets/brand-welcome/BG_New.jpeg"
+                src={isEmbedded ? STAGE_BG_FHD : STAGE_BG_8K}
                 alt=""
+                decoding={isEmbedded ? 'async' : undefined}
                 className="brand-welcome-bg-image"
                 draggable={false}
               />
@@ -120,7 +124,7 @@ export const PrizePreviewPage: React.FC<PrizePreviewPageProps> = memo(
                     data-testid="prize-preview-image-frame"
                   >
                     {hasValidImage ? (
-                      <img
+                      <PrizeCutoutImage
                         src={trimmedImage}
                         alt={prize.name}
                         style={imageStyle}

@@ -20,6 +20,11 @@ import {
 import { burst } from '@/components/stage/bca/celebrate';
 import { stageSync } from '@/services/stageSync';
 import { PrizePreviewPage } from '@/components/stage/bca/PrizePreviewPage';
+import {
+  STAGE_BG_8K,
+  STAGE_BG_FHD,
+  useIsEmbeddedPreview,
+} from '@/components/stage/bca/stageBrandAssets';
 import { GrandGiftBox } from './GrandGiftBox';
 import { BibAndParticleCanvas } from './BibAndParticleCanvas';
 import {
@@ -45,7 +50,6 @@ import {
 } from './timelines';
 
 const PRELOAD_GIFT_BOX_ASSETS = [
-  '/assets/brand-welcome/BG_New.jpeg',
   '/assets/gift-box/Box_Closed.png',
   '/assets/gift-box/Box_Bottom_Open.png',
   '/assets/gift-box/Box_Lid_Open.png',
@@ -210,10 +214,16 @@ export const GrandDrawMachine: React.FC<GrandDrawMachineProps> = ({
     celebrationActionRef.current = celebrationAction;
   }, [celebrationAction]);
 
+  const isEmbedded = useIsEmbeddedPreview();
+
   // Preload box assets and prize image to prevent frame stutter or blank textures during animations
   useEffect(() => {
     if (typeof Image === 'undefined') return;
-    for (const src of PRELOAD_GIFT_BOX_ASSETS) {
+    const assetsToPreload = [
+      isEmbedded ? STAGE_BG_FHD : STAGE_BG_8K,
+      ...PRELOAD_GIFT_BOX_ASSETS,
+    ];
+    for (const src of assetsToPreload) {
       const img = new Image();
       img.decoding = 'async';
       img.src = src;
@@ -224,7 +234,7 @@ export const GrandDrawMachine: React.FC<GrandDrawMachineProps> = ({
       prizeImg.decoding = 'async';
       prizeImg.src = trimmedPrizeImg;
     }
-  }, [prize.image_path]);
+  }, [prize.image_path, isEmbedded]);
 
   const isGrandPrize = isGrandPrizeExperienceActive(prize, animationSettings);
   const gpSettings = resolveGrandPrizeExperienceSettings(animationSettings);
@@ -709,15 +719,16 @@ export const GrandDrawMachine: React.FC<GrandDrawMachineProps> = ({
           <span className="grand-atmosphere-crown" />
         </div>
       )}
-      {/* Official BCA x CitraLand Marathon 2026 Brand Backdrop (BG_New.jpeg) across Live Draw & Reveal */}
+      {/* Official BCA x CitraLand Marathon 2026 Brand Backdrop across Live Draw & Reveal */}
       <div
         className="gdm-reveal-brand-chrome"
         data-testid="reveal-brand-chrome"
       >
         <div className="brand-welcome-bg gdm-reveal-brand-bg" aria-hidden="true">
           <img
-            src="/assets/brand-welcome/BG_New.jpeg"
+            src={isEmbedded ? STAGE_BG_FHD : STAGE_BG_8K}
             alt=""
+            decoding={isEmbedded ? 'async' : undefined}
             className="brand-welcome-bg-image"
             draggable={false}
           />

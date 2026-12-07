@@ -10,7 +10,6 @@ export const SHUFFLE_TIMING = {
 
 export const EVENT = {
   name: 'BCA × CitraLand Marathon',
-  tagline: 'The starting line of something special.',
   year: '2026',
 } as const;
 

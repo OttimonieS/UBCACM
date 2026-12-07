@@ -1630,22 +1630,36 @@ export function buildDigitRevealPlan(
     // continuously while earlier columns lock into place.
     const cyclesPerStep = 2;
     const totalCycles = (revealOrderIndex + 1) * cyclesPerStep;
-    // Initial resting slot is a neutral placeholder dot so unrevealed columns never show premature digits
+    // Initial resting slot is a neutral placeholder dot so unrevealed columns never show premature values
     const stripChars: string[] = ['·'];
 
-    for (let c = 0; c < totalCycles; c++) {
-      for (let d = 0; d <= 9; d++) {
-        stripChars.push(String((d + columnIndex * 3 + c) % 10));
-      }
-    }
-
     if (/^\d$/.test(targetChar)) {
+      for (let c = 0; c < totalCycles; c++) {
+        for (let d = 0; d <= 9; d++) {
+          stripChars.push(String((d + columnIndex * 3 + c) % 10));
+        }
+      }
       const targetDigit = parseInt(targetChar, 10);
       for (let d = 0; d <= targetDigit; d++) {
         stripChars.push(String(d));
       }
+    } else if (/^[mf]$/i.test(targetChar)) {
+      const normalizedTarget = targetChar.toUpperCase();
+      const opposite = normalizedTarget === 'M' ? 'F' : 'M';
+      for (let c = 0; c < totalCycles; c++) {
+        for (let d = 0; d <= 9; d++) {
+          stripChars.push((d + c) % 2 === 0 ? 'M' : 'F');
+        }
+      }
+      stripChars.push(opposite, targetChar);
     } else {
-      stripChars.push('0', '1', '2', targetChar);
+      const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      for (let c = 0; c < totalCycles; c++) {
+        for (let d = 0; d <= 9; d++) {
+          stripChars.push(letters[(d * 3 + columnIndex * 5 + c) % letters.length]);
+        }
+      }
+      stripChars.push('A', 'B', targetChar);
     }
 
     const targetStripIndex = stripChars.length - 1;

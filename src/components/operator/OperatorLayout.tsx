@@ -187,7 +187,7 @@ export const OperatorLayout: React.FC<OperatorLayoutProps> = ({
       {/* Collapsible Compact Sidebar */}
       <aside
         data-testid="crm-sidebar"
-        className={`relative z-10 flex-shrink-0 bg-[#041628]/82 backdrop-blur-md border-r border-[#1B3654]/85 flex flex-col justify-between transition-[width] duration-150 ${
+        className={`relative z-10 flex-shrink-0 bg-[#041628]/96 border-r border-[#1B3654]/85 flex flex-col justify-between transition-[width] duration-150 ${
           collapsed ? 'w-14' : 'w-56'
         }`}
       >
@@ -377,7 +377,7 @@ export const OperatorLayout: React.FC<OperatorLayoutProps> = ({
         {/* Compact Top Bar (48px) */}
         <header
           data-testid="crm-topbar"
-          className="relative overflow-hidden h-12 flex-shrink-0 bg-[#04182C]/85 backdrop-blur-md border-b border-[#1B3654]/85 px-4 flex items-center justify-between gap-3"
+          className="relative overflow-hidden h-12 flex-shrink-0 bg-[#04182C]/96 border-b border-[#1B3654]/85 px-4 flex items-center justify-between gap-3"
         >
           {/* Breadcrumb & Page Title */}
           <div className="relative z-10 flex items-center gap-2 min-w-0">

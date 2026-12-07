@@ -482,7 +482,7 @@ export const PrizeReceiptManagementPage: React.FC<PrizeReceiptManagementPageProp
       `}</style>
 
       {/* Bilah Navigasi Atas */}
-      <header className="no-print relative overflow-hidden bg-[#04182C]/88 backdrop-blur-md border-b border-[#1B3654]/85 px-6 py-3.5 sticky top-0 z-30 flex flex-wrap items-center justify-between gap-4">
+      <header className="no-print relative overflow-hidden bg-[#04182C]/96 border-b border-[#1B3654]/85 px-6 py-3.5 sticky top-0 z-30 flex flex-wrap items-center justify-between gap-4">
         <div className="relative z-10 flex items-center gap-4">
           <StageBrandLogos size="md" />
           <span className="hidden sm:block w-px h-7 bg-white/20" aria-hidden="true" />

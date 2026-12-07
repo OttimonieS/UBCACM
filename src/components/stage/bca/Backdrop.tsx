@@ -1,5 +1,6 @@
 import React, { memo } from 'react';
 import { ArenaCanvas } from './ArenaCanvas';
+import { STAGE_BG_8K, STAGE_BG_FHD, useIsEmbeddedPreview } from './stageBrandAssets';
 import type { RenderingQuality } from '@/types';
 
 export interface BackdropProps {
@@ -13,6 +14,7 @@ export const Backdrop: React.FC<BackdropProps> = ({
   enableAtmosphericParticles = true,
   renderingQuality = 'balanced',
 }) => {
+  const isEmbedded = useIsEmbeddedPreview();
   return (
     <div
       className={`backdrop backdrop-${phase}`}
@@ -20,8 +22,9 @@ export const Backdrop: React.FC<BackdropProps> = ({
       data-testid="arena-background"
     >
       <img
-        src="/assets/brand-welcome/BG_New.jpeg"
+        src={isEmbedded ? STAGE_BG_FHD : STAGE_BG_8K}
         alt=""
+        decoding={isEmbedded ? 'async' : undefined}
         className="brand-welcome-bg-image"
         draggable={false}
       />

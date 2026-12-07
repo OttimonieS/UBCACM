@@ -33,6 +33,7 @@ import {
   samplePresetCardTransform,
 } from '@/utils/presetAnimations';
 import type { BibOrbitState } from './timelines';
+import { useIsEmbeddedPreview } from '@/components/stage/bca/stageBrandAssets';
 
 export interface BibAndParticleCanvasProps {
   orbitStateRef: React.RefObject<BibOrbitState>;
@@ -279,6 +280,11 @@ export const BibAndParticleCanvas: React.FC<BibAndParticleCanvasProps> = ({
 }) => {
   const backCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const frontCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const isEmbedded = useIsEmbeddedPreview();
+  const isEmbeddedRef = useRef<boolean>(isEmbedded);
+  useEffect(() => {
+    isEmbeddedRef.current = isEmbedded;
+  }, [isEmbedded]);
   const spritePoolRef = useRef<HTMLCanvasElement[]>([]);
   const spriteCacheRef = useRef<Map<string, HTMLCanvasElement>>(new Map());
   const cardBackSpriteRef = useRef<HTMLCanvasElement | null>(null);
@@ -307,10 +313,11 @@ export const BibAndParticleCanvas: React.FC<BibAndParticleCanvasProps> = ({
 
   // Preload actual participant bib numbers locally in memory from Central Server once per draw preparation
   useEffect(() => {
+    if (isEmbedded && sampleBibs.length > 0) return undefined;
     let cancelled = false;
     const loadBibs = async () => {
       try {
-        if (getAuthToken()) {
+        if (getAuthToken() && !isEmbedded) {
           const participants = await StorageService.getParticipants(undefined, undefined, 'eligible');
           if (cancelled || !Array.isArray(participants)) return;
           const bibs = participants
@@ -331,7 +338,7 @@ export const BibAndParticleCanvas: React.FC<BibAndParticleCanvasProps> = ({
     return () => {
       cancelled = true;
     };
-  }, [shouldPreloadDbBibs]);
+  }, [shouldPreloadDbBibs, isEmbedded, sampleBibs.length]);
 
   useEffect(() => {
     const clean = sanitizeAnimationSettings(animationSettings);
@@ -648,6 +655,21 @@ export const BibAndParticleCanvas: React.FC<BibAndParticleCanvasProps> = ({
     };
 
     const syncCanvasResolution = () => {
+      if (isEmbeddedRef.current) {
+        const targetW = 768;
+        const targetH = 368;
+        for (const cv of [backCanvas, frontCanvas]) {
+          if (cv.width !== targetW || cv.height !== targetH) {
+            cv.width = targetW;
+            cv.height = targetH;
+          }
+        }
+        engine.backingScaleX = frontCanvas.width / LOGICAL_WIDTH;
+        engine.backingScaleY = frontCanvas.height / LOGICAL_HEIGHT;
+        engine.lastQualitySetting = settingsRef.current.renderingQuality;
+        engine.lastGeomMeasureTimeMs = -1000;
+        return;
+      }
       const q = settingsRef.current.renderingQuality;
       const qualityCap = q === 'performance' ? 0.85 : q === 'high' ? 1.5 : 1.15;
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -1042,12 +1064,18 @@ export const BibAndParticleCanvas: React.FC<BibAndParticleCanvasProps> = ({
       exitClip();
     };
 
+    let lastEmbeddedTickMs = 0;
     const tick = (now: number) => {
-      if (isPausedRef.current) {
+      if (isPausedRef.current || (typeof document !== 'undefined' && document.hidden)) {
         engine.lastFrameTime = now;
         engine.rafId = window.requestAnimationFrame(tick);
         return;
       }
+      if (isEmbeddedRef.current && now - lastEmbeddedTickMs < 33) {
+        engine.rafId = window.requestAnimationFrame(tick);
+        return;
+      }
+      lastEmbeddedTickMs = now;
       const dtMs = Math.min(50, Math.max(2, now - engine.lastFrameTime));
       engine.lastFrameTime = now;
       const dtSec = dtMs / 1000;

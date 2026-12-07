@@ -9,6 +9,8 @@ import {
   type Prize,
 } from '@/types';
 import { PrizeOrbit } from './PrizeOrbit';
+import { STAGE_BG_8K, STAGE_BG_FHD, useIsEmbeddedPreview } from './stageBrandAssets';
+import { formatPrizeTierLabel, usePrizeTiers } from '@/utils/prizeTierCatalog';
 
 export const ORBITAL_SHOWCASE_ARENA_WIDTH = 1040;
 export const ORBITAL_SHOWCASE_ARENA_HEIGHT = 760;
@@ -30,6 +32,8 @@ export interface OrbitalPrizeShowcasePageProps {
   isPaused?: boolean;
   /** Optional static fallback flag */
   staticFallback?: boolean;
+  /** Optional prize tier filter active on the 3D Orbital Showcase */
+  tierFilter?: string | null;
   /** Optional custom empty state message when filtered group has no active prizes */
   emptyMessage?: string;
   /** Optional class name override */
@@ -54,10 +58,18 @@ export const OrbitalPrizeShowcasePage: React.FC<OrbitalPrizeShowcasePageProps> =
     previewGrandNonce = 0,
     isPaused = false,
     staticFallback = false,
+    tierFilter = null,
     emptyMessage,
     className = '',
   }) => {
     const taglineLines = getTaglineDisplayLines(tagline, showTagline);
+    const isEmbedded = useIsEmbeddedPreview();
+    const { tiers } = usePrizeTiers();
+    const cleanTierFilter = tierFilter && tierFilter.trim().toLowerCase() !== 'all' ? tierFilter.trim() : null;
+    const activeTierHeading = cleanTierFilter
+      ? formatPrizeTierLabel(cleanTierFilter, tiers).toUpperCase()
+      : null;
+    const isGrandTierHeading = cleanTierFilter?.toLowerCase() === 'grand';
     const rightSlotRef = useRef<HTMLDivElement>(null);
     const [orbitScale, setOrbitScale] = useState(1);
 
@@ -95,11 +107,12 @@ export const OrbitalPrizeShowcasePage: React.FC<OrbitalPrizeShowcasePageProps> =
         data-page-id={PAGE_2_ORBITAL_PRIZE_SHOWCASE}
         aria-label="BCA x CitraLand Marathon 2026 Orbital Prize Showcase"
       >
-        {/* Full-screen BG_New.jpeg background (contains CitraLand top-left, BCA top-right, and sponsor footer) */}
+        {/* Full-screen background (contains CitraLand top-left, BCA top-right, and sponsor footer) */}
         <div className="brand-welcome-bg" aria-hidden="true">
           <img
-            src="/assets/brand-welcome/BG_New.jpeg"
+            src={isEmbedded ? STAGE_BG_FHD : STAGE_BG_8K}
             alt=""
+            decoding={isEmbedded ? 'async' : undefined}
             className="brand-welcome-bg-image"
             draggable={false}
           />
@@ -129,30 +142,43 @@ export const OrbitalPrizeShowcasePage: React.FC<OrbitalPrizeShowcasePageProps> =
           </div>
 
           <div
-            ref={rightSlotRef}
-            className="orbital-showcase-right"
+            className={`orbital-showcase-right ${activeTierHeading ? 'has-tier-heading' : ''}`.trim()}
             data-testid="orbital-showcase-right"
           >
-            <div
-              className="orbital-showcase-orbit-scaler"
-              style={{
-                width: `${ORBITAL_SHOWCASE_ARENA_WIDTH}px`,
-                height: `${ORBITAL_SHOWCASE_ARENA_HEIGHT}px`,
-                transform: `scale(${orbitScale})`,
-              }}
-            >
-              <PrizeOrbit
-                prizes={prizes}
-                animationSettings={animationSettings}
-                stageScale={stageScale}
-                staticFallback={staticFallback}
-                previewGrandNonce={previewGrandNonce}
-                arenaWidth={ORBITAL_SHOWCASE_ARENA_WIDTH}
-                arenaHeight={ORBITAL_SHOWCASE_ARENA_HEIGHT}
-                className="prize-orbit-split"
-                isPaused={isPaused}
-                emptyMessage={emptyMessage}
-              />
+            {activeTierHeading && (
+              <div
+                className={`orbital-showcase-tier-heading ${isGrandTierHeading ? 'is-grand' : ''}`.trim()}
+                data-testid="orbital-showcase-tier-heading"
+              >
+                <span className="orbital-tier-heading-rule" aria-hidden="true" />
+                <h2 className="orbital-tier-heading-text">{activeTierHeading}</h2>
+                <span className="orbital-tier-heading-rule" aria-hidden="true" />
+              </div>
+            )}
+
+            <div ref={rightSlotRef} className="orbital-showcase-orbit-slot">
+              <div
+                className="orbital-showcase-orbit-scaler"
+                style={{
+                  width: `${ORBITAL_SHOWCASE_ARENA_WIDTH}px`,
+                  height: `${ORBITAL_SHOWCASE_ARENA_HEIGHT}px`,
+                  transform: `scale(${orbitScale})`,
+                }}
+              >
+                <PrizeOrbit
+                  prizes={prizes}
+                  animationSettings={animationSettings}
+                  stageScale={stageScale}
+                  staticFallback={staticFallback}
+                  previewGrandNonce={previewGrandNonce}
+                  arenaWidth={ORBITAL_SHOWCASE_ARENA_WIDTH}
+                  arenaHeight={ORBITAL_SHOWCASE_ARENA_HEIGHT}
+                  className="prize-orbit-split"
+                  isPaused={isPaused}
+                  hideGrandLabel={Boolean(isGrandTierHeading)}
+                  emptyMessage={emptyMessage}
+                />
+              </div>
             </div>
           </div>
         </div>

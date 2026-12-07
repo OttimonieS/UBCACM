@@ -124,7 +124,7 @@ export const ResultsOverviewBoardPage: React.FC<ResultsOverviewBoardPageProps> =
       data-testid="results-overview-board-page"
     >
       {/* Full-viewport fallback Stage backdrop behind scaled 1920x1080 canvas */}
-      <StageBrandBackdrop position="absolute" />
+      <StageBrandBackdrop position="absolute" variant="stage" />
       <div
         className="stage is-brand-welcome-active"
         style={

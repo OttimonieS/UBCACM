@@ -57,21 +57,8 @@ export const RunningTrackBackground: React.FC<RunningTrackBackgroundProps> = ({
       time += 0.016;
       ctx.clearRect(0, 0, width, height);
 
-      // Deep Arena Atmosphere Gradient
-      const bgGrad = ctx.createRadialGradient(
-        width / 2,
-        height * 0.2,
-        40,
-        width / 2,
-        height * 0.55,
-        Math.max(width, height) * 0.85
-      );
-      bgGrad.addColorStop(0, '#101420');
-      bgGrad.addColorStop(0.35, '#080a10');
-      bgGrad.addColorStop(0.75, '#040508');
-      bgGrad.addColorStop(1, '#020304');
-      ctx.fillStyle = bgGrad;
-      ctx.fillRect(0, 0, width, height);
+      // Clear canvas so the underlying 8K brand image shows through cleanly
+      ctx.clearRect(0, 0, width, height);
 
       // Deep Bokeh Orbs (Layer 2)
       ctx.save();
@@ -230,9 +217,17 @@ export const RunningTrackBackground: React.FC<RunningTrackBackgroundProps> = ({
   }, [glowIntensity, showSpotlight, isAccelerating]);
 
   return (
-    <canvas
-      ref={canvasRef}
-      className="absolute inset-0 pointer-events-none z-0 w-full h-full"
-    />
+    <div className="absolute inset-0 pointer-events-none z-0 w-full h-full overflow-hidden bg-[#002236]">
+      <img
+        src="/assets/brand-welcome/BG_NEW_8K.jpg"
+        alt=""
+        className="absolute inset-0 w-full h-full object-cover object-center block"
+        draggable={false}
+      />
+      <canvas
+        ref={canvasRef}
+        className="absolute inset-0 pointer-events-none w-full h-full"
+      />
+    </div>
   );
 };

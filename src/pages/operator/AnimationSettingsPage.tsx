@@ -17,6 +17,8 @@ import {
   AlertCircle,
   Eye,
   RefreshCw,
+  Gift,
+  Trophy,
 } from 'lucide-react';
 import type {
   CanonicalStageScene,
@@ -28,6 +30,7 @@ import type {
   GrandPrizeIntensityPreset,
   OrbitDirection,
   ParticleDensityLevel,
+  PresentationTimingTemplateId,
   Prize,
   RenderingQuality,
   SlideshowPageOrder,
@@ -41,7 +44,10 @@ import {
   DEFAULT_GRAND_PRIZE_EXPERIENCE_SETTINGS,
   DEFAULT_STAGE_BRANDING,
   GRAND_PRIZE_EXPERIENCE_BOUNDS,
+  PRESENTATION_TIMING_TEMPLATES,
   applyGrandPrizeIntensityPreset,
+  applyPresentationTimingTemplate,
+  detectActivePresentationTimingTemplate,
   resolveBurstParticleCount,
   resolveDrawSchedule,
   resolveGrandPrizeExperienceSettings,
@@ -338,6 +344,10 @@ export const AnimationSettingsPage: React.FC<AnimationSettingsPageProps> = ({
 
   const schedule = useMemo(
     () => resolveDrawSchedule(draft, PREVIEW_DUMMY_WINNER.bibNumber.length),
+    [draft]
+  );
+  const activePresentationTemplate = useMemo(
+    () => detectActivePresentationTimingTemplate(draft),
     [draft]
   );
   const burstParticleCount = useMemo(() => resolveBurstParticleCount(draft), [draft]);
@@ -881,50 +891,79 @@ export const AnimationSettingsPage: React.FC<AnimationSettingsPageProps> = ({
     });
   };
 
-  const handleSaveSettings = async () => {
-    setIsSaving(true);
-    setFeedback(null);
-    try {
-      const clean = sanitizeAnimationSettings(draft);
-      const sched = resolveDrawSchedule(clean);
-      const currentSettings = fullDbSettings ?? (await StorageService.getSettings());
-      const nextSettings: DrawSettings = {
-        ...currentSettings,
-        animation_duration_seconds: Math.round(sched.totalSequenceAfterCountdownSec),
-        animation_config_json: JSON.stringify(clean),
-        animation_settings: clean,
-      };
+  const persistAnimationSettings = useCallback(
+    async (targetDraft: DrawAnimationSettings, customSuccessMessage?: string) => {
+      setIsSaving(true);
+      setFeedback(null);
+      try {
+        const clean = sanitizeAnimationSettings(targetDraft);
+        const sched = resolveDrawSchedule(clean);
+        const currentSettings = fullDbSettings ?? (await StorageService.getSettings());
+        const nextSettings: DrawSettings = {
+          ...currentSettings,
+          animation_duration_seconds: Math.round(sched.totalSequenceAfterCountdownSec),
+          animation_config_json: JSON.stringify(clean),
+          animation_settings: clean,
+        };
 
-      await StorageService.updateSettings(nextSettings);
-      stageSync.publishAnimationSettings(clean);
-      setPreviewSlideOverride(null);
-      if (stageSync.getSnapshot().scene === 'WELCOME') {
-        stageSync.publish('WELCOME', {
-          animationSettingsSnapshot: undefined,
-          activeWelcomeSlide: undefined,
-          slideshowManualNonce: undefined,
+        await StorageService.updateSettings(nextSettings);
+        stageSync.publishAnimationSettings(clean);
+        setPreviewSlideOverride(null);
+        if (stageSync.getSnapshot().scene === 'WELCOME') {
+          stageSync.publish('WELCOME', {
+            animationSettingsSnapshot: undefined,
+            activeWelcomeSlide: undefined,
+            slideshowManualNonce: undefined,
+          });
+        }
+
+        setFullDbSettings(nextSettings);
+        setDraft(clean);
+        setSavedSnapshotJson(JSON.stringify(clean));
+        onSettingsSaved?.();
+
+        setFeedback({
+          type: 'success',
+          message:
+            customSuccessMessage ??
+            'Pengaturan Presentasi & Animasi berhasil disimpan ke database dan disinkronkan ke layar Proyektor.',
         });
+      } catch (err) {
+        setFeedback({
+          type: 'error',
+          message: err instanceof Error ? err.message : 'Gagal menyimpan pengaturan animasi.',
+        });
+      } finally {
+        setIsSaving(false);
       }
+    },
+    [fullDbSettings, onSettingsSaved]
+  );
 
-      setFullDbSettings(nextSettings);
-      setDraft(clean);
-      setSavedSnapshotJson(JSON.stringify(clean));
-      onSettingsSaved?.();
+  const handleSaveSettings = () => persistAnimationSettings(draft);
+
+  const handleSelectPresentationTemplate = useCallback(
+    (templateId: PresentationTimingTemplateId, saveImmediately: boolean = false) => {
+      hasUserEditedRef.current = true;
+      const templateMeta = PRESENTATION_TIMING_TEMPLATES[templateId];
+      const nextDraft = applyPresentationTimingTemplate(draft, templateId);
+      setDraft(nextDraft);
+
+      if (saveImmediately) {
+        void persistAnimationSettings(
+          nextDraft,
+          `${templateMeta.label} diterapkan pada Orbit Nomor BIB & Penguncian Nomor, lalu disimpan ke proyektor.`
+        );
+        return;
+      }
 
       setFeedback({
         type: 'success',
-        message:
-          'Pengaturan Presentasi & Animasi berhasil disimpan ke database dan disinkronkan ke layar Proyektor.',
+        message: `${templateMeta.label} diterapkan (hanya mengubah Orbit Nomor BIB & Penguncian Nomor). Klik "Simpan Pengaturan" untuk menerapkan ke proyektor.`,
       });
-    } catch (err) {
-      setFeedback({
-        type: 'error',
-        message: err instanceof Error ? err.message : 'Gagal menyimpan pengaturan animasi.',
-      });
-    } finally {
-      setIsSaving(false);
-    }
-  };
+    },
+    [draft, persistAnimationSettings]
+  );
 
   const b = ANIMATION_SETTING_BOUNDS;
 
@@ -994,6 +1033,144 @@ export const AnimationSettingsPage: React.FC<AnimationSettingsPageProps> = ({
           <span>{feedback.message}</span>
         </div>
       )}
+
+      {/* Template Presentation Setting (Khusus Orbit Nomor BIB & Penguncian Nomor) */}
+      <section
+        className="rounded-md bg-[#0D243D] border border-[#1B3654] p-3.5 space-y-3"
+        data-testid="presentation-template-section"
+      >
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#1B3654] pb-2.5">
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-xs font-bold uppercase tracking-wider text-white">
+                Template Presentation Setting · Door Prize &amp; Grand Prize
+              </h2>
+              <span
+                className={`px-2 py-0.5 rounded font-mono text-[10px] font-semibold border ${
+                  activePresentationTemplate === 'grand-prize'
+                    ? 'bg-[#F5B942]/20 border-[#F5B942] text-[#FDE68A]'
+                    : activePresentationTemplate === 'door-prize'
+                    ? 'bg-[#20B8A0]/20 border-[#20B8A0] text-[#6EE7B7]'
+                    : 'bg-[#091D35] border-[#1B3654] text-[#9BAFC2]'
+                }`}
+                data-testid="active-presentation-template-badge"
+              >
+                {activePresentationTemplate === 'grand-prize'
+                  ? 'AKTIF: GRAND PRIZE'
+                  : activePresentationTemplate === 'door-prize'
+                  ? 'AKTIF: DOOR PRIZE'
+                  : 'STATUS: KUSTOM'}
+              </span>
+            </div>
+            <p className="text-[11px] text-[#9BAFC2] mt-0.5">
+              Hanya mengatur parameter <strong className="text-[#F5F8FC]">Orbit Nomor BIB</strong> dan{' '}
+              <strong className="text-[#F5F8FC]">Penguncian Nomor</strong> (Branding, Slideshow, Showcase Hadiah, Kotak Undian, dan Grand Prize &amp; 4K tidak berubah).
+            </p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+          {(['door-prize', 'grand-prize'] as PresentationTimingTemplateId[]).map((templateId) => {
+            const tpl = PRESENTATION_TIMING_TEMPLATES[templateId];
+            const isActive = activePresentationTemplate === templateId;
+            const isGrand = templateId === 'grand-prize';
+            const tplSched = resolveDrawSchedule(
+              applyPresentationTimingTemplate(draft, templateId),
+              PREVIEW_DUMMY_WINNER.bibNumber.length,
+              isGrand
+            );
+
+            return (
+              <div
+                key={templateId}
+                data-testid={`presentation-template-card-${templateId}`}
+                className={`rounded-md border p-3 transition-colors flex flex-col justify-between gap-2.5 ${
+                  isActive
+                    ? isGrand
+                      ? 'bg-[#F5B942]/10 border-[#F5B942]'
+                      : 'bg-[#20B8A0]/10 border-[#20B8A0]'
+                    : 'bg-[#091D35] border-[#1B3654]'
+                }`}
+              >
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      {isGrand ? (
+                        <Trophy className="w-4 h-4 text-[#F5B942]" />
+                      ) : (
+                        <Gift className="w-4 h-4 text-[#20B8A0]" />
+                      )}
+                      <span className="text-xs font-bold text-white">{tpl.label}</span>
+                    </div>
+                    <span
+                      className={`px-2 py-0.5 rounded font-mono text-[10px] font-semibold border ${
+                        isGrand
+                          ? 'bg-[#F5B942]/15 border-[#F5B942]/45 text-[#FDE68A]'
+                          : 'bg-[#005BAC]/25 border-[#20B8A0]/45 text-[#6EE7B7]'
+                      }`}
+                    >
+                      {tpl.badge}
+                    </span>
+                  </div>
+
+                  <p className="text-[11px] text-[#9BAFC2]">{tpl.description}</p>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1 font-mono text-[10px]">
+                    <div className="px-2 py-1.5 rounded bg-[#071B32] border border-[#1B3654]/80 text-[#cbd5e1]">
+                      <div className="text-[#7dd3fc] font-semibold mb-0.5">ORBIT NOMOR BIB</div>
+                      <div>
+                        {tpl.settings.orbitDuration}s orbit · {tpl.settings.orbitSpeed}% speed ·{' '}
+                        {tpl.settings.bibCardDensity} kartu · {tpl.settings.convergenceDuration}s serap
+                      </div>
+                    </div>
+                    <div className="px-2 py-1.5 rounded bg-[#071B32] border border-[#1B3654]/80 text-[#cbd5e1]">
+                      <div className="text-[#fcd34d] font-semibold mb-0.5">PENGUNCIAN NOMOR</div>
+                      <div>
+                        {Math.round(tpl.settings.digitSpinDuration * 1000)}ms/digit ·{' '}
+                        {tpl.settings.digitLockDuration}s kunci · {tpl.settings.finalWinnerHoldDuration}s tahan
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#1B3654]/70">
+                  <span className="font-mono text-[10px] text-[#9BAFC2]">
+                    Orbit + Penguncian (6 digit):{' '}
+                    <strong className="text-white">
+                      {(
+                        tplSched.orbitSec +
+                        tplSched.convergenceSec +
+                        tplSched.digitRevealTotalSec
+                      ).toFixed(1)}
+                      s
+                    </strong>
+                  </span>
+
+                  <div className="flex items-center gap-2">
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      onClick={() => handleSelectPresentationTemplate(templateId, false)}
+                      data-testid={`apply-template-${templateId}-btn`}
+                    >
+                      {isActive ? 'Terapkan Ulang' : 'Terapkan'}
+                    </Button>
+                    <Button
+                      variant="primary"
+                      size="sm"
+                      isLoading={isSaving}
+                      onClick={() => handleSelectPresentationTemplate(templateId, true)}
+                      data-testid={`apply-save-template-${templateId}-btn`}
+                    >
+                      Terapkan &amp; Simpan
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
 
       {/* Compact Section Tabs */}
       <Tabs<SettingsTab>

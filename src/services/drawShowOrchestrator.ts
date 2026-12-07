@@ -174,6 +174,7 @@ class DrawShowOrchestratorService {
   private pausedRemainingPhaseMs: number | null = null;
 
   private listeners = new Set<(snap: DrawShowOrchestratorSnapshot) => void>();
+  private elapsedListeners = new Set<(elapsedMs: number) => void>();
 
   private clearPhaseTimer() {
     if (this.activePhaseTimeoutId !== null && typeof window !== 'undefined') {
@@ -184,14 +185,20 @@ class DrawShowOrchestratorService {
     this.pausedRemainingPhaseMs = null;
   }
 
+  private notifyElapsed() {
+    if (this.elapsedListeners.size === 0) return;
+    const ms = this.getCurrentElapsedMs();
+    this.elapsedListeners.forEach((cb) => cb(ms));
+  }
+
   private startElapsedTicker() {
     this.stopElapsedTicker();
     if (typeof window === 'undefined') return;
     this.elapsedTickerId = window.setInterval(() => {
       if (this.isRunning && !this.isPaused) {
-        this.notify();
+        this.notifyElapsed();
       }
-    }, 200);
+    }, 250);
   }
 
   private stopElapsedTicker() {
@@ -255,6 +262,7 @@ class DrawShowOrchestratorService {
   private notify() {
     const snap = this.getSnapshot();
     this.listeners.forEach((cb) => cb(snap));
+    this.notifyElapsed();
   }
 
   public getSnapshot(): DrawShowOrchestratorSnapshot {
@@ -317,6 +325,13 @@ class DrawShowOrchestratorService {
     this.listeners.add(listener);
     return () => {
       this.listeners.delete(listener);
+    };
+  }
+
+  public subscribeElapsed(listener: (elapsedMs: number) => void): () => void {
+    this.elapsedListeners.add(listener);
+    return () => {
+      this.elapsedListeners.delete(listener);
     };
   }
 

@@ -204,6 +204,19 @@ function formatElapsedMs(ms: number): string {
   return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}.${tenths}`;
 }
 
+const ShowElapsedClock: React.FC<{ fallbackElapsedMs: number; isRunning: boolean }> = ({
+  fallbackElapsedMs,
+  isRunning,
+}) => {
+  const [liveElapsedMs, setLiveElapsedMs] = useState(fallbackElapsedMs);
+
+  useEffect(() => {
+    return drawShowOrchestrator.subscribeElapsed(setLiveElapsedMs);
+  }, []);
+
+  return <span>{formatElapsedMs(isRunning ? liveElapsedMs : fallbackElapsedMs)}</span>;
+};
+
 const BLOCKED_MONITOR_CELEBRATE_PHASES = new Set<DrawOrchestratorState>([
   'PRIZE_SHOWCASE',
   'BOX_ENTRANCE',
@@ -349,24 +362,16 @@ export const ControlRoomPage: React.FC<ControlRoomPageProps> = ({
   }, [isFullscreenPreview]);
 
   const loadData = useCallback(async () => {
-    const [prizeList, history, settings, eligibleList] = await Promise.all([
+    const [prizeList, history, settings, stagePublic] = await Promise.all([
       StorageService.getPrizes(),
       StorageService.getDrawHistory(),
       StorageService.getSettings(),
-      StorageService.getParticipants(undefined, undefined, 'eligible'),
+      StorageService.getStagePublicData(),
     ]);
-    const excludedIds = new Set(
-      history
-        .filter((d) => d.draw_status === 'confirmed' || d.draw_status === 'pending_confirmation')
-        .map((d) => d.participant_id)
-    );
-    const validPool = settings.allow_multiple_wins
-      ? eligibleList
-      : eligibleList.filter((p) => !excludedIds.has(p.id));
 
     setPrizes(prizeList);
-    setEligiblePoolCount(validPool.length);
-    setSampleBibs(validPool.slice(0, 120).map((p) => p.bib_number));
+    setEligiblePoolCount(stagePublic.eligible_pool_count);
+    setSampleBibs((stagePublic.sample_bibs || []).slice(0, 120));
     setDrawHistory(history);
     setDrawSettings(settings);
     if (settings.animation_settings && !hasHydratedInitialAnimRef.current) {
@@ -386,6 +391,15 @@ export const ControlRoomPage: React.FC<ControlRoomPageProps> = ({
 
   // Subscribe to stageSync, animationSettings, projectorWindow, drawShowOrchestrator, and realtimeClient
   useEffect(() => {
+    let reloadTimer: number | null = null;
+    const scheduleLoadData = () => {
+      if (reloadTimer !== null) return;
+      reloadTimer = window.setTimeout(() => {
+        reloadTimer = null;
+        void loadData();
+      }, 120);
+    };
+
     const unsubStage = stageSync.subscribe((payload) => {
       setStageState(payload);
     });
@@ -396,7 +410,7 @@ export const ControlRoomPage: React.FC<ControlRoomPageProps> = ({
       );
     });
     const unsubPrizes = stageSync.subscribePrizes(() => {
-      void loadData();
+      scheduleLoadData();
     });
     const unsubProj = projectorWindow.subscribe((snap) => {
       setProjectorSnap(snap);
@@ -415,13 +429,16 @@ export const ControlRoomPage: React.FC<ControlRoomPageProps> = ({
       ) {
         return;
       }
-      void loadData();
+      scheduleLoadData();
     });
     const unsubWsStatus = realtimeClient.subscribeStatus((snap) => {
       setWsStatus(snap);
     });
 
     return () => {
+      if (reloadTimer !== null) {
+        window.clearTimeout(reloadTimer);
+      }
       unsubStage();
       unsubAnim();
       unsubPrizes();
@@ -1749,6 +1766,16 @@ export const ControlRoomPage: React.FC<ControlRoomPageProps> = ({
     };
   }, [currentStageScene, stageState.animationSettingsSnapshot, animationSettings, grandPrizeSettings]);
 
+  const resolvedStageBranding = useMemo(
+    () => sanitizeStageBranding(animationSettings),
+    [animationSettings]
+  );
+
+  const previewSampleBibs = useMemo(
+    () => (stageState.sampleBibs?.length ? stageState.sampleBibs : sampleBibs),
+    [stageState.sampleBibs, sampleBibs]
+  );
+
   const isStandbyActive = currentStageScene === 'WELCOME';
   const isPrizePreviewActive =
     currentStageScene === 'DRAW_PREPARATION' || currentStageScene === 'READY';
@@ -2477,12 +2504,13 @@ export const ControlRoomPage: React.FC<ControlRoomPageProps> = ({
                 overrideScale={previewScale}
                 currentScene={currentStageScene}
                 activePrize={stageState.upcomingPrize ?? stageState.prize ?? selectedPrize}
+                prizes={prizes}
                 poolSize={stageState.poolSize || eligiblePoolCount}
                 countdown={stageState.countdown}
                 drawNumber={stageState.drawNumber || 1}
                 totalDrawsForPrize={stageState.totalDrawsForPrize || selectedPrize?.quantity || 1}
                 completedDrawsForPrize={stageState.completedDrawsForPrize || 0}
-                sampleBibs={stageState.sampleBibs?.length ? stageState.sampleBibs : sampleBibs}
+                sampleBibs={previewSampleBibs}
                 winner={stageState.winner}
                 winners={stageState.winners ?? stageState.multiWinnersQueue}
                 allConfirmedWinners={
@@ -2491,7 +2519,7 @@ export const ControlRoomPage: React.FC<ControlRoomPageProps> = ({
                     : confirmedWinners
                 }
                 animationSettings={effectiveAnimationSettings}
-                brandingSettings={sanitizeStageBranding(animationSettings)}
+                brandingSettings={resolvedStageBranding}
                 isPreviewSimulation={stageState.isPreviewSimulation}
                 previewRunNonce={
                   stageState.replayNonce
@@ -2542,7 +2570,6 @@ export const ControlRoomPage: React.FC<ControlRoomPageProps> = ({
                     fontWeight: 800,
                     letterSpacing: '0.09em',
                     textTransform: 'uppercase',
-                    backdropFilter: 'blur(8px)',
                     background: !isProjectorLive
                       ? 'rgba(127, 29, 29, 0.88)'
                       : isStageGrandActive
@@ -3133,7 +3160,10 @@ export const ControlRoomPage: React.FC<ControlRoomPageProps> = ({
                   }}
                 >
                   <Clock size={12} style={{ color: '#38bdf8' }} />
-                  <span>{formatElapsedMs(orchestratorSnap.elapsedMs)}</span>
+                  <ShowElapsedClock
+                    fallbackElapsedMs={orchestratorSnap.elapsedMs}
+                    isRunning={orchestratorSnap.isRunning}
+                  />
                 </div>
                 <Badge
                   tone={

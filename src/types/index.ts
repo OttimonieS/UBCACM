@@ -240,6 +240,34 @@ export type OrbitalDensityPreset =
 
 export type GrandPrizeIntensityPreset = 'low' | 'medium' | 'high' | 'epic';
 
+export type PresentationTimingTemplateId = 'door-prize' | 'grand-prize';
+
+/**
+ * Subset of DrawAnimationSettings controlled exclusively by Door Prize / Grand Prize
+ * Presentation Timing Templates: only Orbit Nomor BIB + Penguncian Nomor fields.
+ */
+export type PresentationTimingTemplateFields = Pick<
+  DrawAnimationSettings,
+  | 'orbitDuration'
+  | 'orbitSpeed'
+  | 'orbitRadius'
+  | 'orbitDirection'
+  | 'bibCardDensity'
+  | 'orbitalBibDensity'
+  | 'convergenceDuration'
+  | 'reelSpinDuration'
+  | 'reelSpeed'
+  | 'reelAcceleration'
+  | 'reelDeceleration'
+  | 'reelCardHeight'
+  | 'cardTransitionDuration'
+  | 'digitRevealInterval'
+  | 'digitSpinDuration'
+  | 'digitLockDuration'
+  | 'revealDirection'
+  | 'finalWinnerHoldDuration'
+>;
+
 export type DrawAnimationPresetId =
   | 'floating-bib-cards'
   | 'stadium-tornado'

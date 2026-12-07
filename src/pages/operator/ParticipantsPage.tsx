@@ -103,6 +103,8 @@ export const ParticipantsPage: React.FC<ParticipantsPageProps> = ({ onDataChange
   const [rawSheet, setRawSheet] = useState<RawSheetData | null>(null);
   const [columnMapping, setColumnMapping] = useState<ColumnMapping>({
     bibColumn: '',
+    bibPrefixColumn: '',
+    teamColumn: '',
     nameColumn: '',
     categoryColumn: '',
     statusColumn: '',
@@ -1109,7 +1111,21 @@ export const ParticipantsPage: React.FC<ParticipantsPageProps> = ({ onDataChange
             <>
               <div className="p-3 rounded-md bg-[#091D35] border border-[#1B3654] space-y-2.5">
                 <div className="text-xs font-semibold text-[#F5F8FC]">Column Field Mapping</div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                  <FormField label="Gender / Prefix (M/F)">
+                    <Select
+                      value={columnMapping.bibPrefixColumn || ''}
+                      onChange={(e) => handleMappingChange('bibPrefixColumn', e.target.value)}
+                    >
+                      <option value="">(None — Use Bib as-is)</option>
+                      {rawSheet.headers.map((h) => (
+                        <option key={h} value={h}>
+                          {h}
+                        </option>
+                      ))}
+                    </Select>
+                  </FormField>
+
                   <FormField label="Bib Number Column" required>
                     <Select
                       value={columnMapping.bibColumn}
@@ -1130,6 +1146,20 @@ export const ParticipantsPage: React.FC<ParticipantsPageProps> = ({ onDataChange
                       onChange={(e) => handleMappingChange('nameColumn', e.target.value)}
                     >
                       <option value="">-- Select Column --</option>
+                      {rawSheet.headers.map((h) => (
+                        <option key={h} value={h}>
+                          {h}
+                        </option>
+                      ))}
+                    </Select>
+                  </FormField>
+
+                  <FormField label="Ekiden Team Name Column">
+                    <Select
+                      value={columnMapping.teamColumn || ''}
+                      onChange={(e) => handleMappingChange('teamColumn', e.target.value)}
+                    >
+                      <option value="">(None — Use Full Name)</option>
                       {rawSheet.headers.map((h) => (
                         <option key={h} value={h}>
                           {h}
@@ -1186,6 +1216,11 @@ export const ParticipantsPage: React.FC<ParticipantsPageProps> = ({ onDataChange
                   >
                     Invalid / Duplicate ({parseResult.invalidRows.length})
                   </Button>
+                  {(parseResult.ekidenTeamsMergedCount ?? 0) > 0 && (
+                    <Badge tone="teal">
+                      {parseResult.ekidenTeamsMergedCount} Ekiden members merged (1 team = 1 entry)
+                    </Badge>
+                  )}
                   {parseResult.existingDuplicatesCount > 0 && (
                     <Badge tone="gold">
                       {parseResult.existingDuplicatesCount} match existing DB bibs

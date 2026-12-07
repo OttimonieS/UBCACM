@@ -55,7 +55,7 @@ export interface VerticalThreeCardReelProps {
  * - Challenge Category badge and winner identity remain hidden until all 6 digits on that card lock.
  */
 export const STATIC_CARD_COUNT = 1;
-const DIGIT_CELL_HEIGHT_PX = 104;
+const DIGIT_CELL_HEIGHT_PX = 124;
 
 interface WinnerCardUnitProps {
   cardIndex: number;
@@ -469,41 +469,11 @@ const WinnerCardUnit: React.FC<WinnerCardUnitProps> = ({
           />
         </div>
 
-        <div className="gdm-ticket-header-band">
-          <span className="gdm-ticket-brand">BCA × CITRALAND MARATHON 2026</span>
-          <div className="gdm-ticket-badges-group">
-            {isGrandPrize && (
-              <span
-                ref={assignCardRef('winnerGrandBadge')}
-                className="gdm-winner-grand-badge"
-                data-testid="grand-prize-exclusive-badge"
-                style={{
-                  opacity: isHeroWinnerPhase ? 1 : 0,
-                  transform: isHeroWinnerPhase
-                    ? 'translate3d(0, 0px, 0) scale(1)'
-                    : 'translate3d(0, -8px, 0) scale(0.76)',
-                }}
-              >
-                ★ GRAND PRIZE
-              </span>
-            )}
-            {/* 1. Challenge Category Badge: Hidden until all 6 digits on this card stop rolling */}
-            <span
-              ref={assignCardRef('winnerCategoryBadge')}
-              className="gdm-ticket-category-pill"
-              data-testid="winner-slot-1-category"
-              data-badge-visible={isHeroWinnerPhase ? 'true' : 'false'}
-              style={{
-                opacity: isHeroWinnerPhase ? 1 : 0,
-                transform: isHeroWinnerPhase
-                  ? 'translate3d(0, 0px, 0) scale(1)'
-                  : 'translate3d(0, -6px, 0) scale(0.78)',
-              }}
-            >
-              {winnerCategory || centerCard.category}
-            </span>
+        {isMultiCard && (
+          <div className="gdm-ticket-header-band">
+            <span className="gdm-ticket-brand">PEMENANG #{cardIndex + 1}</span>
           </div>
-        </div>
+        )}
 
         <div className="gdm-ticket-body-core">
           {/* E. Ambient Floating Particles behind text and number boxes */}
@@ -523,14 +493,7 @@ const WinnerCardUnit: React.FC<WinnerCardUnitProps> = ({
             <span className="gdm-ticket-particle-mote p-blue p-8" />
           </div>
 
-          <span className="gdm-reel-pin tl" />
-          <span className="gdm-reel-pin tr" />
-          <span className="gdm-reel-pin bl" />
-          <span className="gdm-reel-pin br" />
-
-          <div className="gdm-ticket-bib-caption">
-            {isHeroWinnerPhase ? 'PEMENANG HARI INI' : 'PEMENANG HARI INI'}
-          </div>
+          <div className="gdm-ticket-bib-caption">PEMENANG HARI INI</div>
 
           {/* Progressive Left-to-Right Mechanical Digit Roller + D. Bib Number Highlight Sweep */}
           <div
@@ -653,10 +616,43 @@ const WinnerCardUnit: React.FC<WinnerCardUnitProps> = ({
                 </span>
               </div>
             </div>
+
+            {/* Category & Grand Prize badges tucked cleanly below Prize Won */}
+            <div className="gdm-ticket-badges-group gdm-winner-footer-badges">
+              {isGrandPrize && (
+                <span
+                  ref={assignCardRef('winnerGrandBadge')}
+                  className="gdm-winner-grand-badge"
+                  data-testid="grand-prize-exclusive-badge"
+                  style={{
+                    opacity: isHeroWinnerPhase ? 1 : 0,
+                    transform: isHeroWinnerPhase
+                      ? 'translate3d(0, 0px, 0) scale(1)'
+                      : 'translate3d(0, -8px, 0) scale(0.76)',
+                  }}
+                >
+                  ★ GRAND PRIZE
+                </span>
+              )}
+              <span
+                ref={assignCardRef('winnerCategoryBadge')}
+                className="gdm-ticket-category-pill"
+                data-testid="winner-slot-1-category"
+                data-badge-visible={isHeroWinnerPhase ? 'true' : 'false'}
+                style={{
+                  opacity: isHeroWinnerPhase ? 1 : 0,
+                  transform: isHeroWinnerPhase
+                    ? 'translate3d(0, 0px, 0) scale(1)'
+                    : 'translate3d(0, -6px, 0) scale(0.78)',
+                }}
+              >
+                {winnerCategory || centerCard.category}
+              </span>
+            </div>
           </div>
         </div>
 
-        <div className="gdm-ticket-footer-band" />
+        {isMultiCard && <div className="gdm-ticket-footer-band" />}
       </div>
     </>
   );
@@ -775,56 +771,42 @@ export const VerticalThreeCardReel: React.FC<VerticalThreeCardReelProps> = ({
         pointerEvents: isHeroWinnerPhase ? 'auto' : 'none',
       }}
     >
-      {/* Top Celebration Banner during Scene 06 Final Reveal */}
-      {isHeroWinnerPhase && (
-        <div
-          ref={(el) => {
-            if (boxRefsRef?.current) {
-              boxRefsRef.current.winnerHeaderLabel = el;
-            }
-          }}
-          className={`gdm-hero-celebration-header ${
-            isMultiDraw ? 'is-multi-winner-header' : ''
-          }`}
-          data-testid="winner-celebration-banner"
-        >
-          {(() => {
-            const kickerText =
-              scene === 'WINNER_CONFIRMED'
-                ? isMultiDraw
-                  ? `${effectiveWinners.length} PEMENANG RESMI TERKONFIRMASI`
-                  : batchTotal && batchTotal > 1
-                    ? `PEMENANG ${String(batchIndex || 1).padStart(2, '0')} DARI ${String(
-                        batchTotal
-                      ).padStart(2, '0')}`
-                    : 'PEMENANG RESMI HADIR'
-                : isMultiDraw
-                  ? `${effectiveWinners.length} PEMENANG TERUNDI`
-                  : batchTotal && batchTotal > 1
-                    ? `PEMENANG ${String(batchIndex || 1).padStart(2, '0')} DARI ${String(
-                        batchTotal
-                      ).padStart(2, '0')}`
-                    : null;
-            return kickerText ? (
-              <span className="gdm-hero-celebration-kicker">{kickerText}</span>
-            ) : null;
-          })()}
-          <h2
-            ref={(el) => {
-              if (boxRefsRef?.current) {
-                boxRefsRef.current.winnerCongratsLabel = el;
-              }
-            }}
-            className="gdm-hero-celebration-title"
-          >
-            {scene === 'WINNER_CONFIRMED'
+      {/* Optional Status Kicker Banner during Scene 06 Final Reveal (SELAMAT KEPADA removed per design) */}
+      {isHeroWinnerPhase &&
+        (() => {
+          const kickerText =
+            scene === 'WINNER_CONFIRMED'
               ? isMultiDraw
-                ? 'SELAMAT PARA PEMENANG!'
-                : 'SELAMAT KEPADA PEMENANG!'
-              : 'SELAMAT KEPADA'}
-          </h2>
-        </div>
-      )}
+                ? `${effectiveWinners.length} PEMENANG RESMI TERKONFIRMASI`
+                : batchTotal && batchTotal > 1
+                  ? `PEMENANG ${String(batchIndex || 1).padStart(2, '0')} DARI ${String(
+                      batchTotal
+                    ).padStart(2, '0')}`
+                  : null
+              : isMultiDraw
+                ? `${effectiveWinners.length} PEMENANG TERUNDI`
+                : batchTotal && batchTotal > 1
+                  ? `PEMENANG ${String(batchIndex || 1).padStart(2, '0')} DARI ${String(
+                      batchTotal
+                    ).padStart(2, '0')}`
+                  : null;
+          if (!kickerText) return null;
+          return (
+            <div
+              ref={(el) => {
+                if (boxRefsRef?.current) {
+                  boxRefsRef.current.winnerHeaderLabel = el;
+                }
+              }}
+              className={`gdm-hero-celebration-header ${
+                isMultiDraw ? 'is-multi-winner-header' : ''
+              }`}
+              data-testid="winner-celebration-banner"
+            >
+              <span className="gdm-hero-celebration-kicker">{kickerText}</span>
+            </div>
+          );
+        })()}
 
       {!isMultiDraw ? (
         /* Single Draw: Prominent Center Winning Bib Card Viewport */

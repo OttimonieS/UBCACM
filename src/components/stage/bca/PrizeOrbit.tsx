@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef } from 'react';
 import gsap from 'gsap';
 import PrizeIcon from './PrizeIcon';
+import { PrizeCutoutImage } from './PrizeCutoutImage';
 import type { DrawAnimationSettings, Prize } from '@/types';
 import { computePrizeImageStyle } from '@/utils/imageAdjustments';
 import { DEFAULT_ANIMATION_SETTINGS } from '@/constants/animationSettings';
@@ -34,6 +35,8 @@ export interface PrizeOrbitProps {
   isPaused?: boolean;
   /** Optional custom empty state message when filtered group has no prizes */
   emptyMessage?: string;
+  /** Hide floating GRAND PRIZE spotlight label when an outer tier header is already shown */
+  hideGrandLabel?: boolean;
 }
 
 interface GrandParticleSeed {
@@ -87,6 +90,7 @@ export const PrizeOrbit: React.FC<PrizeOrbitProps> = ({
   className,
   isPaused = false,
   emptyMessage,
+  hideGrandLabel = false,
 }) => {
   const rawItems = useMemo(() => preparePrizeOrbitItems(prizes), [prizes]);
   // Expand 2..5 prizes into a 6-slot 360° cylinder (60° per slot) matching overview.mp4
@@ -572,6 +576,7 @@ export const PrizeOrbit: React.FC<PrizeOrbitProps> = ({
             style={{
               left: `${geom.centerX}px`,
               top: `${grandLabelTopPx}px`,
+              display: hideGrandLabel ? 'none' : undefined,
             }}
             data-testid="grand-prize-spotlight-label"
             aria-hidden="true"
@@ -583,10 +588,6 @@ export const PrizeOrbit: React.FC<PrizeOrbitProps> = ({
 
           {/* Revolving 3:4 Portrait Prize Cards (ONE single card per prize) */}
           {items.map((item, idx) => {
-            const winnerCountText = `${String(Math.max(1, item.prize.quantity)).padStart(2, '0')} ${
-              item.prize.quantity === 1 ? 'WINNER' : 'WINNERS'
-            }`;
-
             const rawDesc = item.prize.description ? item.prize.description.trim() : '';
             const detailSubtext =
               rawDesc.length > 0 &&
@@ -622,13 +623,13 @@ export const PrizeOrbit: React.FC<PrizeOrbitProps> = ({
                 <div className="prize-orbit-card-front">
                   <span className="prize-orbit-qty sr-only">{item.quantityLabel}</span>
 
-                  {/* 1. Framed Product Visual matching overview.mp4 */}
+                  {/* 1. Seamless Cutout Product Visual */}
                   <div
                     className="prize-orbit-visual"
                     style={imgStyles?.containerStyle}
                   >
                     {item.prize.image_path && item.prize.image_path.trim().length > 0 ? (
-                      <img
+                      <PrizeCutoutImage
                         src={item.prize.image_path}
                         alt={item.prize.name}
                         className="prize-orbit-thumb-img"
@@ -651,14 +652,14 @@ export const PrizeOrbit: React.FC<PrizeOrbitProps> = ({
                     )}
                   </div>
 
-                  {/* 2. Centered Bottom Block: Title & Subtext */}
+                  {/* 2. Centered Bottom Block: Title & Optional Description */}
                   <div className="prize-orbit-body">
                     <h4 className="prize-orbit-name" title={item.prize.name}>
                       {item.prize.name}
                     </h4>
-                    <div className="prize-orbit-winner-count">
-                      {detailSubtext || winnerCountText}
-                    </div>
+                    {detailSubtext && (
+                      <div className="prize-orbit-winner-count">{detailSubtext}</div>
+                    )}
                     <span className="prize-orbit-rem sr-only">{item.remainingLabel}</span>
                   </div>
 

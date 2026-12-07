@@ -6,6 +6,8 @@ import type {
   GrandPrizeIntensityPreset,
   OrbitDirection,
   ParticleDensityLevel,
+  PresentationTimingTemplateFields,
+  PresentationTimingTemplateId,
   Prize,
   PrizeTier,
   RenderingQuality,
@@ -1358,4 +1360,123 @@ export function resolveBurstParticleCount(
     112,
     Math.max(0, Math.round(densityBase * (cfg.goldParticleIntensity / 100) * qualityFactor))
   );
+}
+
+export interface PresentationTimingTemplateDefinition {
+  id: PresentationTimingTemplateId;
+  label: string;
+  badge: string;
+  description: string;
+  settings: PresentationTimingTemplateFields;
+}
+
+/**
+ * Curated Presentation Setting templates for Door Prize and Grand Prize.
+ * Strictly modifies ONLY Orbit Nomor BIB and Penguncian Nomor fields, leaving
+ * Branding, Slideshow, Showcase Hadiah, Kotak Undian, and Grand Prize & 4K untouched.
+ */
+export const PRESENTATION_TIMING_TEMPLATES: Record<
+  PresentationTimingTemplateId,
+  PresentationTimingTemplateDefinition
+> = {
+  'door-prize': {
+    id: 'door-prize',
+    label: 'Template Door Prize',
+    badge: 'Ritme Cepat & Lincah',
+    description:
+      'Preset cepat untuk pengundian Door Prize / Lucky Draw agar acara mengalir dinamis tanpa menunggu terlalu lama.',
+    settings: {
+      // 1. Orbit Nomor BIB
+      orbitDuration: 5,
+      orbitSpeed: 135,
+      orbitRadius: 600,
+      orbitDirection: 'clockwise',
+      orbitalBibDensity: 'balanced',
+      bibCardDensity: 96,
+      convergenceDuration: 1.5,
+
+      // 3 & 4. Penguncian Nomor (Reel 3-Kartu & Penguncian Digit)
+      reelSpinDuration: 3,
+      reelSpeed: 1650,
+      reelAcceleration: 0.6,
+      reelDeceleration: 1.6,
+      reelCardHeight: 144,
+      cardTransitionDuration: 0.3,
+      digitRevealInterval: 350,
+      digitSpinDuration: 0.9,
+      digitLockDuration: 0.25,
+      revealDirection: 'left-to-right',
+      finalWinnerHoldDuration: 2.5,
+    },
+  },
+  'grand-prize': {
+    id: 'grand-prize',
+    label: 'Template Grand Prize',
+    badge: 'Dramatis & Ketegangan Tinggi',
+    description:
+      'Preset megah untuk hadiah utama — orbit kartu BIB lebih luas & penuh, penyerapan halus, dan penguncian digit penuh ketegangan.',
+    settings: {
+      // 1. Orbit Nomor BIB
+      orbitDuration: 12,
+      orbitSpeed: 90,
+      orbitRadius: 720,
+      orbitDirection: 'clockwise',
+      orbitalBibDensity: 'high',
+      bibCardDensity: 144,
+      convergenceDuration: 3.0,
+
+      // 3 & 4. Penguncian Nomor (Reel 3-Kartu & Penguncian Digit)
+      reelSpinDuration: 5,
+      reelSpeed: 1200,
+      reelAcceleration: 1.2,
+      reelDeceleration: 3.2,
+      reelCardHeight: 156,
+      cardTransitionDuration: 0.6,
+      digitRevealInterval: 750,
+      digitSpinDuration: 2.5,
+      digitLockDuration: 0.55,
+      revealDirection: 'left-to-right',
+      finalWinnerHoldDuration: 6.0,
+    },
+  },
+};
+
+const PRESENTATION_TIMING_TEMPLATE_KEYS = Object.keys(
+  PRESENTATION_TIMING_TEMPLATES['door-prize'].settings
+) as (keyof PresentationTimingTemplateFields)[];
+
+/**
+ * Applies either the Door Prize or Grand Prize presentation template strictly onto
+ * the Orbit Nomor BIB and Penguncian Nomor settings while preserving all other tabs.
+ */
+export function applyPresentationTimingTemplate(
+  current: DrawAnimationSettings | undefined | null,
+  templateId: PresentationTimingTemplateId
+): DrawAnimationSettings {
+  const base = sanitizeAnimationSettings(current);
+  const template = PRESENTATION_TIMING_TEMPLATES[templateId];
+  return sanitizeAnimationSettings({
+    ...base,
+    ...template.settings,
+  });
+}
+
+/**
+ * Detects whether the active Orbit Nomor BIB + Penguncian Nomor values exactly match
+ * either built-in presentation template (`door-prize` or `grand-prize`), or `null` if customized.
+ */
+export function detectActivePresentationTimingTemplate(
+  settings: DrawAnimationSettings | undefined | null
+): PresentationTimingTemplateId | null {
+  const current = sanitizeAnimationSettings(settings);
+  for (const templateId of ['door-prize', 'grand-prize'] as const) {
+    const templateSettings = PRESENTATION_TIMING_TEMPLATES[templateId].settings;
+    const isExactMatch = PRESENTATION_TIMING_TEMPLATE_KEYS.every(
+      (key) => current[key] === templateSettings[key]
+    );
+    if (isExactMatch) {
+      return templateId;
+    }
+  }
+  return null;
 }

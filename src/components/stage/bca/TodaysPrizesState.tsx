@@ -2,6 +2,7 @@ import React, { memo } from 'react';
 import { motion } from 'framer-motion';
 import type { DrawAnimationSettings, Prize } from '@/types';
 import { PrizeOrbit } from './PrizeOrbit';
+import { STAGE_BG_8K, STAGE_BG_FHD, useIsEmbeddedPreview } from './stageBrandAssets';
 
 export interface TodaysPrizesStateProps {
   prizes: Prize[];
@@ -23,17 +24,19 @@ export const TodaysPrizesState: React.FC<TodaysPrizesStateProps> = memo(
     isPaused = false,
     emptyMessage,
   }) => {
+    const isEmbedded = useIsEmbeddedPreview();
     return (
       <section
         className="scene-brand-welcome scene-todays-prizes"
         data-testid="todays-prizes-state"
         aria-label="BCA x CitraLand Marathon 2026 Today's Prizes Showcase"
       >
-        {/* Official Background: BG_New.jpeg (contains CitraLand top-left, BCA top-right, and sponsor footer) */}
+        {/* Official Background (contains CitraLand top-left, BCA top-right, and sponsor footer) */}
         <div className="brand-welcome-bg" aria-hidden="true">
           <img
-            src="/assets/brand-welcome/BG_New.jpeg"
+            src={isEmbedded ? STAGE_BG_FHD : STAGE_BG_8K}
             alt=""
+            decoding={isEmbedded ? 'async' : undefined}
             className="brand-welcome-bg-image"
             draggable={false}
           />

@@ -158,7 +158,7 @@ export const FullScreenConfettiLayer: React.FC<FullScreenConfettiLayerProps> = (
         }
       }
 
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = isEmbeddedPreview ? 1 : Math.min(window.devicePixelRatio || 1, 2);
       viewportSizeRef.current = { width: cssW, height: cssH, dpr };
 
       const targetW = Math.max(1, Math.round(cssW * dpr));

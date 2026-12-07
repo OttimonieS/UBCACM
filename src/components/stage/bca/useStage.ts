@@ -4,13 +4,14 @@ import { useState, useEffect } from 'react';
  * Dynamically computes a scale multiplier for a fixed 1920x1080 stage canvas,
  * centering and scaling it to fill any window without distortion or clipping.
  */
-export function useStageScale(): number {
+export function useStageScale(disabled: boolean = false): number {
   const [scale, setScale] = useState<number>(() => {
-    if (typeof window === 'undefined') return 1;
+    if (disabled || typeof window === 'undefined') return 1;
     return Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
   });
 
   useEffect(() => {
+    if (disabled) return undefined;
     const handleResize = () => {
       const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
       setScale(s);
@@ -20,7 +21,7 @@ export function useStageScale(): number {
     handleResize();
 
     return () => window.removeEventListener('resize', handleResize);
-  }, []);
+  }, [disabled]);
 
   return scale;
 }
@@ -73,10 +74,14 @@ export function useViewportExpansion(
 /**
  * Tracks user mouse activity and returns true when the user has been idle for delayMs.
  */
-export function useIdle(delayMs: number = 2500): boolean {
+export function useIdle(delayMs: number = 2500, disabled: boolean = false): boolean {
   const [idle, setIdle] = useState(false);
 
   useEffect(() => {
+    if (disabled) {
+      setIdle(false);
+      return undefined;
+    }
     let timer: number;
 
     const resetIdle = () => {
@@ -96,7 +101,7 @@ export function useIdle(delayMs: number = 2500): boolean {
       window.removeEventListener('keydown', resetIdle);
       window.clearTimeout(timer);
     };
-  }, [delayMs]);
+  }, [delayMs, disabled]);
 
   return idle;
 }

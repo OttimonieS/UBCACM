@@ -5,6 +5,8 @@ import type { ParticipantInput } from './storage';
 
 export interface ColumnMapping {
   bibColumn: string;
+  bibPrefixColumn?: string;
+  teamColumn?: string;
   nameColumn: string;
   categoryColumn: string;
   statusColumn: string;
@@ -35,6 +37,7 @@ export interface ParseResult {
   invalidRows: ParsedRowValidation[];
   internalDuplicatesCount: number;
   existingDuplicatesCount: number;
+  ekidenTeamsMergedCount?: number;
   canImport: boolean;
 }
 
@@ -50,6 +53,33 @@ const BIB_CANDIDATES = [
   'no.',
   'runner_bib',
   'peserta_no',
+];
+
+const BIB_PREFIX_CANDIDATES = [
+  'gen',
+  'gender',
+  'sex',
+  'jk',
+  'jeniskelamin',
+  'kelamin',
+  'bibprefix',
+  'bib_prefix',
+  'prefix',
+  'mf',
+  'm/f',
+];
+
+const TEAM_CANDIDATES = [
+  'team',
+  'team_name',
+  'teamname',
+  'team name',
+  'namatim',
+  'nama tim',
+  'ekiden team',
+  'ekiden_team',
+  'tim',
+  'squad',
 ];
 
 const NAME_CANDIDATES = [
@@ -88,6 +118,21 @@ const STATUS_CANDIDATES = [
 
 function normalizeKey(key: string): string {
   return key.toLowerCase().replace(/[\s_.-]/g, '');
+}
+
+function normalizeBibPrefixValue(raw: unknown): string {
+  const s = String(raw ?? '').trim().toLowerCase();
+  if (!s) return '';
+  if (s === 'm' || s === 'male' || s === 'laki-laki' || s === 'lakilaki' || s === 'pria' || s === 'l') {
+    return 'M';
+  }
+  if (s === 'f' || s === 'female' || s === 'perempuan' || s === 'wanita' || s === 'p' || s === 'w') {
+    return 'F';
+  }
+  if (/^[a-z]$/i.test(s)) {
+    return s.toUpperCase();
+  }
+  return '';
 }
 
 function matchBestHeader(headers: string[], candidates: string[]): string {
@@ -133,7 +178,7 @@ export const ImportExportService = {
     });
     const headers = Array.from(headerSet);
 
-    const suggestedMapping = this.detectDefaultMapping(headers);
+    const suggestedMapping = this.detectDefaultMapping(headers, rawRows);
 
     return {
       fileName,
@@ -143,12 +188,65 @@ export const ImportExportService = {
     };
   },
 
-  detectDefaultMapping(headers: string[]): ColumnMapping {
+  detectDefaultMapping(
+    headers: string[],
+    sampleRows: Record<string, unknown>[] = []
+  ): ColumnMapping {
+    const bibColumn = matchBestHeader(headers, BIB_CANDIDATES) || headers[0] || '';
+    const nameColumn = matchBestHeader(headers, NAME_CANDIDATES) || headers[1] || '';
+    const categoryColumn = matchBestHeader(headers, CATEGORY_CANDIDATES) || '';
+    const statusColumn = matchBestHeader(headers, STATUS_CANDIDATES) || '';
+
+    const candidatePrefixCol = matchBestHeader(headers, BIB_PREFIX_CANDIDATES);
+    let bibPrefixColumn = '';
+    if (candidatePrefixCol && candidatePrefixCol !== bibColumn) {
+      if (sampleRows.length === 0) {
+        bibPrefixColumn = candidatePrefixCol;
+      } else {
+        const hasValidPrefix = sampleRows.some(
+          (r) => normalizeBibPrefixValue(r[candidatePrefixCol]).length === 1
+        );
+        const bibNeedsPrefix = sampleRows.some((r) => {
+          const b = String(r[bibColumn] ?? '').trim();
+          return /^\d+$/.test(b);
+        });
+        if (hasValidPrefix && bibNeedsPrefix) {
+          bibPrefixColumn = candidatePrefixCol;
+        }
+      }
+    }
+
+    const candidateTeamCol = matchBestHeader(headers, TEAM_CANDIDATES);
+    let teamColumn = '';
+    if (
+      candidateTeamCol &&
+      candidateTeamCol !== bibColumn &&
+      candidateTeamCol !== nameColumn &&
+      candidateTeamCol !== categoryColumn &&
+      candidateTeamCol !== statusColumn
+    ) {
+      if (sampleRows.length === 0) {
+        teamColumn = candidateTeamCol;
+      } else {
+        const hasEkidenTeamValue = sampleRows.some((r) => {
+          const teamVal = String(r[candidateTeamCol] ?? '').trim();
+          if (!teamVal) return false;
+          const catVal = categoryColumn ? String(r[categoryColumn] ?? '').toLowerCase() : 'ekiden';
+          return catVal.includes('ekiden');
+        });
+        if (hasEkidenTeamValue) {
+          teamColumn = candidateTeamCol;
+        }
+      }
+    }
+
     return {
-      bibColumn: matchBestHeader(headers, BIB_CANDIDATES) || headers[0] || '',
-      nameColumn: matchBestHeader(headers, NAME_CANDIDATES) || headers[1] || '',
-      categoryColumn: matchBestHeader(headers, CATEGORY_CANDIDATES) || '',
-      statusColumn: matchBestHeader(headers, STATUS_CANDIDATES) || '',
+      bibColumn,
+      bibPrefixColumn,
+      teamColumn,
+      nameColumn,
+      categoryColumn,
+      statusColumn,
     };
   },
 
@@ -211,6 +309,7 @@ export const ImportExportService = {
     const validRows: ParsedRowValidation[] = [];
     const invalidRows: ParsedRowValidation[] = [];
     const seenBibsInFile = new Map<string, number>();
+    const seenEkidenTeams = new Map<string, ParsedRowValidation>();
 
     const effectiveHeaders =
       headers.length > 0
@@ -218,10 +317,11 @@ export const ImportExportService = {
         : rawRows.length > 0
         ? Object.keys(rawRows[0])
         : [];
-    const activeMapping = mapping || this.detectDefaultMapping(effectiveHeaders);
+    const activeMapping = mapping || this.detectDefaultMapping(effectiveHeaders, rawRows);
 
     let internalDuplicatesCount = 0;
     let existingDuplicatesCount = 0;
+    let ekidenTeamsMergedCount = 0;
 
     rawRows.forEach((row, idx) => {
       const rowNum = idx + 1;
@@ -230,6 +330,12 @@ export const ImportExportService = {
       const bibRaw = activeMapping.bibColumn
         ? row[activeMapping.bibColumn]
         : this.findFieldValue(row, BIB_CANDIDATES);
+      const prefixRaw = activeMapping.bibPrefixColumn
+        ? row[activeMapping.bibPrefixColumn]
+        : '';
+      const teamRaw = activeMapping.teamColumn
+        ? row[activeMapping.teamColumn]
+        : '';
       const nameRaw = activeMapping.nameColumn
         ? row[activeMapping.nameColumn]
         : this.findFieldValue(row, NAME_CANDIDATES);
@@ -240,13 +346,28 @@ export const ImportExportService = {
         ? row[activeMapping.statusColumn]
         : this.findFieldValue(row, STATUS_CANDIDATES);
 
-      // Strictly preserve string formatting and leading zeros (e.g. "000123")
-      const bibNumber = bibRaw !== undefined && bibRaw !== null ? String(bibRaw).trim() : '';
-      const fullName = nameRaw !== undefined && nameRaw !== null ? String(nameRaw).trim() : '';
+      // Strictly preserve string formatting and leading zeros (e.g. "000123"),
+      // prepending M/F gender prefix when a separate Gender/Prefix column is mapped.
+      const baseBib = bibRaw !== undefined && bibRaw !== null ? String(bibRaw).trim() : '';
+      const normalizedPrefix = activeMapping.bibPrefixColumn
+        ? normalizeBibPrefixValue(prefixRaw)
+        : '';
+      let bibNumber = baseBib;
+      if (normalizedPrefix && baseBib && !/^[a-zA-Z]/.test(baseBib)) {
+        const paddedDigits = /^\d+$/.test(baseBib) && baseBib.length < 5
+          ? baseBib.padStart(5, '0')
+          : baseBib;
+        bibNumber = `${normalizedPrefix}${paddedDigits}`;
+      }
+      const runnerName = nameRaw !== undefined && nameRaw !== null ? String(nameRaw).trim() : '';
+      const teamName = teamRaw !== undefined && teamRaw !== null ? String(teamRaw).trim() : '';
       const category =
         categoryRaw !== undefined && categoryRaw !== null && String(categoryRaw).trim()
           ? String(categoryRaw).trim()
           : 'Full Marathon';
+
+      const isEkidenTeamRow = category.toLowerCase().includes('ekiden') && teamName.length > 0;
+      const fullName = isEkidenTeamRow ? teamName : runnerName;
 
       let status: EligibilityStatus = 'eligible';
       const sLower = String(statusRaw || '').toLowerCase().trim();
@@ -256,6 +377,23 @@ export const ImportExportService = {
         status = 'disqualified';
       } else if (sLower && sLower !== 'eligible' && sLower !== 'yes' && sLower !== 'true' && sLower !== '1') {
         errors.push(`Unrecognized eligibility value "${String(statusRaw).trim()}"`);
+      }
+
+      // Collapse multi-member Ekiden rows (e.g. 4 runners in 1 team) into 1 representative entry
+      // displaying the Team Name instead of individual runner names.
+      const ekidenTeamKey = isEkidenTeamRow
+        ? `${category.toLowerCase()}::${teamName.toLowerCase()}`
+        : '';
+      if (ekidenTeamKey && seenEkidenTeams.has(ekidenTeamKey)) {
+        const rep = seenEkidenTeams.get(ekidenTeamKey)!;
+        if (!rep.data.bib_number && bibNumber) {
+          rep.data.bib_number = bibNumber;
+        }
+        if (status === 'eligible' && rep.data.eligibility_status !== 'eligible') {
+          rep.data.eligibility_status = 'eligible';
+        }
+        ekidenTeamsMergedCount++;
+        return;
       }
 
       if (!bibNumber) {
@@ -300,6 +438,9 @@ export const ImportExportService = {
       };
 
       if (rowValidation.isValid) {
+        if (ekidenTeamKey) {
+          seenEkidenTeams.set(ekidenTeamKey, rowValidation);
+        }
         validRows.push(rowValidation);
       } else {
         invalidRows.push(rowValidation);
@@ -315,6 +456,7 @@ export const ImportExportService = {
       invalidRows,
       internalDuplicatesCount,
       existingDuplicatesCount,
+      ekidenTeamsMergedCount,
       canImport: validRows.length > 0,
     };
   },

@@ -209,7 +209,7 @@ export const SuperAdminDashboardPage: React.FC<SuperAdminDashboardPageProps> = (
       <StageBrandBackdrop position="fixed" />
 
       {/* Dedicated System Admin Sidebar — strictly separate from OperatorLayout */}
-      <aside className="relative z-10 w-full lg:w-64 bg-[#041628]/82 backdrop-blur-md border-b lg:border-b-0 lg:border-r border-[#173252]/85 flex flex-col shrink-0 lg:h-full min-h-0">
+      <aside className="relative z-10 w-full lg:w-64 bg-[#041628]/96 border-b lg:border-b-0 lg:border-r border-[#173252]/85 flex flex-col shrink-0 lg:h-full min-h-0">
         <div className="relative overflow-hidden px-4 py-3.5 border-b border-[#173252]/85 flex flex-col gap-2">
           <div className="relative z-10 flex items-center justify-between gap-2">
             <StageBrandLogos size="xs" />
@@ -280,7 +280,7 @@ export const SuperAdminDashboardPage: React.FC<SuperAdminDashboardPageProps> = (
 
       {/* Main Console Viewport */}
       <div className="relative z-10 flex-1 flex flex-col min-w-0 min-h-0">
-        <header className="relative overflow-hidden px-6 py-4 bg-[#04182C]/85 backdrop-blur-md border-b border-[#173252]/85 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <header className="relative overflow-hidden px-6 py-4 bg-[#04182C]/96 border-b border-[#173252]/85 flex flex-wrap items-center justify-between gap-3 shrink-0">
           <div className="relative z-10">
             <div className="text-[11px] font-mono uppercase tracking-wider text-[#20B8A0]">
               BCA × CitraLand Marathon 2026 · System Administration
